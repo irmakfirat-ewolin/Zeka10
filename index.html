@@ -41,6 +41,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .cats button[aria-pressed=false] span{text-decoration:line-through}
 .cats b{font-variant-numeric:tabular-nums;margin-left:6px}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:10px}.ch button{min-height:40px;padding:4px 14px;font-size:15px;background:#e9edf6}
+#cevap{color:#fff;opacity:.85;font-size:clamp(14px,2vh,18px);font-weight:600;margin-top:.8vh;line-height:1.35}
 #total{color:#fff;font-size:clamp(20px,3.4vh,30px);font-weight:900;margin-top:3vh}
 .go:disabled{background:#9aa3b8;cursor:default}
 .row{display:grid;grid-template-columns:minmax(90px,130px) 1fr;gap:14px;align-items:center}
@@ -58,7 +59,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #ver{position:absolute;left:0;bottom:0;color:#fff;font-size:14px}
 </style>
 <section class="scr" id="home">
- <div><h1>Zeka<b>10</b></h1><div id="total"></div></div>
+ <div><h1>Zeka<b>10</b></h1><div id="total"></div><div id="cevap"></div></div>
  <div class="box">
   <div id="now" hidden><div><b data-i="suruyor"></b><span data-i="sakli"></span></div><div id="nowp"></div></div>
   <div class="row"><span data-i="dil"></span><div class="seg" id="s-lang"><button data-v="tr">Türkçe</button><button data-v="de">Deutsch</button></div></div>
@@ -6151,16 +6152,315 @@ ZDF | Almanya / Deutschland
 SAT.1 | Almanya / Deutschland
 VOX | Almanya / Deutschland
 #avusturya
+
+? Hangi Avusturya şehrinde tramvay vardır? (2027) / In welcher österreichischen Stadt fährt eine Straßenbahn? (Stand 2027)
++ Viyana / Wien
++ Graz
++ Linz
++ Innsbruck
++ Gmunden
+- Klagenfurt
+- Eisenstadt
+- St. Pölten
+- Bregenz
+- Villach
+#avusturya
+
+? Hangisi bir Avusturya birasıdır? / Was ist eine österreichische Biermarke?
++ Ottakringer
++ Stiegl
++ Gösser
++ Puntigamer
++ Zipfer
++ Schwechater
+- Efes
+- Heineken
+- Corona
+- Beck's
+#avusturya
+
+? Hangisi Viyana'daki Ringstraße'nin üzerindedir? / Was steht an der Wiener Ringstraße?
++ Devlet Operası / Staatsoper
++ Parlamento / Parlament
++ Belediye binası (Rathaus) / Rathaus
++ Burgtheater
++ Viyana Üniversitesi / Universität Wien
++ Urania
+- Schönbrunn Sarayı / Schloss Schönbrunn
+- Donauturm (Tuna Kulesi) / Donauturm
+- Dev dönme dolap / Riesenrad
+- Ernst Happel Stadyumu / Ernst-Happel-Stadion
+#avusturya
+
+? Hangisi bir Avusturya gazetesidir? / Was ist eine österreichische Zeitung?
++ Kronen Zeitung
++ Heute
++ Kurier
++ Der Standard
++ Die Presse
++ Kleine Zeitung
+- Bild
+- Hürriyet
+- Süddeutsche Zeitung
+- Le Monde
+#avusturya
+
+? Viyana'da bu numaralı ilçenin adı nedir? / Wie heißt dieser Wiener Bezirk?
+4. ilçe (1040) / 4. Bezirk (1040) | Wieden
+5. ilçe (1050) / 5. Bezirk (1050) | Margareten
+6. ilçe (1060) / 6. Bezirk (1060) | Mariahilf
+7. ilçe (1070) / 7. Bezirk (1070) | Neubau
+13. ilçe (1130, Schönbrunn) / 13. Bezirk (1130, Schönbrunn) | Hietzing
+14. ilçe (1140) / 14. Bezirk (1140) | Penzing
+17. ilçe (1170) / 17. Bezirk (1170) | Hernals
+18. ilçe (1180) / 18. Bezirk (1180) | Währing
+19. ilçe (1190) / 19. Bezirk (1190) | Döbling
+23. ilçe (1230) / 23. Bezirk (1230) | Liesing
+#avusturya
+
+? Avusturya'da bu trafik levhasının dikkat çeken rengi hangisidir? / Welche auffällige Farbe hat dieses Verkehrsschild in Österreich?
+Dur / Stopptafel | Kırmızı / Rot
+Yol ver / Vorrang geben | Kırmızı / Rot
+Girişi yasak / Einfahrt verboten | Kırmızı / Rot
+Ana yol / Vorrangstraße | Sarı / Gelb
+Yön değiştirme (Umleitung) / Umleitung | Sarı / Gelb
+Çıkmaz sokak / Sackgasse | Mavi / Blau
+Tek yön / Einbahn | Mavi / Blau
+Bisiklet yolu / Radweg | Mavi / Blau
+Park yeri / Parken | Mavi / Blau
+Oyun sokağı (Wohnstraße) / Wohnstraße | Mavi / Blau
+#avusturya
+
+? Hangisi Avusturya'da bir göldür? / Welcher See liegt in Österreich?
++ Wörthersee
++ Attersee
++ Achensee
++ Wolfgangsee
++ Millstätter See
++ Zeller See
+- Garda Gölü / Gardasee
+- Balaton Gölü / Plattensee
+- Van Gölü / Vansee
+- Chiemsee
+#avusturya
+
+? Hangisi Avusturya'da bir kayak merkezidir? / Welcher Skiort liegt in Österreich?
++ Kitzbühel
++ Ischgl
++ Schladming
++ Sölden
++ St. Anton
++ Semmering
+- Davos
+- Zermatt
+- Uludağ
+- Garmisch-Partenkirchen
+#avusturya
+
+? Avusturya'da bu okul kısaltması ne demektir? / Wofür steht diese österreichische Schulabkürzung?
+KiGa | Anaokulu / Kindergarten
+VS | İlkokul / Volksschule
+MS | Ortaokul / Mittelschule
+AHS | Lise (Gymnasium) / Allgemeinbildende höhere Schule
+HTL | Teknik lise / Höhere Technische Lehranstalt
+HAK | Ticaret lisesi / Handelsakademie
+HAS | Üç yıllık ticaret okulu / Handelsschule
+PTS | Çıraklığa hazırlık yılı (Poly) / Polytechnische Schule
+BS | Çıraklar için meslek okulu / Berufsschule
+FH | Meslek ağırlıklı yüksekokul / Fachhochschule
+#avusturya
+
+? Viyanalıların bu komik sözü neyi anlatır? / Was meint dieser lustige Wiener Ausdruck?
+Patschenkino (terlik sineması) / Patschenkino | Televizyon / Fernseher
+Rotzbremse (sümük freni) / Rotzbremse | Bıyık / Schnurrbart
+Hendlfriedhof (tavuk mezarlığı) / Hendlfriedhof | Koca göbek / Dicker Bauch
+Blechtrottel (teneke aptal) / Blechtrottel | Bilgisayar / Computer
+Drahtesel (tel eşek) / Drahtesel | Bisiklet / Fahrrad
+Klapperkiste (takırdayan kutu) / Klapperkiste | Eski araba / Altes Auto
+Marie (kadın adı gibi) / Marie | Para / Geld
+16er-Blech (16'nın tenekesi) / 16er-Blech | Kutu Ottakringer birası / Dose Ottakringer
+Eitrige (sosisçide) / Eitrige (am Würstelstand) | Peynirli sosis / Käsekrainer
+71'e binmek (mezarlığa giden tramvay) / Den 71er nehmen | Ölmek / Sterben
+#avusturya
+
+? Hangi Avusturya şehri Tuna'nın kıyısındadır? / Welche österreichische Stadt liegt an der Donau?
++ Viyana / Wien
++ Linz
++ Krems
++ Melk
++ Tulln
++ Hainburg
+- Graz
+- Salzburg
+- Innsbruck
+- Klagenfurt
+#avusturya
+
+? Bu komik köy adı Avusturya'da gerçekten var mı? / Gibt es diesen lustigen Ortsnamen in Österreich wirklich?
++ Hühnergeschrei (tavuk çığlığı) / Hühnergeschrei
++ Unterstinkenbrunn (aşağı pis kokulu pınar) / Unterstinkenbrunn
++ Christkindl (Noel'in İsa çocuğu) / Christkindl
++ Edelschrott (soylu hurda) / Edelschrott
++ Namlos (adsız) / Namlos
++ Türkei (Türkiye) / Türkei
+- Schnitzelhausen (şnitzel evleri) / Schnitzelhausen
+- Faulenzertal (tembeller vadisi) / Faulenzertal
+- Montagsdorf (pazartesi köyü) / Montagsdorf
+- Hausaufgabenberg (ev ödevi dağı) / Hausaufgabenberg
+#avusturya
+
+? Bu etkinlik Avusturya'nın neresinde yapılır? (2027) / Wo in Österreich findet das statt? (Stand 2027)
+Donauinselfest (dev bedava konserler) / Donauinselfest | Viyana / Wien
+Opernball (opera balosu) / Opernball | Viyana / Wien
+Dünyaca izlenen yeni yıl konseri / Neujahrskonzert der Philharmoniker | Viyana / Wien
+„Jedermann“ açık hava tiyatrosu / „Jedermann“ auf dem Domplatz | Salzburg
+Electric Love (elektronik müzik) / Electric Love Festival | Salzburg
+Formula 1 yarışı / Formel-1-Rennen | Spielberg (Steiermark)
+Hahnenkamm kayak yarışı / Hahnenkammrennen | Kitzbühel
+Gölün üstündeki opera sahnesi / Oper auf der Seebühne | Bregenz
+Ars Electronica (teknoloji ve sanat) / Ars Electronica | Linz
+Nova Rock (rock festivali) / Nova Rock | Nickelsdorf (Burgenland)
+#avusturya
+
+? Avusturya'nın bu adı hangi dildedir? / In welcher Sprache heißt Österreich so?
+Avusturya | Türkçe / Türkisch
+Österreich | Almanca / Deutsch
+Autriche | Fransızca / Französisch
+Ausztria | Macarca / Ungarisch
+Österrike | İsveççe / Schwedisch
+Rakousko | Çekçe / Tschechisch
+Австрия | Rusça / Russisch
+Αυστρία | Yunanca / Griechisch
+النمسا (en-Nemsâ) / النمسا | Arapça / Arabisch
+オーストリア | Japonca / Japanisch
+#avusturya
+
+? Hangisi bir Avusturya şirketidir? / Welche Firma kommt aus Österreich?
++ OMV (petrol) / OMV (Öl und Gas)
++ voestalpine (çelik) / voestalpine (Stahl)
++ Swarovski (kristal) / Swarovski (Kristall)
++ Red Bull (içecek) / Red Bull (Getränke)
++ Doppelmayr (teleferik) / Doppelmayr (Seilbahnen)
++ Manner (gofret) / Manner (Schnitten)
+- Siemens
+- Bosch
+- Nestlé
+- BMW
+#avusturya
+
+? Avusturya'nın Euro madeni paralarında hangisinin resmi vardır? / Was ist auf österreichischen Euro-Münzen zu sehen?
++ Mozart
++ Bertha von Suttner (Nobel Barış Ödüllü) / Bertha von Suttner
++ Stephansdom (katedral) / Stephansdom
++ Belvedere Sarayı / Schloss Belvedere
++ Edelweiss çiçeği / Edelweiß
+- Sisi / Kaiserin Sisi
+- Falco
+- Arnold Schwarzenegger
+- Dev dönme dolap / Riesenrad
+- Sachertorte
+#avusturya
+
+? Hangisi Avusturya'da bir cep telefonu şirketidir? (2027) / Welchen Mobilfunkanbieter gibt es in Österreich? (Stand 2027)
++ A1
++ Magenta
++ Drei
++ HoT
++ spusu
++ yesss!
+- Turkcell
+- Vodafone
+- O2
+- Swisscom
+#avusturya
+
+? Hangi Avusturya yemeği etlidir? / Welches österreichische Gericht ist traditionell mit Fleisch?
++ Tafelspitz
++ Wiener Schnitzel
++ Zwiebelrostbraten
++ Backhendl
++ Fiakergulasch
++ Stelze
+- Kaiserschmarrn
+- Eiernockerl
+- Liptauer
+- Salzburger Nockerl
+#avusturya
+
+? Avusturya'da bu ne demektir? / Was bedeutet das in Österreich genau?
+Ein Deka | 10 gram / 10 Gramm
+Zehn Deka | 100 gram / 100 Gramm
+Ein halbes Kilo | 500 gram / 500 Gramm
+Ein Krügerl (bira) / Ein Krügerl (Bier) | Yarım litre / 0,5 Liter
+Ein Seidel (bira) / Ein Seidel (Bier) | 0,3 litre / 0,3 Liter
+Ein Achterl (şarap) / Ein Achterl (Wein) | 0,125 litre / 0,125 Liter
+Halb drei (saat) / Halb drei (Uhrzeit) | 2.30
+Viertel drei (saat) / Viertel drei (Uhrzeit) | 2.15
+Drei viertel drei (saat) / Drei viertel drei (Uhrzeit) | 2.45
+Heuer | Bu yıl / Dieses Jahr
+#avusturya
+
+? Bu ünlü yapı hangi Avusturya şehrindedir? / In welcher österreichischen Stadt steht das?
+Hohensalzburg Kalesi / Festung Hohensalzburg | Salzburg
+Mozart'ın doğduğu ev / Mozarts Geburtshaus | Salzburg
+Goldenes Dachl (altın çatı) / Goldenes Dachl | Innsbruck
+Bergisel kayakla atlama kulesi / Bergiselschanze | Innsbruck
+Tepedeki saat kulesi (Uhrturm) / Uhrturm am Schlossberg | Graz
+Mavi uzaylı gibi müze (Kunsthaus) / Kunsthaus („Friendly Alien“) | Graz
+Ejderha heykeli (Lindwurm) / Lindwurmbrunnen | Klagenfurt
+Esterházy Sarayı / Schloss Esterházy | Eisenstadt
+Tuna Kulesi (Donauturm) / Donauturm | Viyana / Wien
+Pöstlingberg kilisesi / Wallfahrtskirche am Pöstlingberg | Linz
+#avusturya
+
+? Bu şehir Avusturya'da mı, Almanya'da mı? / Liegt diese Stadt in Österreich oder Deutschland?
+Wels | Avusturya / Österreich
+Villach | Avusturya / Österreich
+Dornbirn | Avusturya / Österreich
+Steyr | Avusturya / Österreich
+Wiener Neustadt | Avusturya / Österreich
+Passau | Almanya / Deutschland
+Augsburg | Almanya / Deutschland
+Ulm | Almanya / Deutschland
+Regensburg | Almanya / Deutschland
+Nürnberg | Almanya / Deutschland
+#avusturya
+
+? Viyana'da buraya en çok ne için gidilir? / Wofür geht man in Wien vor allem dorthin?
+Schönbrunn'daki Tiergarten / Tiergarten Schönbrunn | Hayvanat bahçesi / Zoo
+Haus des Meeres | Akvaryum / Aquarium
+Wurstelprater | Lunapark / Vergnügungspark
+Therme Wien | Kaplıca, havuz / Thermalbad
+Stadthalle | Konser ve gösteri / Konzerte und Shows
+Ernst-Happel-Stadion | Futbol maçı / Fußballspiele
+Albertina | Resim sergisi / Kunstausstellungen
+Kahlenberg | Şehir manzarası / Aussicht über Wien
+Gänsehäufel | Tuna'da yüzmek / Baden an der Alten Donau
+AKH | Hastane / Krankenhaus
+#avusturya
+
+? Bu yiyecek veya içecek Avusturya'da aslında nedir? / Was ist das in Österreich eigentlich?
+Leberkäse (adı "ciğer peyniri") / Leberkäse | Fırınlanmış et ezmesi / Gebackenes Fleischbrät
+Apfelstrudel | Elmalı tatlı / Apfel-Mehlspeise
+Krapfen | İçi marmelatlı çörek / Gefülltes Schmalzgebäck
+Frittaten | Çorbaya konan krep şeritleri / Pfannkuchenstreifen für die Suppe
+Käsekrainer | Peynirli sosis / Wurst mit Käse
+Sturm (sonbaharda) / Sturm (im Herbst) | Mayalanan yeni üzüm içkisi / Gärender Traubenmost
+G'spritzter | Sodalı şarap / Wein mit Soda
+Topfengolatsche | Lor peynirli çörek / Gebäck mit Quark
+Powidl | Erik marmelatı / Pflaumenmus
+Kren | Bayır turpu / Meerrettich
+#avusturya
 </script>
 <script>
 {
-const VER='3.3', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='3.4', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
+ tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
   t:['Mavi','Pembe','Sarı'],pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
   r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
- de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
+ de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,cevap:n=>`10 Antworten pro Frage: ${n} Antwortmöglichkeiten`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
   t:['Blau','Pink','Gelb'],pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
   r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
@@ -6220,7 +6520,7 @@ const home=()=>{$('home').hidden=false;$('game').hidden=true;document.body.datas
  for(const k of['lang','n'])$('s-'+k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(set[k])));
  $('names').innerHTML=[...Array(nm()).keys()].map(i=>`<input id="nm${i}" maxlength="14" autocomplete="off" aria-label="${x.t[i]}" value="${esc(name(i))}" style="background:${COL[i]}">`).join('');
  const c=chosen().length;
- $('total').textContent=c?x.toplam(c,Q.length):x.bos;$('start').disabled=$('resume').disabled=!c;
+ $('total').textContent=c?x.toplam(c,Q.length):x.bos;$('cevap').textContent=c?x.cevap((c*10).toLocaleString('de-DE')):'';$('start').disabled=$('resume').disabled=!c;
  $('allcat').textContent=set.off.length?x.hepsi:x.hic;
  $('cats').innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${!set.off.includes(k)}"><span>${esc(two(v)[set.lang])}</span><b>${Q.filter(q=>q.cat===k).length}</b></button>`).join('');
  $('start').hidden=$('r-n').hidden=!!g;$('resume').hidden=$('newg').hidden=$('now').hidden=!g;
