@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Zeka 10</title>
+<meta name="claude:search" content="Zeka 10: a family general-knowledge quiz for one iPad in landscape. Two or three teams (blue, pink, yellow) take turns on a question with ten answers, reveal one, and press correct or wrong; the screen turns green or red. Turkish and German trivia party game with score keeping.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zeka 10">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--t0:#1f63d8;--t1:#e0408f;--t2:#f5b100;--ok:#12934a;--no:#d3222a;--ink:#17203a;--bg:var(--t0)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{position:fixed;inset:0;background:var(--bg);color:var(--ink);transition:background-color .35s;
+ font:600 18px/1.25 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+body[data-team="1"]{--bg:var(--t1)}body[data-team="2"]{--bg:var(--t2)}
+body[data-flash=ok]{--bg:var(--ok)}body[data-flash=no]{--bg:var(--no)}
+body::before{content:"";position:absolute;left:50%;top:54%;width:120vh;height:120vh;transform:translate(-50%,-50%);border-radius:50%;background:#ffffff1f;box-shadow:0 0 0 22vh #ffffff14;pointer-events:none}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:16px;cursor:pointer;min-height:48px;padding:8px 18px;background:#fff}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.scr{position:relative;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-team="0">
+
+<style>
+#home{display:grid;grid-template-columns:1fr 1.15fr;gap:4vw;align-items:center;max-width:1180px;margin:auto}
+#home h1{margin:0;color:#fff;font-weight:900;font-size:min(13vw,30vh);line-height:.86;letter-spacing:-.03em}
+#home h1 b{display:block;font-size:1.75em;font-weight:900}
+.box{background:#fff;border-radius:28px;padding:clamp(14px,3vh,30px);display:grid;gap:clamp(8px,2vh,18px)}
+.row{display:grid;grid-template-columns:minmax(90px,130px) 1fr;gap:14px;align-items:center}
+.seg{display:flex;gap:8px}.seg button{flex:1;background:#e9edf6;padding:8px 6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#names{display:flex;gap:8px}
+#names input{flex:1;width:0;height:52px;border:0;border-radius:16px;padding:0 12px;font-size:19px;color:#fff;font-weight:800;text-align:center;user-select:text;-webkit-user-select:text}
+#names input:nth-child(3){color:var(--ink)}
+.go{background:var(--ok);color:#fff;font-size:26px;font-weight:900;min-height:64px}
+.half{display:flex;gap:8px}.half button{flex:1;background:#e9edf6}
+#ver{position:absolute;left:0;bottom:0;color:#fff;font-size:14px}
+</style>
+<section class="scr" id="home">
+ <h1>Zeka<b>10</b></h1>
+ <div class="box">
+  <div class="row"><span data-i="dil"></span><div class="seg" id="s-lang"><button data-v="tr">Türkçe</button><button data-v="de">Deutsch</button></div></div>
+  <div class="row"><span data-i="grup"></span><div class="seg" id="s-n"><button data-v="2">2</button><button data-v="3">3</button></div></div>
+  <div class="row"><span data-i="ad"></span><div id="names"></div></div>
+  <div class="row"><span data-i="hedef"></span><div class="seg" id="s-goal"><button data-v="15">15</button><button data-v="30">30</button></div></div>
+  <button class="go" id="start" data-i="basla"></button>
+  <div class="half"><button id="resume" data-i="devam"></button><button id="rules" data-i="nasil"></button></div>
+ </div>
+ <div id="ver"></div>
+</section>
+
+<style>
+#game{display:grid;grid-template-rows:auto 1fr;gap:clamp(6px,1.4vh,14px)}
+#top{display:flex;gap:10px;align-items:stretch}
+#teams{flex:1;display:flex;gap:10px}
+.team{flex:1;display:flex;align-items:center;gap:12px;padding:6px 14px;border-radius:18px;color:#fff;border:4px solid #ffffff66;opacity:.78}
+.team.y{color:var(--ink)}
+.team.on{opacity:1;border-color:#fff;box-shadow:0 6px 22px #0005}
+.team strong{font-size:clamp(26px,5.4vh,42px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.team div{flex:1;overflow:hidden}.team span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800}
+.team small{display:block;font-size:15px;min-height:19px;white-space:nowrap}
+.ic{padding:0;width:56px;flex:none;font-size:16px;font-weight:800}
+#board{display:grid;grid-template-columns:1fr minmax(0,1.22fr) 1fr;gap:clamp(10px,1.8vw,24px)}
+.col{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(5px,1.3vh,12px)}
+.tile{width:100%;min-height:0;border-radius:20px;padding:4px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(14px,min(3.7vh,2.35vw),32px);font-weight:800;line-height:1.12;overflow:hidden;overflow-wrap:break-word}
+.tile .a{font-size:.94em;margin-top:.22em;padding:.12em .7em;border-radius:99px;background:#ffffff38}
+.tile.sel{box-shadow:0 0 0 6px var(--ink)}
+.tile.done{color:#fff;cursor:default}.tile.done.w2{color:var(--ink)}
+.tile.bad{background:#525a6e!important;color:#fff!important}
+.tile.left{background:#ffffffc4;cursor:default}.tile.left .a{background:var(--ink);color:#fff}
+.tile:disabled{opacity:1}
+#mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center}
+#disc{width:min(100%,56vh);aspect-ratio:1;flex:0 1 auto;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #ffffff59;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8%;gap:1.4vh}
+#q{font-size:clamp(18px,min(4.3vh,2.9vw),38px);font-weight:900;line-height:1.12;text-wrap:balance;max-width:100%;overflow-wrap:break-word}
+#sub{font-size:clamp(14px,2.3vh,19px);max-width:88%;color:#3d4763;text-wrap:balance}
+#ans{font-size:clamp(20px,min(5.4vh,3.4vw),44px);font-weight:900;line-height:1.08;text-wrap:balance;max-width:100%}
+#act{display:flex;gap:12px;width:100%;justify-content:center;min-height:clamp(52px,10vh,84px)}
+#act button{flex:1;max-width:330px;font-size:clamp(18px,3.2vh,27px);font-weight:900;border-radius:22px}
+#act .ok{background:var(--ok);color:#fff;border:3px solid #fff}#act .no{background:var(--no);color:#fff;border:3px solid #fff}#act .main{background:var(--ink);color:#fff}
+#foot{display:flex;gap:10px;justify-content:center}#foot button{background:#ffffff38;color:#fff;font-size:16px;min-height:44px}
+body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
+</style>
+<section class="scr" id="game" hidden>
+ <div id="top"><button class="ic" id="b-home">☰</button><div id="teams"></div><button class="ic" id="b-lang"></button></div>
+ <div id="board"><div class="col" id="L"></div>
+  <div id="mid"><div id="disc"><div id="q"></div><div id="ans"></div><div id="sub"></div></div><div id="act"></div>
+   <div id="foot"><button id="undo" data-i="geri"></button><button id="skip" data-i="degis"></button></div></div>
+  <div class="col" id="R"></div></div>
+</section>
+
+<style>
+#flash{position:absolute;inset:0;z-index:5;background:var(--bg);color:#fff;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;font-size:clamp(28px,8vh,72px);font-weight:900;width:100%}
+#flash svg{width:34vh;height:34vh;stroke:#fff;stroke-width:13;fill:none;stroke-linecap:round;stroke-linejoin:round;animation:pop .35s}
+#flash small{font-size:clamp(18px,3.6vh,32px);font-weight:700}
+@keyframes pop{from{transform:scale(.4)}70%{transform:scale(1.12)}}
+.dlg{position:absolute;inset:0;z-index:8;background:#0b1430b8;display:grid;place-items:center;padding:16px}
+.dlg .box{max-width:680px;max-height:94%;overflow:auto;width:100%}
+.dlg h2{margin:0;font-size:30px}.dlg ol{margin:0;padding-left:1.3em;display:grid;gap:9px;font-size:20px}
+#win .box{text-align:center;justify-items:stretch}#win h2{font-size:clamp(30px,7vh,54px);line-height:1.05}
+#win .r{display:flex;justify-content:space-between;border-radius:16px;padding:12px 20px;color:#fff;font-size:26px;font-weight:900}
+#turn{position:fixed;inset:0;z-index:20;background:var(--t0);color:#fff;display:none;place-content:center;justify-items:center;text-align:center;font-size:28px;font-weight:900;gap:24px;padding:30px}
+#turn i{width:190px;height:130px;border:10px solid #fff;border-radius:22px}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:grid}}
+@media (max-height:480px){#foot button{min-height:34px;padding:2px 12px;font-size:14px}.box{gap:7px}.go{min-height:48px;font-size:20px}#names input,.box button:not(.go){height:42px;min-height:42px}.team{padding:2px 12px}}
+</style>
+<button id="flash" hidden></button>
+<div class="dlg" id="help" hidden><div class="box"><h2 data-i="nasil"></h2><ol id="rl"></ol><button class="go" id="help-x" data-i="tamam"></button></div></div>
+<div class="dlg" id="win" hidden><div class="box"><h2 id="wt"></h2><div id="wr" style="display:grid;gap:8px"></div><button class="go" id="again" data-i="yeni"></button></div></div>
+<div id="turn"><i></i><span data-i="cevir"></span></div>
+
+<!-- SORULAR. "?" soru, "+" doğru, "-" yanlış, "madde | cevap". Türkçe / Almanca. -->
+<script type="text/plain" id="kartlar">
+? Devam filmi de çekilmiştir / Davon gibt es eine Fortsetzung
++ Rocky
++ Terminatör / Terminator
++ Matrix
++ Geleceğe Dönüş / Zurück in die Zukunft
++ Rambo
++ Zor Ölüm / Stirb langsam
++ Recep İvedik
+- Forrest Gump
+- Yeşil Yol / The Green Mile
+- Piyanist / Der Pianist
+
+? Bu işaret ne anlama gelir? / Was bedeutet dieses Zeichen?
+€ | Euro
+$ | Dolar / Dollar
+₺ | Türk lirası / Türkische Lira
+£ | Sterlin / Pfund
+% | Yüzde / Prozent
+© | Telif hakkı / Copyright
+@ | E-posta işareti (at) / At-Zeichen (E-Mail)
+∞ | Sonsuz / Unendlich
+♀ | Kadın / Frau
+§ | Paragraf / Paragraf
+
+? Parfümü olan bir markadır / Diese Marke verkauft Parfüm
++ Chanel
++ Dior
++ Lancôme
++ Calvin Klein
++ Hugo Boss
++ Versace
+- Siemens
+- Michelin
+- Nescafé
+- Samsonite
+
+? Güneş sisteminde bir gezegendir / Ist ein Planet in unserem Sonnensystem
++ Mars
++ Venüs / Venus
++ Jüpiter / Jupiter
++ Satürn / Saturn
++ Neptün / Neptun
++ Merkür / Merkur
++ Uranüs / Uranus
+- Güneş / Sonne
+- Ay / Mond
+- Plüton / Pluto
+
+? Hangi yüzyılda oldu? / In welchem Jahrhundert war das?
+İstanbul'un fethi / Eroberung von Istanbul | 15. yüzyıl (1453) / 15. Jh. (1453)
+Malazgirt Savaşı / Schlacht von Manzikert | 11. yüzyıl (1071) / 11. Jh. (1071)
+Kurtuluş Savaşı / Türkischer Befreiungskrieg | 20. yüzyıl / 20. Jh.
+Amerika'nın keşfi (Kolomb) / Entdeckung Amerikas (Kolumbus) | 15. yüzyıl (1492) / 15. Jh. (1492)
+Fransız Devrimi / Französische Revolution | 18. yüzyıl (1789) / 18. Jh. (1789)
+1. Dünya Savaşı / Erster Weltkrieg | 20. yüzyıl / 20. Jh.
+Osmanlı'nın kuruluşu / Gründung des Osmanischen Reichs | 13. yüzyıl (1299) / 13. Jh. (1299)
+2. Viyana Kuşatması / Zweite Belagerung Wiens | 17. yüzyıl (1683) / 17. Jh. (1683)
+Korona salgını / Corona-Pandemie | 21. yüzyıl / 21. Jh.
+Berlin Duvarı'nın yıkılışı / Fall der Berliner Mauer | 20. yüzyıl (1989) / 20. Jh. (1989)
+
+? Adındaki eksik renk hangisi? / Welche Farbe fehlt im Namen?
+___ Panter / Der ___ Panther | Pembe / Rosarote
+___ Başlıklı Kız / ___käppchen | Kırmızı / Rot
+___ Saray (Washington) / Das ___ Haus (Washington) | Beyaz / Weiße
+___ Bull (enerji içeceği) / ___ Bull (Energydrink) | Red (kırmızı) / Red (Rot)
+___deniz (Türkiye'nin kuzeyi) / Das ___ Meer (nördlich der Türkei) | Kara / Schwarze
+___ Nehir (Çin) / Der ___ Fluss (China) | Sarı / Gelbe
+___ Floyd (müzik grubu) / ___ Floyd (Band) | Pink (pembe) / Pink (Rosa)
+___ balina (en büyük hayvan) / ___wal (größtes Tier) | Mavi / Blau
+___peace (çevre örgütü) / ___peace (Umweltorganisation) | Green (yeşil) / Green (Grün)
+Deep ___ (müzik grubu) / Deep ___ (Band) | Purple (mor) / Purple (Lila)
+
+? Hangi yüzyılda icat edildi? / In welchem Jahrhundert erfunden?
+Telefon | 19. yüzyıl / 19. Jh.
+Uçak / Flugzeug | 20. yüzyıl / 20. Jh.
+Matbaa (Gutenberg) / Buchdruck (Gutenberg) | 15. yüzyıl / 15. Jh.
+iPhone | 21. yüzyıl / 21. Jh.
+Televizyon / Fernseher | 20. yüzyıl / 20. Jh.
+Ampul / Glühbirne | 19. yüzyıl / 19. Jh.
+Benzinli otomobil / Auto mit Benzinmotor | 19. yüzyıl / 19. Jh.
+Teleskop | 17. yüzyıl / 17. Jh.
+Dinamit / Dynamit | 19. yüzyıl / 19. Jh.
+Facebook | 21. yüzyıl / 21. Jh.
+
+? Bu karakter hangi çizgi filmden? / Aus welchem Trickfilm ist diese Figur?
+Simba | Aslan Kral / Der König der Löwen
+Elsa | Karlar Ülkesi / Die Eiskönigin
+Kovboy Woody / Cowboy Woody | Oyuncak Hikâyesi / Toy Story
+Palyaço balığı Nemo / Clownfisch Nemo | Kayıp Balık Nemo / Findet Nemo
+Şimşek McQueen / Lightning McQueen | Arabalar / Cars
+Tembel hayvan Sid / Faultier Sid | Buz Devri / Ice Age
+Hırsız Gru / Superschurke Gru | Çılgın Hırsız / Ich – Einfach unverbesserlich
+Gargamel | Şirinler / Die Schlümpfe
+Prenses Fiona / Prinzessin Fiona | Şrek / Shrek
+Fare Jerry / Maus Jerry | Tom ve Jerry / Tom und Jerry
+
+? Ünlü bir Türk sporcudur / Ist ein bekannter türkischer Sportler
++ Naim Süleymanoğlu
++ Arda Güler
++ Hidayet Türkoğlu
++ Rıza Kayaalp
++ Zehra Güneş
++ Eda Erdem
+- Cem Yılmaz
+- Zeki Müren
+- Orhan Pamuk
+- Haluk Bilginer
+
+? Türkiye'de hangi ilde? / In welcher türkischen Provinz?
+Peri bacaları (Göreme) / Feenkamine (Göreme) | Nevşehir
+Pamukkale | Denizli
+Nemrut Dağı heykelleri / Statuen am Nemrut Dağı | Adıyaman
+Sümela Manastırı / Sumela-Kloster | Trabzon
+Efes Antik Kenti / Antikes Ephesos | İzmir / Izmir
+Anıtkabir / Atatürk-Mausoleum (Anıtkabir) | Ankara
+Balıklıgöl | Şanlıurfa
+Mevlana Müzesi / Mevlana-Museum | Konya
+Selimiye Camii / Selimiye-Moschee | Edirne
+Alanya Kalesi / Burg von Alanya | Antalya
+
+? Bu ünlünün soyadı ne? / Wie heißt dieser Star mit Nachnamen?
+Cem (komedyen, G.O.R.A.) / Cem (Komiker, G.O.R.A.) | Yılmaz
+Sezen (Minik Serçe) / Sezen („Kleiner Spatz“) | Aksu
+İbrahim (türkücü, İmparator) / İbrahim (Sänger, „Imperator“) | Tatlıses
+Türkan (Yeşilçam'ın Sultanı) / Türkan (Filmstar, „Sultanin“) | Şoray
+Kıvanç (Aşk-ı Memnu) / Kıvanç (Serie Aşk-ı Memnu) | Tatlıtuğ
+Fatih (teknik direktör) / Fatih (Fußballtrainer) | Terim
+Müslüm (Müslüm Baba) / Müslüm (Sänger, „Müslüm Baba“) | Gürses
+Şener (Eşkıya filmi) / Şener (Film Eşkıya) | Şen
+Acun (Survivor) | Ilıcalı
+Kemal (Şaban) / Kemal (Komiker, „Şaban“) | Sunal
+
+? "En İyi Film" Oscar'ını kazandı / Gewann den Oscar als „Bester Film“
++ Titanik / Titanic
++ Gladyatör / Gladiator
++ Baba / Der Pate
++ Forrest Gump
++ Parazit / Parasite
++ Cesur Yürek / Braveheart
++ Schindler'in Listesi / Schindlers Liste
+- Avatar
+- Matrix
+- Yıldız Savaşları / Star Wars
+
+? Bu takım hangi sporu yapar? / Welche Sportart spielt dieses Team?
+Real Madrid (en ünlü branşı) / Real Madrid (am bekanntesten) | Futbol / Fußball
+Los Angeles Lakers | Basketbol / Basketball
+VakıfBank | Kadın voleybolu / Frauen-Volleyball
+Anadolu Efes | Basketbol / Basketball
+Ferrari (Scuderia) | Formula 1 / Formel 1
+Liverpool | Futbol / Fußball
+Chicago Bulls | Basketbol / Basketball
+New York Yankees | Beyzbol / Baseball
+Rapid Wien (Viyana) / Rapid Wien | Futbol / Fußball
+Vienna Capitals (Viyana) / Vienna Capitals | Buz hokeyi / Eishockey
+
+? Bu kişi ne ile ünlüdür? / Wofür ist diese Person bekannt?
+Pelé | Futbolcu / Fußballer
+Pablo Picasso | Ressam / Maler
+Mozart | Besteci / Komponist
+Michael Jackson | Şarkıcı / Sänger
+Muhammed Ali / Muhammad Ali | Boksör / Boxer
+Mimar Sinan / Sinan (Osmanisches Reich) | Mimar (Selimiye Camii) / Architekt (Selimiye-Moschee)
+Albert Einstein | Fizikçi / Physiker
+Michael Schumacher | Formula 1 pilotu / Formel-1-Fahrer
+Charlie Chaplin | Oyuncu, komedyen / Schauspieler, Komiker
+William Shakespeare | Yazar / Schriftsteller
+
+? Hangi ülkenin lideriydi? / Welches Land regierte diese Person?
+Adolf Hitler | Almanya / Deutschland
+Benito Mussolini | İtalya / Italien
+Saddam Hüseyin / Saddam Hussein | Irak
+Muammer Kaddafi / Muammar al-Gaddafi | Libya / Libyen
+Fidel Castro | Küba / Kuba
+Nelson Mandela | Güney Afrika / Südafrika
+Mao Zedong | Çin / China
+Haydar Aliyev / Heydar Aliyev | Azerbaycan / Aserbaidschan
+Margaret Thatcher | İngiltere (Birleşik Krallık) / Großbritannien
+Lenin | Sovyetler Birliği (Rusya) / Sowjetunion (Russland)
+
+? Sonuç kaç? / Was ist das Ergebnis?
+12 × 12 | 144
+80'in yarısı / Die Hälfte von 80 | 40
+1000 − 350 | 650
+7 × 8 | 56
+15 × 4 | 60
+100 ÷ 4 | 25
+250'nin %10'u / 10 % von 250 | 25
+Bir düzinenin iki katı / Das Doppelte von einem Dutzend | 24
+25 + 75 + 50 | 150
+9 × 9 | 81
+
+? Hangi millettendi? / Welche Nationalität hatte diese Person?
+Napolyon / Napoleon | Fransız / Franzose
+Cengiz Han / Dschingis Khan | Moğol / Mongole
+Jül Sezar / Julius Cäsar | Romalı / Römer
+Leonardo da Vinci | İtalyan / Italiener
+Mahatma Gandhi | Hintli / Inder
+Abraham Lincoln | Amerikalı / Amerikaner
+Winston Churchill | İngiliz / Brite
+Beethoven | Alman / Deutscher
+Sigmund Freud | Avusturyalı / Österreicher
+Yuri Gagarin / Juri Gagarin | Rus / Russe
+
+? Eski Yunan tanrısıdır / Ist eine Gottheit im alten Griechenland
++ Zeus
++ Poseidon
++ Afrodit / Aphrodite
++ Athena / Athene
++ Apollon / Apollo
++ Hades
+- Thor
+- Buda / Buddha
+- Ra
+- Ramses
+
+? Bir havayolu şirketidir / Ist eine Fluglinie
++ Lufthansa
++ Emirates
++ Pegasus
++ KLM
++ Ryanair
++ Austrian
++ SunExpress
+- Hilton
+- Samsonite
+- Maersk
+
+? Kimyadaki simgesi ne? / Wie lautet das chemische Zeichen?
+Oksijen / Sauerstoff | O
+Hidrojen / Wasserstoff | H
+Altın / Gold | Au
+Gümüş / Silber | Ag
+Demir / Eisen | Fe
+Karbon / Kohlenstoff | C
+Su / Wasser | H₂O
+Kalsiyum / Kalzium | Ca
+Azot / Stickstoff | N
+Helyum / Helium | He
+
+? Bir peynir çeşididir / Ist eine Käsesorte
++ Gouda
++ Mozzarella
++ Parmesan
++ Kaşar
++ Cheddar
++ Camembert
+- Salami
+- Ciabatta
+- Pesto
+- Chorizo
+
+? Kâşif olarak ünlüdür / Ist als Entdecker bekannt
++ Kristof Kolomb / Christoph Kolumbus
++ Marco Polo
++ Macellan / Magellan
++ Vasco da Gama
++ James Cook
++ Roald Amundsen
+- Louis Pasteur
+- Beethoven
+- Napolyon / Napoleon
+- Karl Marx
+
+? Avrupa Birliği üyesidir / Ist Mitglied der EU
++ Avusturya / Österreich
++ Yunanistan / Griechenland
++ Bulgaristan / Bulgarien
++ Hırvatistan / Kroatien
++ Polonya / Polen
++ İsveç / Schweden
+- İsviçre / Schweiz
+- Norveç / Norwegen
+- İngiltere / Großbritannien
+- Sırbistan / Serbien
+
+? Bu, hangi ülkenin simgesidir? / Für welches Land ist das typisch?
+Akçaağaç yaprağı / Ahornblatt | Kanada
+Kanguru / Känguru | Avustralya / Australien
+Üç yapraklı yonca / Dreiblättriges Kleeblatt | İrlanda / Irland
+Horoz / Gallischer Hahn | Fransa / Frankreich
+Matruşka bebeği / Matroschka-Puppe | Rusya / Russland
+Sombrero şapkası / Sombrero-Hut | Meksika / Mexiko
+Samuray / Samurai | Japonya / Japan
+Lale ve yel değirmeni / Tulpen und Windmühlen | Hollanda / Niederlande
+Boğa güreşi / Stierkampf | İspanya / Spanien
+Kivi kuşu / Kiwi (Vogel) | Yeni Zelanda / Neuseeland
+
+? Filmin başrolünde kim var? / Wer spielt die Hauptrolle?
+Titanik (Jack) / Titanic (Jack) | Leonardo DiCaprio
+Forrest Gump | Tom Hanks
+Terminatör / Terminator | Arnold Schwarzenegger
+Rocky | Sylvester Stallone
+Matrix | Keanu Reeves
+Görevimiz Tehlike / Mission: Impossible | Tom Cruise
+Karayip Korsanları / Fluch der Karibik | Johnny Depp
+Gladyatör (2000) / Gladiator (2000) | Russell Crowe
+Özel Bir Kadın (kadın oyuncu) / Pretty Woman (weiblich) | Julia Roberts
+Eşkıya / Eşkıya (türkischer Film) | Şener Şen
+
+? Bu hangi oyun? / Welches Spiel ist das?
+Bıyıklı, kırmızı şapkalı tesisatçı / Klempner mit Schnurrbart und roter Mütze | Super Mario
+Her şey küp bloklardan / Alles besteht aus Würfeln | Minecraft
+Sapanla kızgın kuş fırlatma / Wütende Vögel mit der Schleuder | Angry Birds
+Yukarıdan düşen şekilleri dizme / Fallende Steine stapeln | Tetris
+Sarı yuvarlak, hayaletlerden kaçar / Gelber Kreis flieht vor Geistern | Pac-Man
+Renkli şekerleri eşleştirme / Bunte Bonbons verbinden | Candy Crush
+Lara Croft | Tomb Raider
+Sokakta Pikachu yakalama / Pikachu auf der Straße fangen | Pokémon Go
+Eski Nokia'da uzayan hayvan / Wird am alten Nokia immer länger | Yılan (Snake) / Snake
+Tapu ve otel alınan masa oyunu / Brettspiel mit Straßen und Hotels | Monopoly
+
+? Ana malzemesi nedir? / Was ist die Hauptzutat?
+Humus / Hummus | Nohut / Kichererbsen
+Cacık / Cacık (Zaziki) | Yoğurt / Joghurt
+Guacamole / Guacamole | Avokado / Avocado
+Patlamış mısır / Popcorn | Mısır / Mais
+Tahin / Tahin (Sesampaste) | Susam / Sesam
+Tofu | Soya fasulyesi / Sojabohnen
+Pestil / Pestil (türk. Fruchtleder) | Meyve (dut, üzüm) / Obst (Maulbeeren, Trauben)
+Nutella (kuruyemişi) / Nutella (welche Nuss?) | Fındık / Haselnuss
+Bulgur | Buğday / Weizen
+Suşi / Sushi | Pirinç / Reis
+
+? Nobel Ödülü almıştır / Hat einen Nobelpreis bekommen
++ Orhan Pamuk
++ Aziz Sancar
++ Albert Einstein
++ Barack Obama
++ Marie Curie
++ Nelson Mandela
++ Rahibe Teresa / Mutter Teresa
+- Mahatma Gandhi
+- Stephen Hawking
+- Yaşar Kemal
+
+? Türkiye'den geçen bir nehirdir / Dieser Fluss fließt durch die Türkei
++ Fırat / Euphrat
++ Dicle / Tigris
++ Kızılırmak
++ Meriç / Mariza (Meriç)
++ Sakarya
++ Çoruh
+- Tuna / Donau
+- Nil
+- Volga / Wolga
+- Ren / Rhein
+
+? Zehirli bir hayvandır / Ist ein giftiges Tier
++ Kobra
++ Akrep / Skorpion
++ Engerek / Viper
++ Karadul örümceği / Schwarze Witwe
++ Ok kurbağası / Pfeilgiftfrosch
++ Balon balığı / Kugelfisch
+- Piton yılanı / Python
+- Yunus / Delfin
+- Boa yılanı / Boa
+- Fok / Seehund
+
+? Burası hangi şehirde? / In welcher Stadt steht das?
+Louvre Müzesi / Louvre | Paris
+Schönbrunn Sarayı / Schloss Schönbrunn | Viyana / Wien
+Topkapı Sarayı / Topkapi-Palast | İstanbul / Istanbul
+Central Park | New York
+Big Ben | Londra / London
+Kolezyum / Kolosseum | Roma / Rom
+Brandenburg Kapısı / Brandenburger Tor | Berlin
+Kremlin / Kreml | Moskova / Moskau
+Sagrada Familia Kilisesi / Sagrada Família | Barselona / Barcelona
+Burj Khalifa | Dubai
+
+? Model hangi otomobil markasının? / Zu welcher Automarke gehört das Modell?
+Mustang | Ford
+Golf | Volkswagen
+Corolla | Toyota
+Clio | Renault
+Doblo | Fiat
+Civic | Honda
+Corsa | Opel
+911 Carrera | Porsche
+Qashqai | Nissan
+A4 | Audi
+
+? Eksik sayı kaç? / Welche Zahl fehlt?
+Pamuk Prenses ve ___ Cüceler / Schneewittchen und die ___ Zwerge | 7
+Ali Baba ve ___ Haramiler / Ali Baba und die ___ Räuber | 40
+___ Silahşörler / Die ___ Musketiere | 3
+___ Dalmaçyalı / ___ Dalmatiner | 101
+___ Günde Devriâlem / In ___ Tagen um die Welt | 80
+___ Gece Masalları / Märchen aus ___ Nacht | 1001 (Binbir) / 1001 (Tausendundeiner)
+Ajan ___ James Bond / Agent ___ James Bond | 007
+___ Dev Adam (basketbol) / ___ Dev Adam (türk. Basketballteam) | 12
+Levi's ___ (kot pantolon) / Levi's ___ (Jeans) | 501
+Apollo ___ (Ay'a ilk iniş) / Apollo ___ (erste Mondlandung) | 11
+
+? Para birimi Euro'dur / Dort bezahlt man mit Euro
++ Avusturya / Österreich
++ İtalya / Italien
++ Yunanistan / Griechenland
++ Hırvatistan / Kroatien
++ Finlandiya / Finnland
++ Portekiz / Portugal
+- İsviçre / Schweiz
+- İsveç / Schweden
+- Polonya / Polen
+- Macaristan / Ungarn
+
+? Hangi hayvandan söz ediyoruz? / Welches Tier ist gemeint?
+Karada en hızlısı / Am schnellsten an Land | Çita / Gepard
+Dünyanın en büyüğü / Das größte der Welt | Mavi balina / Blauwal
+En uzun boylusu / Das höchste | Zürafa / Giraffe
+En büyük kuş / Der größte Vogel | Devekuşu / Strauß
+Karada en ağırı / Das schwerste an Land | Fil / Elefant
+En küçük kuş / Der kleinste Vogel | Sinek kuşu / Kolibri
+Ağaçta yaşar, çok yavaştır / Lebt am Baum und ist sehr langsam | Tembel hayvan / Faultier
+Çölün gemisi / Das Wüstenschiff | Deve / Kamel
+Ormanların kralı / König der Tiere | Aslan / Löwe
+Bambu yer, siyah beyazdır / Frisst Bambus, schwarz-weiß | Panda
+
+? Antik dünyanın yedi harikasından biridir / Gehört zu den sieben Weltwundern der Antike
++ Keops Piramidi (Gize) / Cheops-Pyramide (Gizeh)
++ Babil'in Asma Bahçeleri / Hängende Gärten von Babylon
++ Efes Artemis Tapınağı / Tempel der Artemis in Ephesos
++ Zeus Heykeli (Olympia) / Zeusstatue in Olympia
++ Bodrum (Halikarnas) Mozolesi / Mausoleum von Halikarnassos (Bodrum)
++ Rodos Heykeli / Koloss von Rhodos
++ İskenderiye Feneri / Leuchtturm von Alexandria
+- Eyfel Kulesi / Eiffelturm
+- Ayasofya / Hagia Sophia
+- Tac Mahal / Taj Mahal
+
+? Bir dinozordur / Ist ein Dinosaurier
++ T-Rex
++ Triceratops
++ Velociraptor
++ Stegosaurus
++ Brachiosaurus
++ Spinosaurus
+- Mamut / Mammut
+- Kılıç dişli kaplan / Säbelzahntiger
+- Komodo ejderi / Komodowaran
+- Timsah / Krokodil
+
+? Bu sanatçı hangi ülkeden? / Aus welchem Land kommt dieser Musikstar?
+Shakira | Kolombiya / Kolumbien
+ABBA | İsveç / Schweden
+Adele | İngiltere / England
+Céline Dion | Kanada
+Elvis Presley | ABD / USA
+Julio Iglesias | İspanya / Spanien
+Édith Piaf | Fransa / Frankreich
+Rammstein | Almanya / Deutschland
+BTS | Güney Kore / Südkorea
+Falco | Avusturya / Österreich
+
+? Kaç tane? / Wie viele?
+Satranç tahtasındaki kare / Felder am Schachbrett | 64
+Bir yıldaki hafta / Wochen im Jahr | 52
+Türk alfabesindeki harf / Buchstaben im türkischen Alphabet | 29
+Yetişkin insandaki diş / Zähne eines Erwachsenen | 32
+Örümceğin bacağı / Beine einer Spinne | 8
+Gökkuşağının rengi / Farben des Regenbogens | 7
+Sahadaki bir futbol takımının oyuncusu / Spieler einer Fußballmannschaft am Feld | 11
+Olimpiyat halkası / Olympische Ringe | 5
+Artık yıldaki gün / Tage im Schaltjahr | 366
+Bir günde kaç saat var? / Stunden am Tag | 24
+
+? Sayı kaç? / Welche Zahl ist richtig?
+Türkiye'nin il sayısı / Provinzen der Türkei | 81
+Avusturya'nın eyalet sayısı / Bundesländer Österreichs | 9
+ABD bayrağındaki yıldız / Sterne auf der US-Flagge | 50
+Ahtapotun kolu / Arme eines Oktopus | 8
+Piyanonun tuşu / Tasten am Klavier (Piano) | 88
+Sahadaki bir basketbol takımı / Spieler eines Basketballteams am Feld | 5
+Bir düzine / Ein Dutzend | 12
+Karıncanın bacağı / Beine einer Ameise | 6
+Almanya'nın eyalet sayısı / Bundesländer Deutschlands | 16
+İslam'ın şartı / Säulen des Islam | 5
+
+? Bu hastalığa karşı aşı vardır / Gegen diese Krankheit gibt es eine Impfung
++ Kızamık / Masern
++ Tetanos / Tetanus
++ Kuduz / Tollwut
++ Çocuk felci / Kinderlähmung
++ Grip / Grippe (Influenza)
++ Suçiçeği / Windpocken
++ Hepatit B / Hepatitis B
+- AIDS
+- Migren / Migräne
+- Şeker hastalığı / Diabetes
+
+? Marka hangi ülkeden? / Aus welchem Land kommt die Marke?
+IKEA | İsveç / Schweden
+Samsung | Güney Kore / Südkorea
+Nokia | Finlandiya / Finnland
+Rolex | İsviçre / Schweiz
+LEGO | Danimarka / Dänemark
+Zara | İspanya / Spanien
+Red Bull | Avusturya / Österreich
+Philips | Hollanda / Niederlande
+Adidas | Almanya / Deutschland
+Sony | Japonya / Japan
+
+? Hangi renktir? / Welche Farbe ist es?
+Garfield | Turuncu / Orange
+Şirinler / Die Schlümpfe | Mavi / Blau
+Şrek / Shrek | Yeşil / Grün
+Homer Simpson | Sarı / Gelb
+Şirin Baba'nın şapkası / Mütze von Papa Schlumpf | Kırmızı / Rot
+Batman'in pelerini / Umhang von Batman | Siyah / Schwarz
+Hulk | Yeşil / Grün
+Winnie the Pooh'nun tişörtü / T-Shirt von Winnie Puuh | Kırmızı / Rot
+Minyonlar / Die Minions | Sarı / Gelb
+Süpermen'in pelerini / Umhang von Superman | Kırmızı / Rot
+
+? Bu kişi neden korkar? / Wovor hat diese Person Angst?
+Klostrofobi / Klaustrophobie | Kapalı, dar yer / Enge Räume
+Akrofobi / Akrophobie | Yükseklik / Höhe
+Araknofobi / Arachnophobie | Örümcek / Spinnen
+Hidrofobi / Hydrophobie | Su / Wasser
+Aerofobi / Aviophobie | Uçağa binmek / Fliegen
+Sosyal fobi / Soziale Phobie | Topluluk içinde olmak / Kontakt mit Menschen
+Hemofobi / Hämophobie | Kan / Blut
+Fotofobi / Photophobie | Işık / Licht
+Zoofobi / Zoophobie | Hayvanlar / Tiere
+Nomofobi / Nomophobie | Cep telefonsuz kalmak / Ohne Handy zu sein
+
+? Bu ürün hangi firmanın? / Von welcher Firma ist das Produkt?
+iPhone | Apple
+PlayStation | Sony
+Windows | Microsoft
+Whopper | Burger King
+Big Mac | McDonald's
+Fanta | Coca-Cola
+Nescafé | Nestlé
+Air Max | Nike
+Game Boy | Nintendo
+Galaxy (cep telefonu) / Galaxy (Handy) | Samsung
+
+? Hangi büyük şirkete ait? / Zu welchem Konzern gehört das?
+Instagram | Meta (Facebook)
+WhatsApp | Meta (Facebook)
+YouTube | Google
+Siri | Apple
+Alexa | Amazon
+Android | Google
+Xbox | Microsoft
+Gmail | Google
+Excel | Microsoft
+iPad | Apple
+
+? Bir çöldür / Ist eine Wüste
++ Sahra / Sahara
++ Gobi
++ Kalahari
++ Atacama
++ Namib
++ Karakum
+- Amazon / Amazonas
+- Everest / Mount Everest
+- Kilimanjaro / Kilimandscharo
+- Baykal / Baikal
+
+? Uzaya gitmiştir / War im Weltall
++ Yuri Gagarin / Juri Gagarin
++ Neil Armstrong
++ Buzz Aldrin
++ Alper Gezeravcı
++ Valentina Tereşkova / Walentina Tereschkowa
++ Köpek Layka / Hündin Laika
+- Albert Einstein
+- Stephen Hawking
+- Elon Musk
+- Galileo Galilei
+
+? Bir Barış Manço şarkısıdır / Ist ein Lied von Barış Manço
++ Gülpembe
++ Arkadaşım Eşek
++ Domates Biber Patlıcan
++ Dağlar Dağlar
++ Sarı Çizmeli Mehmet Ağa
++ Kara Sevda
++ Hal Hal
+- Şımarık
+- Firuze
+- Tamirci Çırağı
+
+? En yaygın din hangisi? / Was ist die größte Religion im Land?
+İtalya / Italien | Hristiyanlık / Christentum
+İsrail / Israel | Yahudilik / Judentum
+Hindistan / Indien | Hinduizm / Hinduismus
+Tayland / Thailand | Budizm / Buddhismus
+Endonezya / Indonesien | İslam / Islam
+Brezilya / Brasilien | Hristiyanlık / Christentum
+Fas / Marokko | İslam / Islam
+Polonya / Polen | Hristiyanlık / Christentum
+Nepal | Hinduizm / Hinduismus
+Azerbaycan / Aserbaidschan | İslam / Islam
+
+? Hangi dine aittir? / Zu welcher Religion gehört das?
+Kâbe / Kaaba | İslam / Islam
+Paskalya / Ostern | Hristiyanlık / Christentum
+Sinagog / Synagoge | Yahudilik / Judentum
+Dalay Lama / Dalai Lama | Budizm / Buddhismus
+Ganj Nehri'nde yıkanmak / Bad im heiligen Fluss Ganges | Hinduizm / Hinduismus
+Vatikan | Hristiyanlık / Christentum
+Ramazan orucu / Fasten im Ramadan | İslam / Islam
+Tevrat / Tora | Yahudilik / Judentum
+İncil / Neues Testament | Hristiyanlık / Christentum
+Ağlama Duvarı / Klagemauer | Yahudilik / Judentum
+
+? "Teşekkürler" – hangi dilde? / „Danke“ – in welcher Sprache?
+Merci | Fransızca / Französisch
+Gracias | İspanyolca / Spanisch
+Grazie | İtalyanca / Italienisch
+Thank you | İngilizce / Englisch
+Spasibo / Spassibo | Rusça / Russisch
+Arigato | Japonca / Japanisch
+Şükran / Schukran | Arapça / Arabisch
+Efharisto | Yunanca / Griechisch
+Obrigado | Portekizce / Portugiesisch
+Danke / Teşekkür ederim | Almanca / Türkisch
+
+? Bir kahve çeşididir / Ist eine Kaffeespezialität
++ Espresso
++ Latte Macchiato
++ Cappuccino
++ Americano
++ Mocha
++ Flat White
+- Matcha
+- Earl Grey
+- Sangria
+- Tiramisu
+
+? Bir akaryakıt (benzin) şirketidir / Ist eine Mineralölfirma (Tankstellen)
++ Shell
++ BP
++ OMV
++ Opet
++ Petrol Ofisi
++ Lukoil
+- Bosch
+- Pirelli
+- Vodafone
+- Caterpillar
+
+? Hababam Sınıfı filmlerinde oynadı / Spielte in den „Hababam Sınıfı“-Filmen
++ Kemal Sunal
++ Tarık Akan
++ Münir Özkul
++ Adile Naşit
++ Halit Akçatepe
++ Şener Şen
+- Cüneyt Arkın
+- Türkan Şoray
+- Kadir İnanır
+- Barış Manço
+
+? Bir Kemal Sunal filmidir / Ist ein Film mit Kemal Sunal
++ Tosun Paşa
++ Kapıcılar Kralı
++ Çöpçüler Kralı
++ Davaro
++ Süt Kardeşler
++ Propaganda
++ Şabanoğlu Şaban
+- Selvi Boylum Al Yazmalım
+- Züğürt Ağa
+- Neşeli Günler
+
+? Başında kral, kraliçe veya emir vardır / Hat einen König, eine Königin oder einen Emir
++ İspanya / Spanien
++ İngiltere / Großbritannien
++ İsveç / Schweden
++ Hollanda / Niederlande
++ Suudi Arabistan / Saudi-Arabien
++ Fas / Marokko
++ Katar
+- Fransa / Frankreich
+- İtalya / Italien
+- Avusturya / Österreich
+
+? Yaz Olimpiyatları burada yapıldı / Hier gab es Olympische Sommerspiele
++ Atina / Athen
++ Londra / London
++ Paris
++ Tokyo / Tokio
++ Münih / München
++ Barselona / Barcelona
++ Pekin / Peking
+- İstanbul / Istanbul
+- Viyana / Wien
+- Dubai
+
+? Burada hangi spor yapılır? / Welche Sportart gehört dazu?
+Wimbledon | Tenis / Tennis
+Tour de France (Fransa Turu) / Tour de France | Bisiklet / Radfahren
+NBA | Basketbol / Basketball
+Şampiyonlar Ligi (UEFA) / Champions League (UEFA) | Futbol / Fußball
+Kırkpınar (Edirne) | Yağlı güreş / Ölringen
+Super Bowl | Amerikan futbolu / American Football
+Monako Grand Prix / Großer Preis von Monaco | Formula 1 / Formel 1
+Dört Tepe Turnuvası / Vierschanzentournee | Kayakla atlama / Skispringen
+Gazi Koşusu / Gazi-Rennen (Istanbul) | At yarışı / Pferderennen
+Kitzbühel yarışı / Hahnenkammrennen in Kitzbühel | Kayak / Skifahren
+
+? Hangi ülkede? / In welchem Land ist das?
+Çin Seddi / Große Mauer | Çin / China
+Tac Mahal / Taj Mahal | Hindistan / Indien
+Gize Piramitleri / Pyramiden von Gizeh | Mısır / Ägypten
+Machu Picchu | Peru
+Petra Antik Kenti / Felsenstadt Petra | Ürdün / Jordanien
+Stonehenge | İngiltere / England
+Akropolis | Yunanistan / Griechenland
+Pisa Kulesi / Schiefer Turm von Pisa | İtalya / Italien
+Niagara Şelalesi / Niagarafälle | ABD ve Kanada / USA und Kanada
+Mostar Köprüsü / Brücke von Mostar | Bosna Hersek / Bosnien und Herzegowina
+
+? Kâğıtla (kartla) oynanır / Wird mit Karten gespielt
++ Poker
++ Pişti
++ Batak
++ Uno
++ Blackjack
++ Briç / Bridge
+- Tavla / Backgammon
+- Satranç / Schach
+- Okey / Okey (Rummikub)
+- Dama / Dame
+
+? Araç plakasındaki ülke kodu ne? / Welches Länderkennzeichen steht am Auto?
+Almanya / Deutschland | D
+Avusturya / Österreich | A
+İsviçre / Schweiz | CH
+Türkiye / Türkei | TR
+İtalya / Italien | I
+Fransa / Frankreich | F
+Macaristan / Ungarn | H
+Hırvatistan / Kroatien | HR
+İspanya / Spanien | E
+Yunanistan / Griechenland | GR
+
+? İlin plaka kodu kaç? / Welche Kennzeichen-Nummer hat die Stadt?
+İstanbul / Istanbul | 34
+Ankara | 06
+İzmir / Izmir | 35
+Antalya | 07
+Adana | 01
+Bursa | 16
+Trabzon | 61
+Konya | 42
+Gaziantep | 27
+Kayseri | 38
+
+? Türkiye'de bir göldür / Ist ein See in der Türkei
++ Van Gölü / Van-See
++ Tuz Gölü / Tuz Gölü (Salzsee)
++ Eğirdir
++ Beyşehir
++ Sapanca
++ İznik
+- Baykal / Baikalsee
+- Viktorya / Victoriasee
+- Balaton / Plattensee (Balaton)
+- Loch Ness
+
+? Başkenti neresi? / Wie heißt die Hauptstadt?
+Fransa / Frankreich | Paris
+Rusya / Russland | Moskova / Moskau
+Japonya / Japan | Tokyo / Tokio
+Yunanistan / Griechenland | Atina / Athen
+Mısır / Ägypten | Kahire / Kairo
+İspanya / Spanien | Madrid
+Azerbaycan / Aserbaidschan | Bakü / Baku
+Macaristan / Ungarn | Budapeşte / Budapest
+ABD / USA | Washington
+Avustralya / Australien | Kanberra / Canberra
+
+? Kitabı kim yazdı? / Wer schrieb dieses Buch?
+Harry Potter | J. K. Rowling
+Romeo ve Juliet / Romeo und Julia | Shakespeare
+Suç ve Ceza / Schuld und Sühne | Dostoyevski / Dostojewski
+Sefiller / Les Misérables (Die Elenden) | Victor Hugo
+Yüzüklerin Efendisi / Der Herr der Ringe | J. R. R. Tolkien
+Küçük Prens / Der kleine Prinz | Antoine de Saint-Exupéry
+Savaş ve Barış / Krieg und Frieden | Tolstoy / Tolstoi
+Don Kişot / Don Quijote | Cervantes
+Da Vinci Şifresi / Da Vinci Code (Sakrileg) | Dan Brown
+Doğu Ekspresinde Cinayet / Mord im Orient-Express | Agatha Christie
+
+? Bu Türk eserini kim yazdı? / Wer schrieb dieses türkische Werk?
+Masumiyet Müzesi / Das Museum der Unschuld | Orhan Pamuk
+İnce Memed / Memed, mein Falke | Yaşar Kemal
+Çalıkuşu | Reşat Nuri Güntekin
+Kürk Mantolu Madonna / Die Madonna im Pelzmantel | Sabahattin Ali
+İstiklal Marşı / Türkische Nationalhymne (Text) | Mehmet Âkif Ersoy
+Nutuk / Nutuk (Die große Rede) | Atatürk
+Mesnevi / Masnawi | Mevlana / Rumi (Mevlana)
+Memleketimden İnsan Manzaraları / Menschenlandschaften | Nâzım Hikmet
+Aşk (2009) / Die vierzig Geheimnisse der Liebe | Elif Şafak
+Seyahatname / Seyahatname (Reisebuch) | Evliya Çelebi
+
+? Bu dizinin başrolünde kim var? / Wer spielt die Hauptrolle in dieser türkischen Serie?
+Kurtlar Vadisi (Polat Alemdar) | Necati Şaşmaz
+Muhteşem Yüzyıl (Süleyman) | Halit Ergenç
+Aşk-ı Memnu (Behlül) | Kıvanç Tatlıtuğ
+Aşk-ı Memnu (Bihter) | Beren Saat
+Ezel | Kenan İmirzalıoğlu
+Diriliş Ertuğrul | Engin Altan Düzyatan
+Kuruluş Osman (ilk sezonlar) / Kuruluş Osman (erste Staffeln) | Burak Özçivit
+Çukur (Yamaç) | Aras Bulut İynemli
+Avrupa Yakası (Aslı) | Gülse Birsel
+Behzat Ç. | Erdal Beşikçioğlu
+
+? Bununla kim ünlü oldu? / Wer wurde damit berühmt?
+Telefon | Graham Bell
+Ampul / Glühbirne | Thomas Edison
+Dinamit / Dynamit | Alfred Nobel
+İlk benzinli otomobil / Erstes Benzinauto | Carl Benz
+Uçak / Motorflugzeug | Wright Kardeşler / Brüder Wright
+Matbaa (Avrupa) / Buchdruck (Europa) | Gutenberg
+Penisilin / Penizillin | Alexander Fleming
+Görelilik teorisi / Relativitätstheorie | Albert Einstein
+Yerçekimi ve elma / Schwerkraft und Apfel | Isaac Newton
+Facebook | Mark Zuckerberg
+
+? Bu sanat eseri kimin? / Von wem ist dieses Kunstwerk?
+Mona Lisa | Leonardo da Vinci
+Son Akşam Yemeği / Das letzte Abendmahl | Leonardo da Vinci
+Yıldızlı Gece / Sternennacht | Vincent van Gogh
+Ayçiçekleri / Sonnenblumen | Vincent van Gogh
+Guernica | Pablo Picasso
+Kaplumbağa Terbiyecisi / Der Schildkrötenerzieher | Osman Hamdi Bey
+Çığlık / Der Schrei | Edvard Munch
+Öpücük (altın renkli, Viyana) / Der Kuss (in Wien) | Gustav Klimt
+Davut heykeli / David-Statue | Michelangelo
+Eriyen saatler / Zerfließende Uhren | Salvador Dalí
+
+? İlk kim yaptı? / Wer war der oder die Erste?
+Uzaya çıkan insan / Mensch im Weltall | Yuri Gagarin / Juri Gagarin
+Ay'a ayak basan insan / Mensch am Mond | Neil Armstrong
+Uzaya giden Türk / Türke im Weltall | Alper Gezeravcı
+Türkiye'nin cumhurbaşkanı / Präsident der Türkei | Atatürk
+ABD başkanı / Präsident der USA | George Washington
+Türkiye'nin kadın başbakanı / Ministerpräsidentin der Türkei | Tansu Çiller
+Nobel alan Türk / Türke mit Nobelpreis | Orhan Pamuk
+Türk kadın savaş pilotu / Türkische Kampfpilotin | Sabiha Gökçen
+Telefonla konuşan / Mensch am Telefon | Graham Bell
+Dünyaya gelen insan (dinlere göre) / Mensch auf Erden (laut Religionen) | Hz. Âdem / Adam
+
+? Türkiye'de nesiyle meşhur? Hangi il? / Für welche türkische Provinz ist das typisch?
+Künefe | Hatay
+Baklava | Gaziantep
+Pastırma ve mantı / Pastırma und Mantı | Kayseri
+Kayısı / Marillen (Aprikosen) | Malatya
+Leblebi / Leblebi (geröstete Kichererbsen) | Çorum
+İskender kebap | Bursa
+Çay / Tee | Rize
+Dövme dondurma / Zähes Eis (Dondurma) | Kahramanmaraş
+Pişmaniye / Pişmaniye (Zuckerwatte-Süßigkeit) | Kocaeli (İzmit)
+Cağ kebabı / Cağ-Kebab | Erzurum
+
+? Bu yemek hangi ülkeden? / Aus welchem Land kommt das Gericht?
+Pizza | İtalya / Italien
+Suşi / Sushi | Japonya / Japan
+Viyana şnitzeli / Wiener Schnitzel | Avusturya / Österreich
+Tako / Tacos | Meksika / Mexiko
+Paella | İspanya / Spanien
+Gulaş / Gulasch | Macaristan / Ungarn
+Kimçi / Kimchi | Güney Kore / Südkorea
+Fish and Chips | İngiltere / England
+Baget ekmeği / Baguette | Fransa / Frankreich
+Çiğ köfte / Çiğ Köfte | Türkiye / Türkei
+
+? Bayrağında hilal (ay) vardır / Hat einen Halbmond auf der Flagge
++ Türkiye / Türkei
++ Azerbaycan / Aserbaidschan
++ Pakistan
++ Tunus / Tunesien
++ Cezayir / Algerien
++ Malezya / Malaysia
+- Suudi Arabistan / Saudi-Arabien
+- Mısır / Ägypten
+- Endonezya / Indonesien
+- Fas / Marokko
+
+? Bir ada ülkesidir / Ist ein Inselstaat
++ Japonya / Japan
++ Kıbrıs / Zypern
++ Malta
++ İzlanda / Island
++ Küba / Kuba
++ Endonezya / Indonesien
+- Portekiz / Portugal
+- Vietnam
+- Norveç / Norwegen
+- Güney Kore / Südkorea
+
+? Türkiye'nin kara komşusudur / Hat eine Landgrenze zur Türkei
++ Yunanistan / Griechenland
++ Bulgaristan / Bulgarien
++ Gürcistan / Georgien
++ Ermenistan / Armenien
++ İran / Iran
++ Irak
++ Suriye / Syrien
+- Rusya / Russland
+- Romanya / Rumänien
+- Lübnan / Libanon
+</script>
+<script>
+{
+const VER='1.0', $=i=>document.getElementById(i), KEY='zeka10';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={
+ tr:{dil:'Dil',grup:'Kaç grup?',ad:'Grup adları',hedef:'Kaç puanda biter?',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
+  t:['Mavi','Pembe','Sarı'],sira:n=>`Sıra: ${n}. Bir kutu seçin.`,siraTf:n=>`Sıra: ${n}. Doğru olan bir kutuyu seçin.`,pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',soyle:'Cevabı yüksek sesle söyleyin',emin:'Bu doğru, emin misiniz?',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',sonuc:'Sonucu gör',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
+  r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir. 15 (veya 30) puana ulaşan kazanır.']},
+ de:{dil:'Sprache',grup:'Wie viele Teams?',ad:'Teamnamen',hedef:'Punkte bis zum Sieg',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
+  t:['Blau','Pink','Gelb'],sira:n=>`${n} ist dran. Wählt ein Feld.`,siraTf:n=>`${n} ist dran. Wählt ein Feld, das stimmt.`,pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',soyle:'Sagt eure Antwort laut',emin:'Stimmt das? Seid ihr sicher?',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',sonuc:'Zum Ergebnis',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
+  r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt. Wer 15 (oder 30) erreicht, gewinnt.']}};
+const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
+const Q=$('kartlar').textContent.trim().split(/\n\s*\n/).map(b=>{
+ const [h,...l]=b.trim().split('\n');
+ const tf=/^[+-] /.test(l[0]);
+ return{id:h.slice(2).split(' / ')[0],q:two(h.slice(2)),tf,it:l.map(x=>tf?{l:two(x.slice(2)),a:x[0]==='+'}:{l:two(x.split(' | ')[0]),a:two(x.split(' | ')[1])})}});
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const COL=['var(--t0)','var(--t1)','var(--t2)'];
+
+let set={lang:'tr',n:2,goal:15,names:['','',''],used:[]}, g=null, hist=[], timer=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.set)set={...set,...s.set};if(s.g&&byId[s.g.card])g=s.g}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({set,g}))}catch(e){}};
+const t=()=>T[set.lang], name=i=>set.names[i]||t().t[i];
+
+const draw10=()=>{
+ let pool=Q.filter(q=>!set.used.includes(q.id));
+ if(!pool.length){set.used=g?[g.card]:[];pool=Q.filter(q=>!set.used.includes(q.id))}
+ const q=pool[Math.random()*pool.length|0];set.used.push(q.id);
+ g.card=q.id;g.order=shuffle([...Array(10).keys()]);
+};
+const round=()=>{draw10();Object.assign(g,{turn:g.first,res:{},got:Array(g.n).fill(0),out:Array(g.n).fill(false),pass:Array(g.n).fill(false),sel:null,shown:false,end:false});hist=[]};
+const snap=()=>hist.push(JSON.stringify(g));
+const finish=()=>{g.end=true;g.sel=null;g.shown=false;g.score=g.score.map((s,i)=>s+g.got[i])};
+const next=()=>{
+ g.sel=null;g.shown=false;
+ const alive=[...Array(g.n).keys()].filter(i=>!g.out[i]);
+ if(Object.keys(g.res).length===10||!alive.length||alive.every(i=>g.pass[i]))return finish();
+ do g.turn=(g.turn+1)%g.n;while(g.out[g.turn]);
+};
+const judge=ok=>{
+ if(g.sel===null||!g.shown||timer)return;
+ snap();const k=g.turn,lost=g.got[k];
+ g.res[g.sel]={k,ok};g.pass=g.pass.map(()=>false);
+ if(ok)g.got[k]++;else{g.got[k]=0;g.out[k]=true;for(const i in g.res)if(g.res[i].k===k&&g.res[i].ok)g.res[i].lost=true}
+ next();save();
+ document.body.dataset.flash=ok?'ok':'no';
+ $('flash').innerHTML=`<svg viewBox="0 0 100 100"><path d="${ok?'M18 54 41 77 83 26':'M24 24 76 76M76 24 24 76'}"/></svg><span>${ok?t().ok:t().no}</span><small>${esc(name(k))}: ${ok?t().arti:t().gitti(lost)}</small>`;
+ $('flash').hidden=false;timer=setTimeout(unflash,2200);
+};
+const unflash=()=>{clearTimeout(timer);timer=0;$('flash').hidden=true;delete document.body.dataset.flash;render()};
+
+const home=()=>{$('home').hidden=false;$('game').hidden=true;document.body.dataset.team=0;
+ const x=t();document.documentElement.lang=set.lang;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=x[e.dataset.i]);
+ for(const k of['lang','n','goal'])$('s-'+k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(set[k])));
+ $('names').innerHTML=[...Array(set.n).keys()].map(i=>`<input id="nm${i}" maxlength="14" autocomplete="off" aria-label="${x.t[i]}" value="${esc(name(i))}" style="background:${COL[i]}">`).join('');
+ $('resume').hidden=!g;$('ver').textContent=`${x.ver} ${VER} · ${Q.length} ${set.lang==='tr'?'soru':'Fragen'}`;
+ $('rl').innerHTML=x.r.map(r=>`<li>${esc(r)}</li>`).join('')};
+
+const render=()=>{
+ const x=t(),L=set.lang,q=byId[g.card];
+ $('home').hidden=true;$('game').hidden=false;document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=x[e.dataset.i]);
+ document.body.dataset.team=g.turn;$('b-lang').textContent=L==='tr'?'DE':'TR';
+ $('teams').innerHTML=[...Array(g.n).keys()].map(i=>`<div class="team ${i===g.turn&&!g.end?'on':''} ${i===2?'y':''}" style="background:${COL[i]}"><strong>${g.score[i]}</strong><div><span>${esc(name(i))}</span><small>${g.out[i]?x.out:g.got[i]?'+'+g.got[i]+' '+'●'.repeat(g.got[i]):g.pass[i]&&!g.end?x.paslad:''}</small></div></div>`).join('');
+ const tile=i=>{const it=q.it[i],r=g.res[i],a=q.tf?(it.a?'✓ '+x.evet:'✗ '+x.hayir):it.a[L];
+  const show=r||g.end,mine=r&&r.ok&&!r.lost;
+  return `<button class="tile ${mine?'done w'+r.k:r?'done bad':g.end?'left':''} ${g.sel===i?'sel':''}" data-i10="${i}" ${show||g.shown?'disabled':''} style="${mine?`background:${COL[r.k]};box-shadow:inset 0 0 0 4px #fff`:''}"><span>${esc(it.l[L])}</span>${show?`<span class="a">${esc(a)}</span>`:''}</button>`};
+ $('L').innerHTML=g.order.slice(0,5).map(tile).join('');$('R').innerHTML=g.order.slice(5).map(tile).join('');
+ const s=g.sel===null?null:q.it[g.sel];
+ $('q').textContent=q.q[L]+(q.tf?'':'');$('ans').textContent='';
+ let act;
+ if(g.end){$('sub').textContent=`${x.bitti}. ${x.puan}.`;act=`<button class="main" data-a="next">${over()?x.sonuc:x.sonraki}</button>`}
+ else if(s&&g.shown){$('q').textContent=s.l[L];$('ans').textContent=q.tf?(s.a?'✓ '+x.evet:'✗ '+x.hayir):s.a[L];$('ans').style.color=q.tf?(s.a?'var(--ok)':'var(--no)'):'var(--t0)';$('sub').textContent=q.q[L];
+  act=`<button class="ok" data-a="ok">✓ ${x.bildi}</button><button class="no" data-a="no">✗ ${x.hata}</button>`}
+ else if(s){$('ans').textContent=s.l[L];$('ans').style.color='var(--ink)';$('sub').textContent=q.tf?x.emin:x.soyle;
+  act=`<button class="main" data-a="show">${x.goster}</button><button data-a="cancel">${x.vaz}</button>`}
+ else{$('sub').textContent=(q.tf?x.siraTf:x.sira)(name(g.turn));act=`<button data-a="pass">${x.pas}</button>`}
+ $('act').innerHTML=act;
+ $('undo').hidden=!hist.length;$('skip').hidden=!!(g.end||g.sel!==null||Object.keys(g.res).length||hist.length);
+ fit()};
+const fit=()=>{for(const e of document.querySelectorAll('.tile')){e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>11&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1))e.style.fontSize=--f+'px'}
+ for(const id of['q','ans'])$(id).style.fontSize='';let k=1;const d=$('disc'),inner=()=>[...d.children].reduce((h,c)=>h+c.offsetHeight,0);
+ while(k>.55&&inner()>d.clientHeight*.74){k-=.05;for(const id of['q','ans']){$(id).style.fontSize='';$(id).style.fontSize=parseFloat(getComputedStyle($(id)).fontSize)*k+'px'}}};
+const over=()=>Math.max(...g.score)>=g.goal;
+const win=()=>{const m=Math.max(...g.score),w=g.score.map((s,i)=>s===m?i:-1).filter(i=>i>=0);
+ $('wt').textContent=w.length>1?t().bera(w.map(name).join(', ')):t().kazan(name(w[0]));
+ $('wr').innerHTML=g.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).map(([s,i])=>`<div class="r" style="background:${COL[i]};${i===2?'color:var(--ink)':''}"><span>${esc(name(i))}</span><span>${s}</span></div>`).join('');
+ document.body.dataset.team=w[0];$('win').hidden=false};
+
+$('home').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.id.slice(2);set[k]=k==='lang'?b.dataset.v:+b.dataset.v;save();home()});
+$('names').addEventListener('input',e=>{const i=+e.target.id.slice(2),v=e.target.value.trim();set.names[i]=v===T.tr.t[i]||v===T.de.t[i]?'':v;save()});
+const start=()=>{g={n:set.n,goal:set.goal,score:Array(set.n).fill(0),first:0};round();save();$('win').hidden=true;render()};
+$('start').onclick=start;$('again').onclick=()=>{g=null;$('win').hidden=true;save();home()};
+$('resume').onclick=()=>render();
+$('rules').onclick=()=>$('help').hidden=false;$('help-x').onclick=()=>$('help').hidden=true;
+$('b-home').onclick=()=>home();
+$('b-lang').onclick=()=>{set.lang=set.lang==='tr'?'de':'tr';save();render()};
+$('board').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||g.end||g.shown||timer)return;const i=+b.dataset.i10;if(g.res[i])return;g.sel=g.sel===i?null:i;save();render()});
+$('act').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a||timer)return;
+ if(a==='ok'||a==='no')return judge(a==='ok');
+ if(a==='show')g.shown=true;
+ if(a==='cancel')g.sel=null;
+ if(a==='pass'){snap();g.pass[g.turn]=true;next()}
+ if(a==='next'){if(over())return win();g.first=(g.first+1)%g.n;round()}
+ save();render()});
+$('flash').onclick=unflash;
+$('undo').onclick=()=>{if(hist.length){g=JSON.parse(hist.pop());save();render()}};
+$('skip').onclick=()=>{draw10();save();render()};
+addEventListener('resize',()=>{if(!$('game').hidden)fit()});
+home();
+}
+</script>
+</body>
+</html>
