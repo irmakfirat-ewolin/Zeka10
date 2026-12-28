@@ -77,6 +77,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .team div{flex:1;overflow:hidden}.team span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800}
 .team small{display:block;font-size:15px;min-height:19px;white-space:nowrap}
 .ic{padding:0;width:56px;flex:none;font-size:16px;font-weight:800}
+#b-all{width:auto;padding:0 16px;white-space:nowrap}
 #board{display:grid;grid-template-columns:1fr minmax(0,1.22fr) 1fr;gap:clamp(10px,1.8vw,24px)}
 .col{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(5px,1.3vh,12px)}
 .tile{width:100%;min-height:0;border-radius:20px;padding:4px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(14px,min(3.7vh,2.35vw),32px);font-weight:800;line-height:1.12;overflow:hidden;overflow-wrap:break-word}
@@ -107,7 +108,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
 </style>
 <section class="scr" id="game" hidden>
- <div id="top"><button class="ic" id="b-home">☰</button><div id="teams"></div><button class="ic" id="b-lang"></button></div>
+ <div id="top"><button class="ic" id="b-home">☰</button><div id="teams"></div><button class="ic" id="b-all" data-i="hepac"></button><button class="ic" id="b-lang"></button></div>
  <div id="board"><div class="col" id="L"></div>
   <div id="mid"><div id="cat"></div><div id="disc"><div id="q"></div><div id="sub"></div><div id="ans"></div></div><div id="act"></div>
    <div id="foot"><button id="undo" data-i="geri"></button><button id="back" data-i="onceki"></button><button id="skip" data-i="degis"></button><button id="stop" data-i="bitir"></button></div></div>
@@ -131,6 +132,7 @@ body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
 </style>
 <button id="flash" hidden></button>
 <div class="dlg" id="help" hidden><div class="box"><h2 data-i="nasil"></h2><ol id="rl"></ol><button class="go" id="help-x" data-i="tamam"></button></div></div>
+<div class="dlg" id="sure" hidden><div class="box" style="text-align:center"><h2 data-i="emin"></h2><div data-i="eminalt"></div><button class="go" id="sure-y" data-i="evetac"></button><button id="sure-n" data-i="vaz" style="background:#e9edf6;min-height:60px"></button></div></div>
 <div class="dlg" id="win" hidden><div class="box"><h2 id="wt"></h2><div id="wr" style="display:grid;gap:8px"></div><button class="go" id="again" data-i="yeni"></button><button id="cont" data-i="oyna" style="background:#e9edf6"></button></div></div>
 <div id="turn"><i></i><span data-i="cevir"></span></div>
 
@@ -2660,13 +2662,13 @@ Ağzında bakla ıslanmamak / Ağzında bakla ıslanmamak (Bohne im Mund) | Sır
 </script>
 <script>
 {
-const VER='1.9', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='2.0', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
+ tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
   t:['Mavi','Pembe','Sarı'],pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
   r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
- de:{dil:'Sprache',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
+ de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
   t:['Blau','Pink','Gelb'],pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
   r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
@@ -2752,7 +2754,7 @@ const render=()=>{
   act=`<button class="main" data-a="show">${x.goster}</button><button data-a="cancel">${x.vaz}</button>`}
  else{act=`<button data-a="pass">${x.pas}</button>`}
  $('act').innerHTML=act;
- $('undo').hidden=!hist.length;$('skip').hidden=!!(g.end||g.sel!==null||Object.keys(g.res).length||hist.length);$('back').hidden=$('skip').hidden||!prev.length;
+ $('undo').hidden=!hist.length;$('skip').hidden=!!(g.end||g.sel!==null||Object.keys(g.res).length||hist.length);$('b-all').hidden=g.end&&!g.ask;$('back').hidden=$('skip').hidden||!prev.length;
  fit()};
 const fit=()=>{for(const e of document.querySelectorAll('.tile')){e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>11&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1))e.style.fontSize=--f+'px'}
  const d=$('disc'),D=d.clientHeight,pick=d.classList.contains('pick'),rev=d.classList.contains('rev');d.style.setProperty('--d',D+'px');
@@ -2783,6 +2785,8 @@ $('act').addEventListener('click',e=>{const a=e.target.closest('button')?.datase
  if(a==='next'){g.first=(g.first+1)%g.n;round()}
  save();render()});
 $('flash').onclick=unflash;
+$('b-all').onclick=()=>{if(!timer)$('sure').hidden=false};$('sure-n').onclick=()=>$('sure').hidden=true;
+$('sure-y').onclick=()=>{$('sure').hidden=true;if(g.end&&!g.ask)return;if(!g.end){snap();finish()}g.ask=false;save();render()};
 $('stop').onclick=win;$('cont').onclick=()=>{$('win').hidden=true;render()};
 $('undo').onclick=()=>{if(hist.length){g=JSON.parse(hist.pop());save();render()}};
 $('skip').onclick=()=>{prev.push(JSON.stringify(g));fresh();save();render()};
