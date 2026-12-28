@@ -91,13 +91,13 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #ans .fl{height:26vh;margin:auto;border-radius:12px}#ans .fl.s{height:12vh;margin-top:1vh}#q .fl{height:13vh;margin:auto;border-radius:8px}
 .sw{display:inline-block;width:1em;height:1em;border-radius:50%;border:.07em solid #17203a66;box-shadow:0 0 0 .05em #fff;vertical-align:-.13em;margin-right:.32em}
 #ans .sw{display:block;width:2.1em;height:2.1em;max-height:20vh;aspect-ratio:1;margin:0 auto .18em}
-#q small{display:block;font-size:.62em;color:var(--t0);margin-bottom:.35em}
 #cat{font-size:clamp(13px,2.1vh,17px);font-weight:800;color:#5a6482}
 #mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center}
 #disc{width:min(100%,60vh);aspect-ratio:1;flex:0 1 auto;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #ffffff59;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5%;gap:1.4vh}
 #q{font-size:clamp(18px,min(4.3vh,2.9vw),38px);font-weight:900;line-height:1.12;text-wrap:balance;width:92%;overflow-wrap:break-word}
 #sub{font-size:clamp(14px,2.3vh,19px);max-width:88%;color:#3d4763;text-wrap:balance}
 #ans{width:100%;font-size:clamp(26px,min(11vh,7.4vw),96px);font-weight:900;line-height:1.08;text-wrap:balance;max-width:100%}
+#ans.rev{color:#fff;border-radius:.42em;padding:.22em .3em .26em}#ans.rev{width:92%}#ans.tf{white-space:nowrap}#ans.rev:empty{display:none}
 #act{display:flex;gap:12px;width:100%;justify-content:center;min-height:clamp(52px,10vh,84px)}
 #act button{flex:1;max-width:330px;font-size:clamp(18px,3.2vh,27px);font-weight:900;border-radius:22px}
 #act .ok{background:var(--ok);color:#fff;border:3px solid #fff}#act .no{background:var(--no);color:#fff;border:3px solid #fff}#act .main{background:var(--ink);color:#fff}
@@ -134,7 +134,7 @@ body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
 
 <!-- SORULAR. "?" soru, "+" doğru, "-" yanlış, "madde | cevap". Türkçe / Almanca. -->
 <script type="text/plain" id="kartlar">
-? Devam filmi de çekilmiştir / Davon gibt es eine Fortsetzung
+? Hangi filmin devamı çekildi? / Von welchem Film gibt es eine Fortsetzung?
 + Rocky
 + Terminatör / Terminator
 + Matrix
@@ -160,7 +160,7 @@ $ | Dolar / Dollar
 § | Paragraf / Paragraf
 #genel
 
-? Parfümü olan bir markadır / Diese Marke verkauft Parfüm
+? Hangi markanın parfümü vardır? / Welche Marke verkauft Parfüm?
 + Chanel
 + Dior
 + Lancôme
@@ -173,7 +173,7 @@ $ | Dolar / Dollar
 - Samsonite
 #marka
 
-? Güneş sisteminde bir gezegendir / Ist ein Planet in unserem Sonnensystem
+? Hangisi Güneş sistemindeki gezegenlerden biridir? / Was ist ein Planet in unserem Sonnensystem?
 + Mars
 + Venüs / Venus
 + Jüpiter / Jupiter
@@ -183,10 +183,10 @@ $ | Dolar / Dollar
 + Uranüs / Uranus
 - Güneş / Sonne
 - Ay / Mond
-- Plüton / Pluto
+- Kutup Yıldızı / Polarstern
 #bilim
 
-? Hangi yüzyılda oldu? / In welchem Jahrhundert war das?
+? Bu olay hangi yüzyılda oldu? / In welchem Jahrhundert war das?
 İstanbul'un fethi / Eroberung von Istanbul | 15. yüzyıl (1453) / 15. Jh. (1453)
 Malazgirt Savaşı / Schlacht von Manzikert | 11. yüzyıl (1071) / 11. Jh. (1071)
 Kurtuluş Savaşı / Türkischer Befreiungskrieg | 20. yüzyıl / 20. Jh.
@@ -199,7 +199,7 @@ Korona salgını / Corona-Pandemie | 21. yüzyıl / 21. Jh.
 Berlin Duvarı'nın yıkılışı / Fall der Berliner Mauer | 20. yüzyıl (1989) / 20. Jh. (1989)
 #tarih
 
-? Adındaki eksik renk hangisi? / Welche Farbe fehlt im Namen?
+? Boşluğa hangi renk gelir? / Welche Farbe fehlt?
 ___ Panter / Der ___ Panther | Pembe / Rosarote
 ___ Başlıklı Kız / ___käppchen | Kırmızı / Rot
 ___ Saray (Washington) / Das ___ Haus (Washington) | Beyaz / Weiße
@@ -212,7 +212,7 @@ ___peace (çevre örgütü) / ___peace (Umweltorganisation) | Green (yeşil) / G
 Deep ___ (müzik grubu) / Deep ___ (Band) | Purple (mor) / Purple (Lila)
 #genel
 
-? Hangi yüzyılda icat edildi? / In welchem Jahrhundert erfunden?
+? Bu, hangi yüzyılda ortaya çıktı? / In welchem Jahrhundert kam das auf?
 Telefon | 19. yüzyıl / 19. Jh.
 Uçak / Flugzeug | 20. yüzyıl / 20. Jh.
 Matbaa (Gutenberg) / Buchdruck (Gutenberg) | 15. yüzyıl / 15. Jh.
@@ -238,7 +238,7 @@ Prenses Fiona / Prinzessin Fiona | Şrek / Shrek
 Fare Jerry / Maus Jerry | Tom ve Jerry / Tom und Jerry
 #film
 
-? Ünlü bir Türk sporcudur / Ist ein bekannter türkischer Sportler
+? Hangisi ünlü bir Türk sporcudur? / Wer ist ein bekannter türkischer Sportler?
 + Naim Süleymanoğlu
 + Arda Güler
 + Hidayet Türkoğlu
@@ -251,7 +251,7 @@ Fare Jerry / Maus Jerry | Tom ve Jerry / Tom und Jerry
 - Haluk Bilginer
 #spor
 
-? Türkiye'de hangi ilde? / In welcher türkischen Provinz?
+? Burası Türkiye'nin hangi ilinde? / In welcher türkischen Provinz ist das?
 Peri bacaları (Göreme) / Feenkamine (Göreme) | Nevşehir
 Pamukkale | Denizli
 Nemrut Dağı heykelleri / Statuen am Nemrut Dağı | Adıyaman
@@ -277,7 +277,7 @@ Acun (Survivor) | Ilıcalı
 Kemal (Şaban) / Kemal (Komiker, „Şaban“) | Sunal
 #genel
 
-? "En İyi Film" Oscar'ını kazandı / Gewann den Oscar als „Bester Film“
+? Hangi film "En İyi Film" Oscar'ını kazandı? / Welcher Film gewann den Oscar als „Bester Film“?
 + Titanik / Titanic
 + Gladyatör / Gladiator
 + Baba / Der Pate
@@ -303,20 +303,20 @@ Rapid Wien (Viyana) / Rapid Wien | Futbol / Fußball
 Vienna Capitals (Viyana) / Vienna Capitals | Buz hokeyi / Eishockey
 #spor
 
-? Bu kişi ne ile ünlüdür? / Wofür ist diese Person bekannt?
+? Bu kişi hangi mesleğiyle ünlüdür? / Mit welchem Beruf wurde diese Person berühmt?
 Pelé | Futbolcu / Fußballer
 Pablo Picasso | Ressam / Maler
 Mozart | Besteci / Komponist
 Michael Jackson | Şarkıcı / Sänger
 Muhammed Ali / Muhammad Ali | Boksör / Boxer
-Mimar Sinan / Sinan (Osmanisches Reich) | Mimar (Selimiye Camii) / Architekt (Selimiye-Moschee)
+Koca Sinan (Osmanlı dönemi) / Sinan (Osmanisches Reich) | Mimar / Architekt
 Albert Einstein | Fizikçi / Physiker
 Michael Schumacher | Formula 1 pilotu / Formel-1-Fahrer
 Charlie Chaplin | Oyuncu, komedyen / Schauspieler, Komiker
 William Shakespeare | Yazar / Schriftsteller
 #genel
 
-? Hangi ülkenin lideriydi? / Welches Land regierte diese Person?
+? Bu kişi hangi ülkenin lideriydi? / Welches Land regierte diese Person?
 Adolf Hitler | Almanya / Deutschland
 Benito Mussolini | İtalya / Italien
 Saddam Hüseyin / Saddam Hussein | Irak
@@ -329,7 +329,7 @@ Margaret Thatcher | İngiltere (Birleşik Krallık) / Großbritannien
 Lenin | Sovyetler Birliği (Rusya) / Sowjetunion (Russland)
 #tarih
 
-? Sonuç kaç? / Was ist das Ergebnis?
+? Bu işlemin sonucu kaç? / Was ist das Ergebnis?
 12 × 12 | 144
 80'in yarısı / Die Hälfte von 80 | 40
 1000 − 350 | 650
@@ -342,7 +342,7 @@ Bir düzinenin iki katı / Das Doppelte von einem Dutzend | 24
 9 × 9 | 81
 #genel
 
-? Hangi millettendi? / Welche Nationalität hatte diese Person?
+? Bu tarihî kişi hangi millettendi? / Welche Nationalität hatte diese Person?
 Napolyon / Napoleon | Fransız / Franzose
 Cengiz Han / Dschingis Khan | Moğol / Mongole
 Jül Sezar / Julius Cäsar | Romalı / Römer
@@ -355,7 +355,7 @@ Sigmund Freud | Avusturyalı / Österreicher
 Yuri Gagarin / Juri Gagarin | Rus / Russe
 #tarih
 
-? Eski Yunan tanrısıdır / Ist eine Gottheit im alten Griechenland
+? Hangisi eski Yunan tanrılarından biridir? / Wer ist eine Gottheit im alten Griechenland?
 + Zeus
 + Poseidon
 + Afrodit / Aphrodite
@@ -368,7 +368,7 @@ Yuri Gagarin / Juri Gagarin | Rus / Russe
 - Ramses
 #din
 
-? Bir havayolu şirketidir / Ist eine Fluglinie
+? Hangisi bir havayolu şirketidir? / Was ist eine Fluglinie?
 + Lufthansa
 + Emirates
 + Pegasus
@@ -381,7 +381,7 @@ Yuri Gagarin / Juri Gagarin | Rus / Russe
 - Maersk
 #marka
 
-? Kimyadaki simgesi ne? / Wie lautet das chemische Zeichen?
+? Bu maddenin kimyadaki simgesi nedir? / Wie lautet das chemische Zeichen?
 Oksijen / Sauerstoff | O
 Hidrojen / Wasserstoff | H
 Altın / Gold | Au
@@ -394,7 +394,7 @@ Azot / Stickstoff | N
 Helyum / Helium | He
 #bilim
 
-? Bir peynir çeşididir / Ist eine Käsesorte
+? Hangisi bir peynir çeşididir? / Was ist eine Käsesorte?
 + Gouda
 + Mozzarella
 + Parmesan
@@ -407,7 +407,7 @@ Helyum / Helium | He
 - Chorizo
 #yemek
 
-? Kâşif olarak ünlüdür / Ist als Entdecker bekannt
+? Hangisi kâşif (gezgin) olarak ünlüdür? / Wer ist als Entdecker bekannt?
 + Kristof Kolomb / Christoph Kolumbus
 + Marco Polo
 + Macellan / Magellan
@@ -420,7 +420,7 @@ Helyum / Helium | He
 - Karl Marx
 #tarih
 
-? Avrupa Birliği üyesidir (2027 itibarıyla) / Ist Mitglied der EU (Stand 2027)
+? Hangi ülke Avrupa Birliği üyesidir? (2027) / Welches Land ist Mitglied der EU? (Stand 2027)
 + Avusturya / Österreich
 + Yunanistan / Griechenland
 + Bulgaristan / Bulgarien
@@ -446,7 +446,7 @@ Boğa güreşi / Stierkampf | İspanya / Spanien
 Kivi kuşu / Kiwi (Vogel) | Yeni Zelanda / Neuseeland
 #cografya
 
-? Filmin başrolünde kim var? / Wer spielt die Hauptrolle?
+? Bu filmin başrolünde kim oynuyor? / Wer spielt die Hauptrolle?
 Titanik (Jack) / Titanic (Jack) | Leonardo DiCaprio
 Forrest Gump | Tom Hanks
 Terminatör / Terminator | Arnold Schwarzenegger
@@ -459,20 +459,20 @@ Gladyatör (2000) / Gladiator (2000) | Russell Crowe
 Eşkıya / Eşkıya (türkischer Film) | Şener Şen
 #film
 
-? Bu hangi oyun? / Welches Spiel ist das?
+? Bu ipucu hangi oyunu anlatıyor? / Welches Spiel ist gemeint?
 Bıyıklı, kırmızı şapkalı tesisatçı / Klempner mit Schnurrbart und roter Mütze | Super Mario
-Her şey küp bloklardan / Alles besteht aus Würfeln | Minecraft
-Sapanla kızgın kuş fırlatma / Wütende Vögel mit der Schleuder | Angry Birds
-Yukarıdan düşen şekilleri dizme / Fallende Steine stapeln | Tetris
-Sarı yuvarlak, hayaletlerden kaçar / Gelber Kreis flieht vor Geistern | Pac-Man
-Renkli şekerleri eşleştirme / Bunte Bonbons verbinden | Candy Crush
-Lara Croft | Tomb Raider
-Sokakta Pikachu yakalama / Pikachu auf der Straße fangen | Pokémon Go
-Eski Nokia'da uzayan hayvan / Wird am alten Nokia immer länger | Yılan (Snake) / Snake
-Tapu ve otel alınan masa oyunu / Brettspiel mit Straßen und Hotels | Monopoly
+Her şeyin küp bloklardan yapıldığı oyun / Alles besteht aus Würfeln | Minecraft
+Sapanla kızgın kuşlar fırlatılır / Wütende Vögel mit der Schleuder | Angry Birds
+Yukarıdan düşen şekiller dizilir / Fallende Steine stapeln | Tetris
+Sarı bir yuvarlak hayaletlerden kaçar / Gelber Kreis flieht vor Geistern | Pac-Man
+Aynı renkli şekerler eşleştirilir / Bunte Bonbons verbinden | Candy Crush
+Kahramanı Lara Croft'tur / Heldin ist Lara Croft | Tomb Raider
+Sokakta telefonla Pikachu yakalanır / Pikachu auf der Straße fangen | Pokémon Go
+Eski Nokia telefonlarda yedikçe uzar / Wird am alten Nokia immer länger | Yılan oyunu (Snake) / Snake
+Tapu, ev ve otel alınır / Brettspiel mit Straßen und Hotels | Monopoly
 #genel
 
-? Ana malzemesi nedir? / Was ist die Hauptzutat?
+? Bunun ana malzemesi nedir? / Was ist die Hauptzutat?
 Humus / Hummus | Nohut / Kichererbsen
 Cacık / Cacık (Zaziki) | Yoğurt / Joghurt
 Guacamole / Guacamole | Avokado / Avocado
@@ -480,12 +480,12 @@ Patlamış mısır / Popcorn | Mısır / Mais
 Tahin / Tahin (Sesampaste) | Susam / Sesam
 Tofu | Soya fasulyesi / Sojabohnen
 Pestil / Pestil (türk. Fruchtleder) | Meyve (dut, üzüm) / Obst (Maulbeeren, Trauben)
-Nutella (kuruyemişi) / Nutella (welche Nuss?) | Fındık / Haselnuss
+Nutella (hangi kuruyemiş?) / Nutella (welche Nuss?) | Fındık / Haselnuss
 Bulgur | Buğday / Weizen
 Suşi / Sushi | Pirinç / Reis
 #yemek
 
-? Nobel Ödülü almıştır / Hat einen Nobelpreis bekommen
+? Kim Nobel Ödülü aldı? / Wer hat einen Nobelpreis bekommen?
 + Orhan Pamuk
 + Aziz Sancar
 + Albert Einstein
@@ -498,7 +498,7 @@ Suşi / Sushi | Pirinç / Reis
 - Yaşar Kemal
 #tarih
 
-? Türkiye'den geçen bir nehirdir / Dieser Fluss fließt durch die Türkei
+? Hangi nehir Türkiye'den geçer? / Welcher Fluss fließt durch die Türkei?
 + Fırat / Euphrat
 + Dicle / Tigris
 + Kızılırmak
@@ -511,7 +511,7 @@ Suşi / Sushi | Pirinç / Reis
 - Ren / Rhein
 #cografya
 
-? Zehirli bir hayvandır / Ist ein giftiges Tier
+? Hangi hayvan zehirlidir? / Welches Tier ist giftig?
 + Kobra
 + Akrep / Skorpion
 + Engerek / Viper
@@ -524,7 +524,7 @@ Suşi / Sushi | Pirinç / Reis
 - Fok / Seehund
 #hayvan
 
-? Burası hangi şehirde? / In welcher Stadt steht das?
+? Bu ünlü yer hangi şehirde? / In welcher Stadt ist das?
 Louvre Müzesi / Louvre | Paris
 Schönbrunn Sarayı / Schloss Schönbrunn | Viyana / Wien
 Topkapı Sarayı / Topkapi-Palast | İstanbul / Istanbul
@@ -537,7 +537,7 @@ Sagrada Familia Kilisesi / Sagrada Família | Barselona / Barcelona
 Burj Khalifa | Dubai
 #cografya
 
-? Model hangi otomobil markasının? / Zu welcher Automarke gehört das Modell?
+? Bu model hangi otomobil markasının? / Zu welcher Automarke gehört das Modell?
 Mustang | Ford
 Golf | Volkswagen
 Corolla | Toyota
@@ -550,7 +550,7 @@ Qashqai | Nissan
 A4 | Audi
 #marka
 
-? Eksik sayı kaç? / Welche Zahl fehlt?
+? Boşluğa hangi sayı gelir? / Welche Zahl fehlt?
 Pamuk Prenses ve ___ Cüceler / Schneewittchen und die ___ Zwerge | 7
 Ali Baba ve ___ Haramiler / Ali Baba und die ___ Räuber | 40
 ___ Silahşörler / Die ___ Musketiere | 3
@@ -563,7 +563,7 @@ Levi's ___ (kot pantolon) / Levi's ___ (Jeans) | 501
 Apollo ___ (Ay'a ilk iniş) / Apollo ___ (erste Mondlandung) | 11
 #genel
 
-? Para birimi Euro'dur (2027 itibarıyla) / Dort bezahlt man mit Euro (Stand 2027)
+? Hangi ülkenin para birimi Euro'dur? (2027) / In welchem Land bezahlt man mit Euro? (Stand 2027)
 + Avusturya / Österreich
 + İtalya / Italien
 + Yunanistan / Griechenland
@@ -576,20 +576,20 @@ Apollo ___ (Ay'a ilk iniş) / Apollo ___ (erste Mondlandung) | 11
 - Macaristan / Ungarn
 #cografya
 
-? Hangi hayvandan söz ediyoruz? / Welches Tier ist gemeint?
-Karada en hızlısı / Am schnellsten an Land | Çita / Gepard
-Dünyanın en büyüğü / Das größte der Welt | Mavi balina / Blauwal
-En uzun boylusu / Das höchste | Zürafa / Giraffe
-En büyük kuş / Der größte Vogel | Devekuşu / Strauß
-Karada en ağırı / Das schwerste an Land | Fil / Elefant
-En küçük kuş / Der kleinste Vogel | Sinek kuşu / Kolibri
+? Bu ipucu hangi hayvanı anlatıyor? / Welches Tier ist gemeint?
+Karada en hızlı hayvan / Am schnellsten an Land | Çita / Gepard
+Dünyanın en büyük hayvanı / Das größte der Welt | Mavi balina / Blauwal
+En uzun boylu hayvan / Das höchste | Zürafa / Giraffe
+Dünyanın en büyük kuşu / Der größte Vogel | Devekuşu / Strauß
+Karadaki en ağır hayvan / Das schwerste an Land | Fil / Elefant
+Dünyanın en küçük kuşu / Der kleinste Vogel | Sinek kuşu / Kolibri
 Ağaçta yaşar, çok yavaştır / Lebt am Baum und ist sehr langsam | Tembel hayvan / Faultier
 Çölün gemisi / Das Wüstenschiff | Deve / Kamel
 Ormanların kralı / König der Tiere | Aslan / Löwe
 Bambu yer, siyah beyazdır / Frisst Bambus, schwarz-weiß | Panda
 #hayvan
 
-? Antik dünyanın yedi harikasından biridir / Gehört zu den sieben Weltwundern der Antike
+? Hangisi Antik Dünyanın Yedi Harikası'ndan biridir? / Was gehört zu den sieben Weltwundern der Antike?
 + Keops Piramidi (Gize) / Cheops-Pyramide (Gizeh)
 + Babil'in Asma Bahçeleri / Hängende Gärten von Babylon
 + Efes Artemis Tapınağı / Tempel der Artemis in Ephesos
@@ -602,7 +602,7 @@ Bambu yer, siyah beyazdır / Frisst Bambus, schwarz-weiß | Panda
 - Tac Mahal / Taj Mahal
 #tarih
 
-? Bir dinozordur / Ist ein Dinosaurier
+? Hangisi bir dinozordur? / Was ist ein Dinosaurier?
 + T-Rex
 + Triceratops
 + Velociraptor
@@ -628,33 +628,33 @@ BTS | Güney Kore / Südkorea
 Falco | Avusturya / Österreich
 #muzik
 
-? Kaç tane? / Wie viele?
-Satranç tahtasındaki kare / Felder am Schachbrett | 64
-Bir yıldaki hafta / Wochen im Jahr | 52
-Türk alfabesindeki harf / Buchstaben im türkischen Alphabet | 29
-Yetişkin insandaki diş / Zähne eines Erwachsenen | 32
-Örümceğin bacağı / Beine einer Spinne | 8
-Gökkuşağının rengi / Farben des Regenbogens | 7
-Sahadaki bir futbol takımının oyuncusu / Spieler einer Fußballmannschaft am Feld | 11
-Olimpiyat halkası / Olympische Ringe | 5
-Artık yıldaki gün / Tage im Schaltjahr | 366
-Bir günde kaç saat var? / Stunden am Tag | 24
+? Bunların sayısı kaçtır? / Wie viele sind es?
+Satranç tahtasındaki kareler / Felder am Schachbrett | 64
+Bir yıldaki haftalar / Wochen im Jahr | 52
+Türk alfabesindeki harfler / Buchstaben im türkischen Alphabet | 29
+Yetişkin bir insanın dişleri / Zähne eines Erwachsenen | 32
+Bir örümceğin bacakları / Beine einer Spinne | 8
+Gökkuşağının renkleri / Farben des Regenbogens | 7
+Sahadaki bir futbol takımının oyuncuları / Spieler einer Fußballmannschaft am Feld | 11
+Olimpiyat halkaları / Olympische Ringe | 5
+Artık yıldaki (4 yılda bir) günler / Tage im Schaltjahr | 366
+Bir gündeki saatler / Stunden am Tag | 24
 #genel
 
-? Sayı kaç? / Welche Zahl ist richtig?
+? Doğru sayı kaçtır? / Welche Zahl ist richtig?
 Türkiye'nin il sayısı (2027) / Provinzen der Türkei (Stand 2027) | 81
 Avusturya'nın eyalet sayısı / Bundesländer Österreichs | 9
-ABD bayrağındaki yıldız / Sterne auf der US-Flagge | 50
-Ahtapotun kolu / Arme eines Oktopus | 8
-Piyanonun tuşu / Tasten am Klavier (Piano) | 88
-Sahadaki bir basketbol takımı / Spieler eines Basketballteams am Feld | 5
-Bir düzine / Ein Dutzend | 12
-Karıncanın bacağı / Beine einer Ameise | 6
+ABD bayrağındaki yıldız sayısı / Sterne auf der US-Flagge | 50
+Ahtapotun kol sayısı / Arme eines Oktopus | 8
+Piyanonun tuş sayısı / Tasten am Klavier (Piano) | 88
+Sahadaki bir basketbol takımının oyuncu sayısı / Spieler eines Basketballteams am Feld | 5
+Bir düzine kaç tanedir? / Ein Dutzend | 12
+Karıncanın bacak sayısı / Beine einer Ameise | 6
 Türkiye'nin coğrafi bölge sayısı / Geografische Regionen der Türkei | 7
-İslam'ın şartı / Säulen des Islam | 5
+İslam'ın şartlarının sayısı / Säulen des Islam | 5
 #genel
 
-? Bu hastalığa karşı aşı vardır / Gegen diese Krankheit gibt es eine Impfung
+? Hangi hastalığa karşı aşı vardır? / Gegen welche Krankheit gibt es eine Impfung?
 + Kızamık / Masern
 + Tetanos / Tetanus
 + Kuduz / Tollwut
@@ -667,7 +667,7 @@ Türkiye'nin coğrafi bölge sayısı / Geografische Regionen der Türkei | 7
 - Şeker hastalığı / Diabetes
 #bilim
 
-? Marka hangi ülkeden? / Aus welchem Land kommt die Marke?
+? Bu marka hangi ülkenin markasıdır? / Aus welchem Land kommt die Marke?
 IKEA | İsveç / Schweden
 Samsung | Güney Kore / Südkorea
 Nokia | Finlandiya / Finnland
@@ -680,7 +680,7 @@ Adidas | Almanya / Deutschland
 Sony | Japonya / Japan
 #marka
 
-? Hangi renktir? / Welche Farbe ist es?
+? Bu hangi renktir? / Welche Farbe ist es?
 Garfield | Turuncu / Orange
 Şirinler / Die Schlümpfe | Mavi / Blau
 Şrek / Shrek | Yeşil / Grün
@@ -693,7 +693,7 @@ Minyonlar / Die Minions | Sarı / Gelb
 Süpermen'in pelerini / Umhang von Superman | Kırmızı / Rot
 #genel
 
-? Bu kişi neden korkar? / Wovor hat diese Person Angst?
+? Bu fobisi olan kişi neyden korkar? / Wovor hat man bei dieser Phobie Angst?
 Klostrofobi / Klaustrophobie | Kapalı, dar yer / Enge Räume
 Akrofobi / Akrophobie | Yükseklik / Höhe
 Araknofobi / Arachnophobie | Örümcek / Spinnen
@@ -719,7 +719,7 @@ Game Boy | Nintendo
 Galaxy (cep telefonu) / Galaxy (Handy) | Samsung
 #marka
 
-? Hangi büyük şirkete ait? (2027 itibarıyla) / Zu welchem Konzern gehört das? (Stand 2027)
+? Bu, hangi büyük şirkete ait? (2027) / Zu welchem Konzern gehört das? (Stand 2027)
 Instagram | Meta (Facebook)
 WhatsApp | Meta (Facebook)
 YouTube | Google
@@ -732,7 +732,7 @@ Excel | Microsoft
 iPad | Apple
 #marka
 
-? Bir çöldür / Ist eine Wüste
+? Hangisi bir çöldür? / Was ist eine Wüste?
 + Sahra / Sahara
 + Gobi
 + Kalahari
@@ -745,7 +745,7 @@ iPad | Apple
 - Baykal / Baikal
 #cografya
 
-? Uzaya gitmiştir / War im Weltall
+? Kim uzaya gitti? / Wer war im Weltall?
 + Yuri Gagarin / Juri Gagarin
 + Neil Armstrong
 + Buzz Aldrin
@@ -758,7 +758,7 @@ iPad | Apple
 - Galileo Galilei
 #bilim
 
-? Bir Barış Manço şarkısıdır / Ist ein Lied von Barış Manço
+? Hangisi bir Barış Manço şarkısıdır? / Was ist ein Lied von Barış Manço?
 + Gülpembe
 + Arkadaşım Eşek
 + Domates Biber Patlıcan
@@ -771,7 +771,7 @@ iPad | Apple
 - Tamirci Çırağı
 #muzik
 
-? En yaygın din hangisi? / Was ist die größte Religion im Land?
+? Bu ülkede en yaygın din hangisidir? / Was ist die größte Religion in diesem Land?
 İtalya / Italien | Hristiyanlık / Christentum
 İsrail / Israel | Yahudilik / Judentum
 Hindistan / Indien | Hinduizm / Hinduismus
@@ -784,7 +784,7 @@ Nepal | Hinduizm / Hinduismus
 Azerbaycan / Aserbaidschan | İslam / Islam
 #din
 
-? Hangi dine aittir? / Zu welcher Religion gehört das?
+? Bu, hangi dinle ilgilidir? / Zu welcher Religion gehört das?
 Kâbe / Kaaba | İslam / Islam
 Paskalya / Ostern | Hristiyanlık / Christentum
 Sinagog / Synagoge | Yahudilik / Judentum
@@ -797,7 +797,7 @@ Tevrat / Tora | Yahudilik / Judentum
 Ağlama Duvarı / Klagemauer | Yahudilik / Judentum
 #din
 
-? "Teşekkürler" – hangi dilde? / „Danke“ – in welcher Sprache?
+? Bu, hangi dilde "teşekkürler" demektir? / In welcher Sprache heißt das „Danke“?
 Merci | Fransızca / Französisch
 Gracias | İspanyolca / Spanisch
 Grazie | İtalyanca / Italienisch
@@ -810,7 +810,7 @@ Obrigado | Portekizce / Portugiesisch
 Danke / Teşekkür ederim | Almanca / Türkisch
 #genel
 
-? Bir kahve çeşididir / Ist eine Kaffeespezialität
+? Hangisi bir kahve çeşididir? / Was ist eine Kaffeespezialität?
 + Espresso
 + Latte Macchiato
 + Cappuccino
@@ -823,7 +823,7 @@ Danke / Teşekkür ederim | Almanca / Türkisch
 - Tiramisu
 #yemek
 
-? Bir akaryakıt (benzin) şirketidir / Ist eine Mineralölfirma (Tankstellen)
+? Hangisi bir akaryakıt (benzin) şirketidir? / Was ist eine Mineralölfirma (Tankstellen)?
 + Shell
 + BP
 + OMV
@@ -836,7 +836,7 @@ Danke / Teşekkür ederim | Almanca / Türkisch
 - Caterpillar
 #marka
 
-? Hababam Sınıfı filmlerinde oynadı / Spielte in den „Hababam Sınıfı“-Filmen
+? Hababam Sınıfı filmlerinde kim oynadı? / Wer spielte in den „Hababam Sınıfı“-Filmen?
 + Kemal Sunal
 + Tarık Akan
 + Münir Özkul
@@ -849,7 +849,7 @@ Danke / Teşekkür ederim | Almanca / Türkisch
 - Barış Manço
 #film
 
-? Bir Kemal Sunal filmidir / Ist ein Film mit Kemal Sunal
+? Kemal Sunal hangi filmde oynadı? / In welchem Film spielt Kemal Sunal?
 + Tosun Paşa
 + Kapıcılar Kralı
 + Çöpçüler Kralı
@@ -862,7 +862,7 @@ Danke / Teşekkür ederim | Almanca / Türkisch
 - Neşeli Günler
 #film
 
-? Başında kral, kraliçe veya emir vardır (2027 itibarıyla) / Hat einen König, eine Königin oder einen Emir (Stand 2027)
+? Hangi ülkenin başında kral, kraliçe veya emir var? (2027) / Welches Land hat einen König, eine Königin oder einen Emir? (Stand 2027)
 + İspanya / Spanien
 + İngiltere / Großbritannien
 + İsveç / Schweden
@@ -875,7 +875,7 @@ Danke / Teşekkür ederim | Almanca / Türkisch
 - Avusturya / Österreich
 #cografya
 
-? Yaz Olimpiyatları burada yapıldı / Hier gab es Olympische Sommerspiele
+? Yaz Olimpiyatları hangi şehirde yapıldı? / In welcher Stadt gab es Olympische Sommerspiele?
 + Atina / Athen
 + Londra / London
 + Paris
@@ -888,7 +888,7 @@ Danke / Teşekkür ederim | Almanca / Türkisch
 - Dubai
 #spor
 
-? Burada hangi spor yapılır? / Welche Sportart gehört dazu?
+? Bu yarışma veya lig hangi spora aittir? / Zu welcher Sportart gehört das?
 Wimbledon | Tenis / Tennis
 Tour de France (Fransa Turu) / Tour de France | Bisiklet / Radfahren
 NBA | Basketbol / Basketball
@@ -901,7 +901,7 @@ Gazi Koşusu / Gazi-Rennen (Istanbul) | At yarışı / Pferderennen
 Kitzbühel yarışı / Hahnenkammrennen in Kitzbühel | Kayak / Skifahren
 #spor
 
-? Hangi ülkede? / In welchem Land ist das?
+? Bu ünlü yer hangi ülkede? / In welchem Land ist das?
 Çin Seddi / Große Mauer | Çin / China
 Tac Mahal / Taj Mahal | Hindistan / Indien
 Gize Piramitleri / Pyramiden von Gizeh | Mısır / Ägypten
@@ -914,7 +914,7 @@ Niagara Şelalesi / Niagarafälle | ABD ve Kanada / USA und Kanada
 Mostar Köprüsü / Brücke von Mostar | Bosna Hersek / Bosnien und Herzegowina
 #cografya
 
-? Kâğıtla (kartla) oynanır / Wird mit Karten gespielt
+? Hangisi kâğıtla (kartlarla) oynanır? / Was spielt man mit Karten?
 + Poker
 + Pişti
 + Batak
@@ -927,7 +927,7 @@ Mostar Köprüsü / Brücke von Mostar | Bosna Hersek / Bosnien und Herzegowina
 - Dama / Dame
 #genel
 
-? Araç plakasındaki ülke kodu ne? / Welches Länderkennzeichen steht am Auto?
+? Bu ülkenin araç plakasındaki kodu nedir? / Welches Länderkennzeichen hat dieses Land?
 Almanya / Deutschland | D
 Avusturya / Österreich | A
 İsviçre / Schweiz | CH
@@ -940,7 +940,7 @@ Hırvatistan / Kroatien | HR
 Yunanistan / Griechenland | GR
 #cografya
 
-? İlin plaka kodu kaç? / Welche Kennzeichen-Nummer hat die Stadt?
+? Bu ilin plaka kodu kaçtır? / Welche Kennzeichen-Nummer hat diese türkische Stadt?
 İstanbul / Istanbul | 34
 Ankara | 06
 İzmir / Izmir | 35
@@ -953,7 +953,7 @@ Gaziantep | 27
 Kayseri | 38
 #cografya
 
-? Türkiye'de bir göldür / Ist ein See in der Türkei
+? Hangi göl Türkiye'dedir? / Welcher See liegt in der Türkei?
 + Van Gölü / Van-See
 + Tuz Gölü / Tuz Gölü (Salzsee)
 + Eğirdir
@@ -966,7 +966,7 @@ Kayseri | 38
 - Loch Ness
 #cografya
 
-? Başkenti neresi? / Wie heißt die Hauptstadt?
+? Bu ülkenin başkenti neresidir? / Wie heißt die Hauptstadt?
 Fransa / Frankreich | Paris
 Rusya / Russland | Moskova / Moskau
 Japonya / Japan | Tokyo / Tokio
@@ -979,7 +979,7 @@ ABD / USA | Washington
 Avustralya / Australien | Kanberra / Canberra
 #cografya
 
-? Kitabı kim yazdı? / Wer schrieb dieses Buch?
+? Bu eseri kim yazdı? / Wer schrieb dieses Werk?
 Harry Potter | J. K. Rowling
 Romeo ve Juliet / Romeo und Julia | Shakespeare
 Suç ve Ceza / Schuld und Sühne | Dostoyevski / Dostojewski
@@ -1005,7 +1005,7 @@ Aşk (2009) / Die vierzig Geheimnisse der Liebe | Elif Şafak
 Seyahatname / Seyahatname (Reisebuch) | Evliya Çelebi
 #sanat
 
-? Bu dizinin başrolünde kim var? / Wer spielt die Hauptrolle in dieser türkischen Serie?
+? Bu dizinin başrolünde kim oynadı? / Wer spielt die Hauptrolle in dieser türkischen Serie?
 Kurtlar Vadisi (Polat Alemdar) | Necati Şaşmaz
 Muhteşem Yüzyıl (Süleyman) | Halit Ergenç
 Aşk-ı Memnu (Behlül) | Kıvanç Tatlıtuğ
@@ -1018,7 +1018,7 @@ Avrupa Yakası (Aslı) | Gülse Birsel
 Behzat Ç. | Erdal Beşikçioğlu
 #film
 
-? Bununla kim ünlü oldu? / Wer wurde damit berühmt?
+? Bu buluş kiminle anılır? / Mit wem verbindet man das?
 Telefon | Graham Bell
 Ampul / Glühbirne | Thomas Edison
 Dinamit / Dynamit | Alfred Nobel
@@ -1031,7 +1031,7 @@ Yerçekimi ve elma / Schwerkraft und Apfel | Isaac Newton
 Facebook | Mark Zuckerberg
 #bilim
 
-? Bu sanat eseri kimin? / Von wem ist dieses Kunstwerk?
+? Bu sanat eserini kim yaptı? / Von wem ist dieses Kunstwerk?
 Mona Lisa | Leonardo da Vinci
 Son Akşam Yemeği / Das letzte Abendmahl | Leonardo da Vinci
 Yıldızlı Gece / Sternennacht | Vincent van Gogh
@@ -1044,20 +1044,20 @@ Davut heykeli / David-Statue | Michelangelo
 Eriyen saatler / Zerfließende Uhren | Salvador Dalí
 #sanat
 
-? İlk kim yaptı? / Wer war der oder die Erste?
-Uzaya çıkan insan / Mensch im Weltall | Yuri Gagarin / Juri Gagarin
-Ay'a ayak basan insan / Mensch am Mond | Neil Armstrong
-Uzaya giden Türk / Türke im Weltall | Alper Gezeravcı
-Türkiye'nin cumhurbaşkanı / Präsident der Türkei | Atatürk
-ABD başkanı / Präsident der USA | George Washington
-Türkiye'nin kadın başbakanı / Ministerpräsidentin der Türkei | Tansu Çiller
-Nobel alan Türk / Türke mit Nobelpreis | Orhan Pamuk
-Türk kadın savaş pilotu / Türkische Kampfpilotin | Sabiha Gökçen
-Motorlu uçakla uçan / Flug mit einem Motorflugzeug | Wright Kardeşler / Brüder Wright
-Dünyaya gelen insan (dinlere göre) / Mensch auf Erden (laut Religionen) | Hz. Âdem / Adam
+? Bu kişi kim? / Wer ist gemeint?
+Uzaya çıkan ilk insan / Erster Mensch im Weltall | Yuri Gagarin / Juri Gagarin
+Ay'a ayak basan ilk insan / Erster Mensch am Mond | Neil Armstrong
+Uzaya giden ilk Türk / Erster Türke im Weltall | Alper Gezeravcı
+Türkiye'nin ilk cumhurbaşkanı / Erster Präsident der Türkei | Atatürk
+ABD'nin ilk başkanı / Erster Präsident der USA | George Washington
+Türkiye'nin ilk kadın başbakanı / Erste Ministerpräsidentin der Türkei | Tansu Çiller
+Nobel Ödülü alan ilk Türk / Erster Türke mit Nobelpreis | Orhan Pamuk
+İlk Türk kadın savaş pilotu / Erste türkische Kampfpilotin | Sabiha Gökçen
+Motorlu uçakla uçan ilk kişiler / Erster Flug mit einem Motorflugzeug | Wright Kardeşler / Brüder Wright
+Dinlere göre ilk insan / Erster Mensch laut Religionen | Hz. Âdem / Adam
 #tarih
 
-? Türkiye'de nesiyle meşhur? Hangi il? / Für welche türkische Provinz ist das typisch?
+? Bu lezzet hangi ilimizin meşhur lezzetidir? / Für welche türkische Provinz ist das typisch?
 Künefe | Hatay
 Baklava | Gaziantep
 Pastırma ve mantı / Pastırma und Mantı | Kayseri
@@ -1070,7 +1070,7 @@ Pişmaniye / Pişmaniye (Zuckerwatte-Süßigkeit) | Kocaeli (İzmit)
 Cağ kebabı / Cağ-Kebab | Erzurum
 #yemek
 
-? Bu yemek hangi ülkeden? / Aus welchem Land kommt das Gericht?
+? Bu yemek hangi ülkenin yemeğidir? / Aus welchem Land kommt das Gericht?
 Pizza | İtalya / Italien
 Suşi / Sushi | Japonya / Japan
 Viyana şnitzeli / Wiener Schnitzel | Avusturya / Österreich
@@ -1083,7 +1083,7 @@ Baget ekmeği / Baguette | Fransa / Frankreich
 Çiğ köfte / Çiğ Köfte | Türkiye / Türkei
 #yemek
 
-? Bayrağında hilal (ay) vardır / Hat einen Halbmond auf der Flagge
+? Hangi ülkenin bayrağında hilal (ay) vardır? / Welches Land hat einen Halbmond auf der Flagge?
 + Türkiye / Türkei | [f:tr]
 + Azerbaycan / Aserbaidschan | [f:az]
 + Pakistan | [f:pk]
@@ -1096,7 +1096,7 @@ Baget ekmeği / Baguette | Fransa / Frankreich
 - Fas / Marokko | [f:ma]
 #cografya
 
-? Bir ada ülkesidir / Ist ein Inselstaat
+? Hangisi bir ada ülkesidir? / Was ist ein Inselstaat?
 + Japonya / Japan
 + Kıbrıs / Zypern
 + Malta
@@ -1109,7 +1109,7 @@ Baget ekmeği / Baguette | Fransa / Frankreich
 - Güney Kore / Südkorea
 #cografya
 
-? Türkiye'nin kara komşusudur / Hat eine Landgrenze zur Türkei
+? Hangi ülkenin Türkiye ile kara sınırı vardır? / Welches Land hat eine Landgrenze zur Türkei?
 + Yunanistan / Griechenland
 + Bulgaristan / Bulgarien
 + Gürcistan / Georgien
@@ -1122,7 +1122,7 @@ Baget ekmeği / Baguette | Fransa / Frankreich
 - Lübnan / Libanon
 #cografya
 
-? Hangi enstrümanı çalar? / Welches Instrument spielt diese Person?
+? Bu müzisyen hangi çalgıyla ünlüdür? / Mit welchem Instrument wurde diese Person berühmt?
 Neşet Ertaş | Bağlama (saz) / Saz (Bağlama)
 Louis Armstrong | Trompet / Trompete
 Jimi Hendrix | Gitar / Gitarre
@@ -1148,7 +1148,7 @@ Jailhouse Rock | Elvis Presley
 I Will Always Love You (Bodyguard) | Whitney Houston
 #muzik
 
-? Bu Türkçe şarkıyla kim ünlü? / Wer ist mit diesem türkischen Song bekannt?
+? Bu şarkıyı hangi Türk sanatçı söyledi? / Welcher türkische Star singt diesen Song?
 Şımarık (öpücüklü) / Şımarık („Kiss Kiss“) | Tarkan
 Firuze | Sezen Aksu
 Tamirci Çırağı | Cem Karaca
@@ -1161,7 +1161,7 @@ Uzun İnce Bir Yoldayım | Âşık Veysel
 Gülpembe | Barış Manço
 #muzik
 
-? Hangi grubun üyesi(ydi)? / Zu welcher Band gehört(e) diese Person?
+? Bu sanatçı hangi müzik grubunda yer aldı? / In welcher Band war diese Person?
 Freddie Mercury | Queen
 John Lennon | The Beatles
 Mick Jagger | The Rolling Stones
@@ -1174,7 +1174,7 @@ Beyoncé | Destiny's Child
 Mazhar Alanson | MFÖ
 #muzik
 
-? Vurmalı bir çalgıdır / Ist ein Schlaginstrument
+? Hangisi vurmalı bir çalgıdır? / Was ist ein Schlaginstrument?
 + Davul / Große Trommel (Davul)
 + Darbuka
 + Zil / Becken
@@ -1187,7 +1187,7 @@ Mazhar Alanson | MFÖ
 - Klarnet / Klarinette
 #muzik
 
-? Telli bir çalgıdır / Ist ein Saiteninstrument
+? Hangisi telli bir çalgıdır? / Was ist ein Saiteninstrument?
 + Bağlama / Saz (Bağlama)
 + Ud / Oud
 + Kanun / Kanun (Zither)
@@ -1200,7 +1200,7 @@ Mazhar Alanson | MFÖ
 - Obua / Oboe
 #muzik
 
-? Bu filmde Tom Hanks oynadı / In diesem Film spielt Tom Hanks mit
+? Tom Hanks hangi filmde oynadı? / In welchem Film spielt Tom Hanks?
 + Forrest Gump
 + Yeşil Yol / The Green Mile
 + Er Ryan'ı Kurtarmak / Der Soldat James Ryan
@@ -1226,7 +1226,7 @@ Mazhar Alanson | MFÖ
 "Ona reddedemeyeceği bir teklif yapacağım." / „Ein Angebot, das er nicht ablehnen kann.“ | Baba / Der Pate
 #film
 
-? İkilinin öbür yarısı kim? / Wie heißt die zweite Hälfte des Duos?
+? Bu ikilinin diğer ismi kim? / Wie heißt die zweite Hälfte des Duos?
 Sherlock Holmes ve … / Sherlock Holmes und … | Doktor Watson
 Romeo ve … / Romeo und … | Juliet / Julia
 Karagöz ve … / Karagöz und … (Schattenspiel) | Hacivat
@@ -1252,7 +1252,7 @@ Burhan Altıntop | Avrupa Yakası
 Bihter Ziyagil | Aşk-ı Memnu
 #film
 
-? Film yönetmeni olarak ünlüdür / Ist als Filmregisseur bekannt
+? Kim film yönetmeni olarak ünlüdür? / Wer ist als Filmregisseur bekannt?
 + Steven Spielberg
 + Alfred Hitchcock
 + Quentin Tarantino
@@ -1265,7 +1265,7 @@ Bihter Ziyagil | Aşk-ı Memnu
 - Agatha Christie
 #film
 
-? Dedektif veya polis karakteridir / Ist eine Detektiv- oder Polizeifigur
+? Hangi karakter dedektif veya polistir? / Welche Figur ist Detektiv oder Polizist?
 + Sherlock Holmes
 + Hercule Poirot
 + Komiser Kolombo / Columbo
@@ -1278,7 +1278,7 @@ Bihter Ziyagil | Aşk-ı Memnu
 - Forrest Gump
 #film
 
-? Sahada bir takımda kaç oyuncu var? / Wie viele Spieler hat ein Team am Feld?
+? Bu sporda bir takım sahaya kaç oyuncuyla çıkar? / Wie viele Spieler hat ein Team am Feld?
 Futbol / Fußball | 11
 Basketbol / Basketball | 5
 Salon voleybolu / Hallen-Volleyball | 6
@@ -1291,7 +1291,7 @@ Rugby (Union) | 15
 Kriket / Cricket | 11
 #spor
 
-? Erkekler Futbol Dünya Kupası nerede yapıldı? / Wo fand die Fußball-WM der Männer statt?
+? Futbol Dünya Kupası bu yılda hangi ülkede yapıldı? (erkekler) / Wo fand die Fußball-WM in diesem Jahr statt? (Männer)
 2026 | ABD, Kanada, Meksika / USA, Kanada, Mexiko
 2022 | Katar
 2018 | Rusya / Russland
@@ -1304,7 +1304,7 @@ Kriket / Cricket | 11
 1990 | İtalya / Italien
 #spor
 
-? Kaç kez dünya şampiyonu oldu? (erkek futbol, 2027 itibarıyla) / Wie oft Fußball-Weltmeister? (Männer, Stand 2027)
+? Bu ülke futbolda kaç kez dünya şampiyonu oldu? (erkekler, 2027) / Wie oft war dieses Land Fußball-Weltmeister? (Männer, Stand 2027)
 Brezilya / Brasilien | 5
 Almanya / Deutschland | 4
 İtalya / Italien | 4
@@ -1319,7 +1319,7 @@ Portekiz / Portugal | 0
 
 ? Bu stat hangi takımın? / Welches Team spielt in diesem Stadion?
 RAMS Park (Ali Sami Yen) | Galatasaray
-Chobani / Şükrü Saracoğlu Stadı | Fenerbahçe
+Chobani Stadı (Şükrü Saracoğlu) / Chobani-Stadion (Şükrü Saracoğlu) | Fenerbahçe
 Tüpraş Stadı (Dolmabahçe) / Tüpraş-Stadion (Istanbul) | Beşiktaş
 Santiago Bernabéu | Real Madrid
 Camp Nou | Barcelona
@@ -1330,7 +1330,7 @@ Papara Park (Akyazı) | Trabzonspor
 Allianz Stadion (Viyana) / Allianz Stadion (Wien) | Rapid Wien
 #spor
 
-? Hangi sporla ünlü? / Mit welchem Sport wurde diese Person berühmt?
+? Bu kişi hangi sporla ünlüdür? / Mit welchem Sport wurde diese Person berühmt?
 Cristiano Ronaldo | Futbol / Fußball
 Michael Jordan | Basketbol / Basketball
 Serena Williams | Tenis / Tennis
@@ -1343,7 +1343,7 @@ Marcel Hirscher | Kayak / Skifahren
 Eda Erdem | Voleybol / Volleyball
 #spor
 
-? Galatasaray'da oynadı / Hat bei Galatasaray gespielt
+? Hangi futbolcu Galatasaray'da oynadı? / Wer hat bei Galatasaray gespielt?
 + Gheorghe Hagi
 + Didier Drogba
 + Wesley Sneijder
@@ -1356,7 +1356,7 @@ Eda Erdem | Voleybol / Volleyball
 - Lionel Messi
 #spor
 
-? Formula 1'de yarıştı / Fuhr in der Formel 1
+? Kim Formula 1'de yarıştı? / Wer fuhr in der Formel 1?
 + Michael Schumacher
 + Lewis Hamilton
 + Max Verstappen
@@ -1369,7 +1369,7 @@ Eda Erdem | Voleybol / Volleyball
 - Toprak Razgatlıoğlu
 #spor
 
-? Anavatanı Amerika kıtasıdır / Stammt ursprünglich aus Amerika
+? Hangisi dünyaya Amerika kıtasından yayıldı? / Was stammt ursprünglich aus Amerika?
 + Domates / Tomate
 + Patates / Kartoffel
 + Mısır / Mais
@@ -1382,20 +1382,20 @@ Eda Erdem | Voleybol / Volleyball
 - Çay / Tee
 #yemek
 
-? Neyden yapılır? / Woraus wird das gemacht?
+? Bu yiyecek neyden yapılır? / Woraus wird das gemacht?
 Çikolata / Schokolade | Kakao
 Peynir / Käse | Süt / Milch
 Pekmez / Pekmez (Sirup) | Üzüm / Trauben
 Badem ezmesi / Marzipan | Badem / Mandeln
 Leblebi / Leblebi (Knabberei) | Nohut / Kichererbsen
-Un kurabiyesinin unu / Normales Mehl | Buğday / Weizen
-Cips / Chips | Patates / Kartoffeln
-Turşu (en bilineni) / Essiggurkerl | Salatalık / Gurken
+Ekmeklik un / Brotmehl | Buğday / Weizen
+Tahin helvası / Halva | Tahin (susam) / Tahin (Sesam)
+Patates püresi / Kartoffelpüree | Patates / Kartoffeln
 Salça / Tomatenmark | Domates / Tomaten
 Tereyağı / Butter | Süt (kaymak) / Milch (Rahm)
 #yemek
 
-? Bu lezzet hangi ülkeyle özdeş? / Für welches Land ist diese Speise typisch?
+? Bu lezzet en çok hangi ülkeyle anılır? / Für welches Land ist diese Speise typisch?
 Döner | Türkiye / Türkei
 Risotto | İtalya / Italien
 Suvlaki / Souvlaki | Yunanistan / Griechenland
@@ -1405,10 +1405,10 @@ Tacin (güveç) / Tajine | Fas / Marokko
 Ćevapčići (Boşnak köfte) / Ćevapčići | Bosna Hersek / Bosnien und Herzegowina
 Ramen | Japonya / Japan
 Kruvasan / Croissant | Fransa / Frankreich
-Tikka Masala, körili / Curry (Tikka Masala) | Hindistan / Indien
+Körili tavuk / Curry-Huhn | Hindistan / Indien
 #yemek
 
-? Bir baharattır / Ist ein Gewürz
+? Hangisi bir baharattır? / Was ist ein Gewürz?
 + Kimyon / Kreuzkümmel
 + Tarçın / Zimt
 + Zerdeçal / Kurkuma
@@ -1421,7 +1421,7 @@ Tikka Masala, körili / Curry (Tikka Masala) | Hindistan / Indien
 - Nişasta / Stärke
 #yemek
 
-? Bir makarna çeşididir / Ist eine Nudelsorte
+? Hangisi bir makarna çeşididir? / Was ist eine Nudelsorte?
 + Spagetti / Spaghetti
 + Penne
 + Fusilli
@@ -1434,7 +1434,7 @@ Tikka Masala, körili / Curry (Tikka Masala) | Hindistan / Indien
 - Espresso
 #yemek
 
-? Memeli bir hayvandır / Ist ein Säugetier
+? Hangisi memeli bir hayvandır? / Was ist ein Säugetier?
 + Yunus / Delfin
 + Yarasa / Fledermaus
 + Mavi balina / Blauwal
@@ -1447,7 +1447,7 @@ Tikka Masala, körili / Curry (Tikka Masala) | Hindistan / Indien
 - Timsah / Krokodil
 #hayvan
 
-? Bu, hangi hayvanın cinsidir? / Von welchem Tier ist das eine Rasse?
+? Bu cins hangi hayvana aittir? / Von welchem Tier ist das eine Rasse?
 Kangal | Köpek / Hund
 Labrador | Köpek / Hund
 Sibirya kurdu (Husky) / Husky | Köpek / Hund
@@ -1460,7 +1460,7 @@ Merinos / Merino | Koyun / Schaf
 Denizli | Horoz (tavuk) / Hahn (Huhn)
 #hayvan
 
-? Yavrusuna ne denir? / Wie heißt das Jungtier?
+? Bu hayvanın yavrusuna ne denir? / Wie heißt das Jungtier?
 At / Pferd | Tay / Fohlen
 Koyun / Schaf | Kuzu / Lamm
 İnek / Kuh | Buzağı (dana) / Kalb
@@ -1473,7 +1473,7 @@ Kelebek / Schmetterling | Tırtıl / Raupe
 Kaz / Gans | Palaz / Küken (Gössel)
 #hayvan
 
-? Bir kuştur / Ist ein Vogel
+? Hangisi bir kuştur? / Was ist ein Vogel?
 + Penguen / Pinguin
 + Devekuşu / Strauß
 + Leylek / Storch
@@ -1486,7 +1486,7 @@ Kaz / Gans | Palaz / Küken (Gössel)
 - Yusufçuk / Libelle
 #hayvan
 
-? Kışı uykuda veya dinlenerek geçirir / Hält Winterschlaf, Winterruhe oder Winterstarre
+? Hangi hayvan kış uykusuna yatar? / Welches Tier hält Winterschlaf oder Winterruhe?
 + Kirpi / Igel
 + Yarasa / Fledermaus
 + Dağ sıçanı / Murmeltier
@@ -1499,8 +1499,8 @@ Kaz / Gans | Palaz / Küken (Gössel)
 - Geyik / Hirsch
 #hayvan
 
-? Çiçeği genelde ne renktir? / Welche Farbe hat die Blüte meistens?
-Papatya (yaprakları) / Gänseblümchen (Blütenblätter) | Beyaz / Weiß
+? Bu çiçek genellikle ne renktir? / Welche Farbe hat diese Blume meistens?
+Papatyanın yaprakları / Gänseblümchen (Blütenblätter) | Beyaz / Weiß
 Ayçiçeği / Sonnenblume | Sarı / Gelb
 Gelincik / Klatschmohn | Kırmızı / Rot
 Lavanta / Lavendel | Mor / Lila
@@ -1512,7 +1512,7 @@ Edelweiss (Alp yıldızı) / Edelweiß | Beyaz / Weiß
 Kanola / Raps | Sarı / Gelb
 #hayvan
 
-? Doğada hangi kıtada yaşar? / Auf welchem Kontinent lebt es in freier Natur?
+? Bu hayvan doğada hangi kıtada yaşar? / Auf welchem Kontinent lebt dieses Tier in freier Natur?
 Kanguru / Känguru | Avustralya / Australien
 Koala | Avustralya / Australien
 Zürafa / Giraffe | Afrika
@@ -1538,7 +1538,7 @@ Kalori / Kalorie | Enerji / Energie
 km/saat / km/h | Hız / Geschwindigkeit
 #bilim
 
-? Bu kısaltma neyi anlatır? / Wofür steht die Abkürzung?
+? Bu kısaltma ne demektir? / Wofür steht die Abkürzung?
 WWW | World Wide Web (internet) / World Wide Web
 SMS | Kısa mesaj / Kurznachricht (Short Message Service)
 VIP | Çok önemli kişi / Sehr wichtige Person
@@ -1551,7 +1551,7 @@ ATM | Bankamatik / Geldautomat
 CD | Kompakt disk / Compact Disc
 #bilim
 
-? Vücudun neresindedir? / Wo im Körper befindet sich das?
+? Bu, vücudun neresindedir? / Wo im Körper befindet sich das?
 Kornea / Hornhaut | Göz / Auge
 Retina / Netzhaut | Göz / Auge
 Çekiç kemiği / Hammer (Knochen) | Kulak / Ohr
@@ -1564,7 +1564,7 @@ Aşil tendonu / Achillessehne | Ayak bileği (topuk) / Ferse
 Kaburga / Rippen | Göğüs / Brustkorb
 #bilim
 
-? Bilim insanı olarak ünlüdür / Ist für Wissenschaft berühmt
+? Kim bilim insanı olarak ünlüdür? / Wer ist für Wissenschaft berühmt?
 + Albert Einstein
 + Isaac Newton
 + Marie Curie
@@ -1577,7 +1577,7 @@ Kaburga / Rippen | Göğüs / Brustkorb
 - Johann Strauss
 #bilim
 
-? Yunan alfabesinde bir harftir / Ist ein griechischer Buchstabe
+? Hangisi Yunan alfabesinde bir harftir? / Was ist ein griechischer Buchstabe?
 + Alfa / Alpha
 + Beta
 + Gama / Gamma
@@ -1587,10 +1587,10 @@ Kaburga / Rippen | Göğüs / Brustkorb
 + Sigma
 - Elif
 - Zorro
-- Mega
+- Zenit / Zenit
 #bilim
 
-? Güney Amerika'da bir ülkedir / Ist ein Land in Südamerika
+? Hangi ülke Güney Amerika'dadır? / Welches Land liegt in Südamerika?
 + Brezilya / Brasilien
 + Arjantin / Argentinien
 + Peru
@@ -1603,7 +1603,7 @@ Kaburga / Rippen | Göğüs / Brustkorb
 - Filipinler / Philippinen
 #cografya
 
-? Resmî dili Türkçe veya bir Türk dilidir / Amtssprache ist Türkisch oder eine Turksprache
+? Hangi ülkenin resmî dili Türkçe veya Türkçeye akraba bir dildir? / Wo ist Türkisch oder eine Turksprache Amtssprache?
 + Türkiye / Türkei
 + KKTC / Nordzypern (TRNZ)
 + Azerbaycan / Aserbaidschan
@@ -1629,7 +1629,7 @@ Kaburga / Rippen | Göğüs / Brustkorb
 [f:ch] | İsviçre / Schweiz
 #cografya
 
-? Bayraktan ülkeyi bul / Erkenne das Land an der Flagge
+? Bu bayrak hangi ülkeye ait? / Erkennst du das Land an der Flagge?
 [f:gr] | Yunanistan / Griechenland
 [f:es] | İspanya / Spanien
 [f:se] | İsveç / Schweden
@@ -1642,7 +1642,7 @@ Kaburga / Rippen | Göğüs / Brustkorb
 [f:fr] | Fransa / Frankreich
 #cografya
 
-? Bayrağının ana rengi hangisi? / Was ist die Hauptfarbe der Flagge?
+? Bu bayrakta en çok hangi renk vardır? / Welche Farbe überwiegt auf der Flagge?
 Türkiye / Türkei | Kırmızı / Rot | [f:tr]
 Japonya / Japan | Beyaz / Weiß | [f:jp]
 Çin / China | Kırmızı / Rot | [f:cn]
@@ -1655,7 +1655,7 @@ Arnavutluk / Albanien | Kırmızı / Rot | [f:al]
 Pakistan | Yeşil / Grün | [f:pk]
 #cografya
 
-? Hangi ülkeye aittir? / Zu welchem Land gehört das?
+? Bu yer hangi ülkeye aittir? / Zu welchem Land gehört dieser Ort?
 Sicilya / Sizilien | İtalya / Italien
 Girit / Kreta | Yunanistan / Griechenland
 Mayorka / Mallorca | İspanya / Spanien
@@ -1681,7 +1681,7 @@ Erciyes | Türkiye / Türkei
 Everest / Mount Everest | Nepal ve Çin sınırı / Nepal und China (Grenze)
 #cografya
 
-? Hangi ülkenin başkenti? / Hauptstadt von welchem Land?
+? Bu şehir hangi ülkenin başkentidir? / Hauptstadt von welchem Land?
 Berlin | Almanya / Deutschland
 Lizbon / Lissabon | Portekiz / Portugal
 Varşova / Warschau | Polonya / Polen
@@ -1694,7 +1694,7 @@ Bağdat / Bagdad | Irak
 Doha | Katar
 #cografya
 
-? Tuna Nehri bu ülkeden geçer / Die Donau fließt durch dieses Land
+? Tuna Nehri hangi ülkeden geçer? / Durch welches Land fließt die Donau?
 + Avusturya / Österreich
 + Almanya / Deutschland
 + Macaristan / Ungarn
@@ -1707,7 +1707,7 @@ Doha | Katar
 - Türkiye / Türkei
 #cografya
 
-? Karadeniz Bölgesi'nde bir ildir / Liegt in der türkischen Schwarzmeerregion
+? Hangi il Karadeniz Bölgesi'ndedir? / Was liegt in der türkischen Schwarzmeerregion?
 + Trabzon
 + Rize
 + Samsun
@@ -1720,7 +1720,7 @@ Doha | Katar
 - Konya
 #cografya
 
-? Hangi on yılda oldu? / In welchem Jahrzehnt war das?
+? Bu olay hangi yıllarda oldu? / In welchem Jahrzehnt war das?
 Cumhuriyetin ilanı (Türkiye) / Gründung der Republik Türkei | 1920'ler (1923) / 1920er (1923)
 Titanik'in batışı / Untergang der Titanic | 1910'lar (1912) / 1910er (1912)
 2. Dünya Savaşı'nın bitişi / Ende des Zweiten Weltkriegs | 1940'lar (1945) / 1940er (1945)
@@ -1733,7 +1733,7 @@ Marmara depremi / Erdbeben von İzmit | 1990'lar (1999) / 1990er (1999)
 Korona salgını / Beginn der Corona-Pandemie | 2020'ler / 2020er
 #tarih
 
-? Osmanlı padişahıdır / War ein osmanischer Sultan
+? Kim Osmanlı padişahıydı? / Wer war ein osmanischer Sultan?
 + Fatih Sultan Mehmet / Mehmed II. (der Eroberer)
 + Kanuni Sultan Süleyman / Süleyman der Prächtige
 + Yavuz Sultan Selim / Selim I.
@@ -1746,7 +1746,7 @@ Korona salgını / Beginn der Corona-Pandemie | 2020'ler / 2020er
 - Evliya Çelebi
 #tarih
 
-? Bu söz kiminle anılır? / Mit wem verbindet man diesen Satz?
+? Bu ünlü söz kiminle anılır? / Mit wem verbindet man diesen Satz?
 "Geldim, gördüm, yendim." / „Ich kam, sah und siegte.“ | Jül Sezar / Julius Cäsar
 "Bir hayalim var." / „I have a dream.“ | Martin Luther King
 "Evreka!" / „Heureka!“ | Arşimet / Archimedes
@@ -1759,7 +1759,7 @@ Korona salgını / Beginn der Corona-Pandemie | 2020'ler / 2020er
 "Ich bin ein Berliner." / „Ich bin ein Berliner.“ | John F. Kennedy
 #tarih
 
-? Bu siyasetçi hangi ülkeden? / Aus welchem Land kommt dieser Politiker / diese Politikerin?
+? Bu siyasetçi hangi ülkedendir? / Aus welchem Land kommt diese Person aus der Politik?
 Angela Merkel | Almanya / Deutschland
 Bill Clinton | ABD / USA
 Mihail Gorbaçov / Michail Gorbatschow | Sovyetler Birliği / Sowjetunion
@@ -1772,7 +1772,7 @@ Tony Blair | İngiltere / Großbritannien
 Silvio Berlusconi | İtalya / Italien
 #tarih
 
-? Ressam olarak ünlüdür / Ist als Maler bekannt
+? Kim ressam olarak ünlüdür? / Wer ist als Maler bekannt?
 + Pablo Picasso
 + Vincent van Gogh
 + Claude Monet
@@ -1785,7 +1785,7 @@ Silvio Berlusconi | İtalya / Italien
 - Louis Pasteur
 #sanat
 
-? Bu ipucu hangi masaldan? / Aus welchem Märchen ist dieser Hinweis?
+? Bu ipucu hangi masalı anlatıyor? / Welches Märchen ist gemeint?
 Cam ayakkabı / Gläserner Schuh | Külkedisi / Aschenputtel (Cinderella)
 Zehirli elma / Vergifteter Apfel | Pamuk Prenses / Schneewittchen
 Upuzun saç, kule / Langes Haar, Turm | Rapunzel
@@ -1798,7 +1798,7 @@ Yüz yıllık uyku / Hundert Jahre Schlaf | Uyuyan Güzel / Dornröschen
 Üfleyerek ev yıkan kurt / Wolf pustet Häuser um | Üç Küçük Domuzcuk / Die drei kleinen Schweinchen
 #sanat
 
-? Bu tarihte ne kutlanır veya anılır? / Was feiert oder gedenkt man an diesem Tag?
+? Bu tarih hangi özel gündür? / Welcher besondere Tag ist das?
 23 Nisan (Türkiye) / 23. April (Türkei) | Ulusal Egemenlik ve Çocuk Bayramı / Kinderfest, Tag der nationalen Souveränität
 29 Ekim (Türkiye) / 29. Oktober (Türkei) | Cumhuriyet Bayramı / Tag der Republik
 19 Mayıs (Türkiye) / 19. Mai (Türkei) | Gençlik ve Spor Bayramı / Fest der Jugend und des Sports
@@ -1811,7 +1811,7 @@ Yüz yıllık uyku / Hundert Jahre Schlaf | Uyuyan Güzel / Dornröschen
 24 Aralık / 24. Dezember | Noel arifesi / Heiliger Abend
 #din
 
-? Kur'an'da adı geçen bir peygamberdir / Wird im Koran als Prophet genannt
+? Hangisi Kur'an'da adı geçen bir peygamberdir? / Wer wird im Koran als Prophet genannt?
 + Hz. İbrahim / İbrahim (Abraham)
 + Hz. Musa / Musa (Moses)
 + Hz. İsa / İsa (Jesus)
@@ -1824,7 +1824,7 @@ Yüz yıllık uyku / Hundert Jahre Schlaf | Uyuyan Güzel / Dornröschen
 - Hacı Bektaş Veli
 #din
 
-? Bu otomobil markası hangi ülkeden? / Aus welchem Land kommt diese Automarke?
+? Bu otomobil markası hangi ülkenindir? / Aus welchem Land kommt diese Automarke?
 Togg | Türkiye / Türkei
 Dacia | Romanya / Rumänien
 Škoda | Çekya / Tschechien
@@ -1837,7 +1837,7 @@ Alfa Romeo | İtalya / Italien
 Mazda | Japonya / Japan
 #marka
 
-? Markanın rengi hangisi? / Welche Farbe passt zur Marke?
+? Bu markanın rengi hangisidir? / Welche Farbe passt zur Marke?
 Milka | Mor / Lila
 Coca-Cola | Kırmızı / Rot
 Starbucks | Yeşil / Grün
@@ -1850,20 +1850,20 @@ Turkcell (zemin) / Turkcell (Hintergrund) | Sarı / Gelb
 Vodafone | Kırmızı / Rot
 #marka
 
-? Kaç? (Biraz düşünün) / Wie viele? (Kurz nachdenken)
-Golf sahasındaki delik / Löcher auf einem Golfplatz | 18
+? Bu sayı kaçtır? / Wie lautet diese Zahl?
+Golf sahasındaki delik sayısı / Löcher auf einem Golfplatz | 18
 Kıta sayısı (okulda öğrenilen) / Kontinente (laut Schulbuch) | 7
-Güneş sistemindeki gezegen / Planeten im Sonnensystem | 8
-Altıgenin kenarı / Seiten eines Sechsecks | 6
-Klasik gitarın teli / Saiten einer klassischen Gitarre | 6
-Kemanın teli / Saiten einer Geige | 4
-ABD başkanının bir dönemi (yıl) / Amtszeit des US-Präsidenten (Jahre) | 4
-Bir saatteki dakika / Minuten in einer Stunde | 60
-31 gün çeken ay / Monate mit 31 Tagen | 7
-Zarın bütün noktaları (toplam) / Alle Punkte eines Würfels (Summe) | 21
+Güneş sistemindeki gezegen sayısı / Planeten im Sonnensystem | 8
+Altıgenin kenar sayısı / Seiten eines Sechsecks | 6
+Klasik gitarın tel sayısı / Saiten einer klassischen Gitarre | 6
+Kemanın tel sayısı / Saiten einer Geige | 4
+ABD başkanı bir dönemde kaç yıl görev yapar? / Amtszeit des US-Präsidenten (Jahre) | 4
+Bir saatteki dakika sayısı / Minuten in einer Stunde | 60
+31 gün çeken ayların sayısı / Monate mit 31 Tagen | 7
+Bir zardaki bütün noktaların toplamı / Alle Punkte eines Würfels (Summe) | 21
 #genel
 
-? Roma rakamı kaçtır? / Welche Zahl ist das (römisch)?
+? Bu Roma rakamı kaçtır? / Welche Zahl ist das (römisch)?
 V | 5
 X | 10
 L | 50
@@ -1876,7 +1876,7 @@ XX | 20
 XL | 40
 #genel
 
-? Hangi renk? / Welche Farbe?
+? Bu ipucu hangi rengi anlatıyor? / Welche Farbe ist gemeint?
 Mavi + sarı karışınca / Blau + Gelb gemischt | Yeşil / Grün
 Kırmızı + sarı karışınca / Rot + Gelb gemischt | Turuncu / Orange
 Kırmızı + mavi karışınca / Rot + Blau gemischt | Mor / Lila
@@ -1889,7 +1889,7 @@ Yakut taşı / Rubin | Kırmızı / Rot
 Safir taşı (en bilineni) / Saphir (am bekanntesten) | Mavi / Blau
 #genel
 
-? Bir kutu (masa) oyunudur / Ist ein Brett- oder Gesellschaftsspiel
+? Hangisi bir kutu (masa) oyunudur? / Was ist ein Brett- oder Gesellschaftsspiel?
 + Monopoly
 + Catan
 + Scrabble
@@ -1902,7 +1902,7 @@ Safir taşı (en bilineni) / Saphir (am bekanntesten) | Mavi / Blau
 - FIFA
 #genel
 
-? Bu programı kim sundu? / Wer moderierte diese türkische Fernsehsendung?
+? Bu TV programını kim sundu? / Wer moderierte diese türkische Fernsehsendung?
 Beyaz Show | Beyazıt Öztürk (Beyaz)
 Passaparola | Metin Uca
 Çarkıfelek (en ünlü sunucusu) / Çarkıfelek (türk. Glücksrad) | Mehmet Ali Erbil
@@ -1915,7 +1915,7 @@ Tatlı Sert (sabah programı) / Tatlı Sert (Vormittagssendung) | Müge Anlı
 Survivor Türkiye / Survivor Türkei | Acun Ilıcalı
 #film
 
-? 1960–80'lerin Yeşilçam yıldızıdır / War ein Star des türkischen Kinos der 1960er bis 80er
+? Kim eski Yeşilçam yıldızlarındandır? (1960–80'ler) / Wer war ein Star des türkischen Kinos? (1960er–80er)
 + Türkan Şoray
 + Kadir İnanır
 + Cüneyt Arkın
@@ -1928,7 +1928,7 @@ Survivor Türkiye / Survivor Türkei | Acun Ilıcalı
 - Kıvanç Tatlıtuğ
 #film
 
-? Cem Yılmaz bu filmde oynadı / In diesem Film spielt Cem Yılmaz mit
+? Cem Yılmaz hangi filmde oynadı? / In welchem Film spielt Cem Yılmaz?
 + G.O.R.A.
 + A.R.O.G.
 + Yahşi Batı
@@ -1941,7 +1941,7 @@ Survivor Türkiye / Survivor Türkei | Acun Ilıcalı
 - Babam ve Oğlum
 #film
 
-? Bir Türk markasıdır / Ist eine türkische Marke
+? Hangisi bir Türk markasıdır? / Was ist eine türkische Marke?
 + Arçelik
 + Vestel
 + Ülker
@@ -1954,7 +1954,7 @@ Survivor Türkiye / Survivor Türkei | Acun Ilıcalı
 - Bosch
 #marka
 
-? Atasözünü tamamlayın / Ergänze das türkische Sprichwort
+? Atasözünün devamı nedir? / Wie geht das türkische Sprichwort weiter?
 Damlaya damlaya … / Damlaya damlaya … (Tropfen für Tropfen …) | göl olur / göl olur (… wird es ein See)
 Ağaç … / Ağaç … (Den Baum …) | yaşken eğilir / yaşken eğilir (… biegt man, solange er jung ist)
 Bir elin nesi var, … / Bir elin nesi var, … (Eine Hand allein …) | iki elin sesi var / iki elin sesi var (… erst zwei Hände klatschen)
@@ -1969,13 +1969,13 @@ Sakınan göze … / Sakınan göze … (Ins geschützte Auge …) | çöp batar
 </script>
 <script>
 {
-const VER='1.5', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='1.6', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',hangi:'Hangisi için doğru?',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
+ tr:{dil:'Dil',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
   t:['Mavi','Pembe','Sarı'],sira:n=>`Sıra: ${n}. Bir kutu seçin.`,siraTf:n=>`Sıra: ${n}. Doğru olan bir kutuyu seçin.`,pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',soyle:'Cevabı yüksek sesle söyleyin',emin:'Sizce bu doğru mu? Emin misiniz?',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
   r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
- de:{dil:'Sprache',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',hangi:'Worauf trifft das zu?',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
+ de:{dil:'Sprache',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
   t:['Blau','Pink','Gelb'],sira:n=>`${n} ist dran. Wählt ein Feld.`,siraTf:n=>`${n} ist dran. Wählt ein Feld, das stimmt.`,pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',soyle:'Sagt eure Antwort laut',emin:'Trifft das zu? Seid ihr sicher?',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
   r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
@@ -2049,12 +2049,12 @@ const render=()=>{
   return `<button class="tile ${mine?'done w'+r.k:r?'done bad':g.end?'left':''} ${g.sel===i?'sel':''}" data-i10="${i}" ${show||g.shown?'disabled':''} style="${mine?`background:${COL[r.k]};box-shadow:inset 0 0 0 4px #fff`:''}"><span>${rich(it.l[L])}</span>${show?`<span class="a">${a}</span>`:''}</button>`};
  $('L').innerHTML=g.order.slice(0,5).map(tile).join('');$('R').innerHTML=g.order.slice(5).map(tile).join('');
  const s=g.sel===null?null:q.it[g.sel];
- $('q').innerHTML=(q.tf?`<small>${x.hangi}</small>`:'')+esc(q.q[L]);$('cat').textContent=two(CAT[q.cat])[L];$('cat').hidden=!!s;$('ans').textContent='';
+ $('q').textContent=q.q[L];$('ans').className='';$('cat').textContent=two(CAT[q.cat])[L];$('cat').hidden=!!s;$('ans').textContent='';$('ans').style.background='';
  let act;
  if(g.end){$('sub').textContent=`${x.bitti}. ${x.puan}.`;act=`<button class="main" data-a="next">${x.sonraki}</button>`}
- else if(s&&g.shown){$('q').innerHTML=rich(s.l[L]);$('ans').innerHTML=ansHtml(q,s,x,L,1);$('ans').style.color=q.tf?(s.a?'var(--ok)':'var(--no)'):REN[s.a.tr]?'var(--ink)':'var(--t0)';$('sub').textContent=q.q[L];
+ else if(s&&g.shown){$('q').innerHTML=rich(s.l[L]);$('ans').innerHTML=ansHtml(q,s,x,L,1);$('ans').className='rev'+(q.tf?' tf':'');$('ans').style.background=q.tf?(s.a?'var(--ok)':'var(--no)'):'var(--t0)';$('sub').textContent=q.q[L];
   act=`<button class="ok" data-a="ok">✓ ${x.bildi}</button><button class="no" data-a="no">✗ ${x.hata}</button>`}
- else if(s){$('q').textContent=q.q[L];$('ans').innerHTML=rich(s.l[L]);$('ans').style.color='var(--ink)';$('sub').textContent=q.tf?x.emin:x.soyle;
+ else if(s){$('q').textContent=q.q[L];$('ans').innerHTML=rich(s.l[L]);$('ans').style.background='';$('sub').textContent=q.tf?x.emin:x.soyle;
   act=`<button class="main" data-a="show">${x.goster}</button><button data-a="cancel">${x.vaz}</button>`}
  else{$('sub').textContent=(q.tf?x.siraTf:x.sira)(name(g.turn));act=`<button data-a="pass">${x.pas}</button>`}
  $('act').innerHTML=act;
