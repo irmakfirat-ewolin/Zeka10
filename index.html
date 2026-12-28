@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Zeka 10</title>
-<meta name="claude:search" content="Zeka 10: a family general-knowledge quiz for one iPad in landscape. Two or three teams (blue, pink, yellow) take turns on a question with ten answers, reveal one, and press correct or wrong; the screen turns green or red. Turkish and German trivia party game with score keeping.">
+<meta name="claude:search" content="Zeka 10: a family general-knowledge quiz for one phone or tablet in landscape. Two or three teams (blue, pink, yellow) take turns on a question with ten answers, reveal one, and press correct or wrong; the screen turns green or red. Turkish and German trivia party game with score keeping.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -31,7 +31,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 <body data-team="0">
 
 <style>
-#home{display:grid;grid-template-columns:.72fr 1.5fr;gap:3vw;align-items:center;max-width:1180px;margin:auto}
+#home{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:.72fr 1.5fr;gap:3vw;align-items:center;max-width:1180px;margin:auto}
 #home h1{margin:0;color:#fff;font-weight:900;font-size:min(10vw,24vh);line-height:.86;letter-spacing:-.03em}
 #home h1 b{display:block;font-size:1.75em;font-weight:900}
 .box{background:#fff;border-radius:28px;padding:clamp(12px,2.6vh,26px);display:grid;gap:clamp(6px,1.5vh,14px)}
@@ -134,17 +134,40 @@ body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
 #win .box{text-align:center;justify-items:stretch}#win h2{font-size:clamp(30px,7vh,54px);line-height:1.05}
 #win .r{display:flex;justify-content:space-between;border-radius:16px;padding:12px 20px;color:#fff;font-size:26px;font-weight:900}
 #turn{position:fixed;inset:0;z-index:20;background:var(--t0);color:#fff;display:none;place-content:center;justify-items:center;text-align:center;font-size:28px;font-weight:900;gap:24px;padding:30px}
-#turn i{width:190px;height:130px;border:10px solid #fff;border-radius:22px}
+#turn small{font-size:17px;font-weight:600;max-width:300px;justify-self:center}#turn i{width:190px;height:130px;border:10px solid #fff;border-radius:22px}
 @media (orientation:portrait) and (pointer:coarse){#turn{display:grid}}
 @media (max-height:800px){.cats{gap:5px}.cats button{min-height:36px;padding-top:4px;padding-bottom:4px}}
-@media (max-height:480px){#foot button{min-height:34px;padding:2px 12px;font-size:14px}.box{gap:5px;padding:8px 12px}.cats{grid-template-columns:repeat(4,1fr);gap:4px}.cats button{min-height:30px;font-size:12px}.ch button{min-height:28px}.seg button,#rules,#resume{min-height:34px!important;height:34px!important}.go{min-height:48px;font-size:20px}#names input,.box button:not(.go){height:42px;min-height:42px}.team{padding:2px 12px}}
+/* Telefon (yan): menü kutusu kayar, büyük düğme hep görünür */
+@media (max-height:500px){
+body{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#home{grid-template-columns:minmax(0,.5fr) 1.5fr;gap:16px;overflow:hidden;grid-template-rows:100%}
+#home h1{font-size:min(7.5vw,20vh)}#total{font-size:16px;line-height:1.15;margin-top:10px}#cevap{font-size:12px;line-height:1.25}
+#home .box{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;align-content:start;gap:8px;padding:10px 12px 0;border-radius:20px}
+#home .go{order:9;position:sticky;bottom:0;min-height:50px;font-size:21px;margin-bottom:10px;box-shadow:0 0 0 10px #fff;z-index:2}
+#home .box button:not(.go){min-height:42px;font-size:15px}#names input{height:42px;font-size:17px}.row{grid-template-columns:96px 1fr;gap:8px;font-size:16px}
+.cats{gap:6px}#home .cats button{min-height:42px;font-size:14px}
+#now{padding:6px 10px}#now b{font-size:16px}#now span{font-size:13px}#nowp i{font-size:14px}#nowp i b{font-size:20px}
+#game{gap:6px}#top{gap:6px}#teams{gap:6px}#top .ic{min-height:40px;font-size:13px;width:44px;border-radius:12px}#top #b-all,#top #b-home{width:auto;padding:0 10px}
+.team{padding:1px 10px;border-width:3px;border-radius:12px;gap:8px}.team strong{font-size:24px}.team div{line-height:1.05}.team span{font-size:14px}.team small{font-size:12px;min-height:0}
+#board{grid-template-columns:1fr minmax(0,1.1fr) 1fr;gap:8px}.col{gap:5px}
+.tile{border-radius:12px;padding:2px 8px;font-size:clamp(12px,min(4.3vh,1.95vw),18px);line-height:1.08}.tile .a{margin-top:.12em;padding:.04em .6em}.tile.sel{box-shadow:0 0 0 4px var(--ink)}
+.tile .fl{height:38px}.tile.done .fl,.tile.left .fl{height:22px}.tile .a .fl{height:.95em}
+#mid{gap:5px;justify-content:stretch}#cat{font-size:12px;margin:0;padding:.15em .9em}
+#disc{flex:1 1 0;width:100%;aspect-ratio:auto;border-radius:20px;box-shadow:0 0 0 3px #ffffff59;padding:6px 10px;gap:6px}
+#q{font-size:clamp(16px,min(8vh,3.4vw),30px);width:100%}#sub{width:100%}#disc #sub .fl{height:calc(var(--d)*.4)}#disc.rev #sub .fl{height:calc(var(--d)*.16)}
+#disc.pick{padding:4px 10px;justify-content:center}#disc.pick #q{width:100%;min-height:0;font-size:clamp(13px,min(5vh,2.2vw),19px)}#disc.pick #sub{min-height:0;font-size:clamp(18px,min(9vh,3.8vw),34px)}#disc.pick.rev #sub{min-height:0;font-size:clamp(15px,min(6vh,2.6vw),22px)}
+#ans{max-width:100%;font-size:clamp(18px,min(9vh,3.8vw),34px)}
+#act{min-height:44px;gap:8px}#act button{font-size:16px;min-height:44px;padding:4px 8px;border-radius:14px;line-height:1.05}
+#foot{gap:6px}#foot button{min-height:34px;padding:2px 9px;font-size:13px;border-radius:11px}
+.dlg{padding:8px}.dlg .box{gap:8px;padding:12px 16px;border-radius:20px}.dlg h2{font-size:22px}.dlg ol{font-size:14.5px;gap:3px;padding-bottom:4px}.dlg .go{min-height:48px;font-size:20px;position:sticky;bottom:0}#win .r{padding:6px 14px;font-size:20px}
+}
 </style>
 <div class="dlg" id="ny" hidden><div class="box"><h2 data-i="yenimi"></h2><p id="ny-t" style="margin:0;font-size:20px"></p><button class="go" id="ny-n" data-i="oyna"></button><div class="half"><button id="ny-y" data-i="yenievet"></button></div></div></div>
 <button id="flash" hidden></button>
 <div class="dlg" id="help" hidden><div class="box"><h2 data-i="nasil"></h2><ol id="rl"></ol><button class="go" id="help-x" data-i="tamam"></button></div></div>
 <div class="dlg" id="sure" hidden><div class="box" style="text-align:center"><h2 data-i="emin"></h2><div data-i="eminalt"></div><button class="go" id="sure-y" data-i="evetac"></button><button id="sure-n" data-i="vaz" style="background:#e9edf6;min-height:60px"></button></div></div>
 <div class="dlg" id="win" hidden><div class="box"><h2 id="wt"></h2><div id="wr" style="display:grid;gap:8px"></div><button class="go" id="again" data-i="yeni"></button><button id="cont" data-i="oyna" style="background:#e9edf6"></button></div></div>
-<div id="turn"><i></i><span data-i="cevir"></span></div>
+<div id="turn"><i></i><span data-i="cevir"></span><small data-i="kilit"></small></div>
 
 <!-- SORULAR. "?" soru, "+" doğru, "-" yanlış, "madde | cevap". Türkçe / Almanca. -->
 <script type="text/plain" id="kartlar">
@@ -7755,13 +7778,13 @@ Arjantin / Argentinien | Yüzü olan güneş / Sonne mit Gesicht | [f:ar]
 </script>
 <script>
 {
-const VER='3.5', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='3.6', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
+ tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen cihazı yan çevirin',kilit:'Ekran dönmüyorsa telefonun veya tabletin ekran yönü kilidini kapatın.',
   t:['Mavi','Pembe','Sarı'],pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
   r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
- de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,cevap:n=>`10 Antworten pro Frage: ${n} Antwortmöglichkeiten`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
+ de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,cevap:n=>`10 Antworten pro Frage: ${n} Antwortmöglichkeiten`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das Gerät quer halten',kilit:'Dreht sich nichts? Dann die Ausrichtungssperre am Gerät ausschalten.',
   t:['Blau','Pink','Gelb'],pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
   r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
@@ -7852,7 +7875,7 @@ const render=()=>{
  $('act').innerHTML=act;
  $('undo').hidden=!hist.length;$('skip').hidden=!!(g.end||g.sel!==null||Object.keys(g.res).length||hist.length);$('b-all').hidden=g.end&&!g.ask;$('back').hidden=$('skip').hidden||!prev.length;
  fit()};
-const fit=()=>{for(const e of document.querySelectorAll('.tile')){e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>11&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1))e.style.fontSize=--f+'px'}
+const fit=()=>{for(const e of document.querySelectorAll('.tile')){e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>(innerHeight<500?9:11)&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1))e.style.fontSize=--f+'px'}
  const d=$('disc'),D=d.clientHeight,pick=d.classList.contains('pick'),rev=d.classList.contains('rev');d.style.setProperty('--d',D+'px');
  const shrink=(e,k,min)=>{e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>min&&(e.offsetHeight>D*k+1||e.scrollWidth>e.clientWidth+1))e.style.fontSize=--f+'px'};
  shrink($('q'),pick?.26:.74,14);if(pick)shrink($('sub'),rev?.16:.44,14);if(rev){const A=$('ans'),r=document.createRange();r.selectNodeContents(A);shrink(A,.265,15);
@@ -7873,7 +7896,7 @@ $('newg').onclick=()=>{$('ny-t').textContent=t().yenialt(g.score.map((s,i)=>`${n
 $('ny-n').onclick=()=>{$('ny').hidden=true;render()};
 $('ny-y').onclick=()=>{$('ny').hidden=true;g=null;hist=[];prev=[];save();home()};
 $('rules').onclick=()=>$('help').hidden=false;$('help-x').onclick=()=>$('help').hidden=true;
-$('b-home').onclick=()=>home();
+$('b-home').onclick=()=>{home();$('home').scrollTop=0;document.querySelector('#home .box').scrollTop=0};
 $('b-lang').onclick=()=>{set.lang=set.lang==='tr'?'de':'tr';save();render()};
 $('board').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||g.end||g.shown||timer)return;const i=+b.dataset.i10;if(g.res[i])return;g.sel=g.sel===i?null:i;save();render()});
 $('act').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a||timer)return;
