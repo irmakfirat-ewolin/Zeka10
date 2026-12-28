@@ -51,7 +51,6 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
   <div class="row"><span data-i="dil"></span><div class="seg" id="s-lang"><button data-v="tr">Türkçe</button><button data-v="de">Deutsch</button></div></div>
   <div class="row"><span data-i="grup"></span><div class="seg" id="s-n"><button data-v="2">2</button><button data-v="3">3</button></div></div>
   <div class="row"><span data-i="ad"></span><div id="names"></div></div>
-  <div class="row"><span data-i="hedef"></span><div class="seg" id="s-goal"><button data-v="15">15</button><button data-v="30">30</button></div></div>
   <button class="go" id="start" data-i="basla"></button>
   <div class="half"><button id="resume" data-i="devam"></button><button id="rules" data-i="nasil"></button></div>
  </div>
@@ -72,17 +71,17 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #board{display:grid;grid-template-columns:1fr minmax(0,1.22fr) 1fr;gap:clamp(10px,1.8vw,24px)}
 .col{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(5px,1.3vh,12px)}
 .tile{width:100%;min-height:0;border-radius:20px;padding:4px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(14px,min(3.7vh,2.35vw),32px);font-weight:800;line-height:1.12;overflow:hidden;overflow-wrap:break-word}
-.tile .a{font-size:.94em;margin-top:.22em;padding:.12em .7em;border-radius:99px;background:#ffffff38}
+.tile .a{font-size:1.12em;margin-top:.22em;padding:.12em .7em;border-radius:99px;background:#ffffff38}
 .tile.sel{box-shadow:0 0 0 6px var(--ink)}
 .tile.done{color:#fff;cursor:default}.tile.done.w2{color:var(--ink)}
 .tile.bad{background:#525a6e!important;color:#fff!important}
 .tile.left{background:#ffffffc4;cursor:default}.tile.left .a{background:var(--ink);color:#fff}
 .tile:disabled{opacity:1}
 #mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center}
-#disc{width:min(100%,56vh);aspect-ratio:1;flex:0 1 auto;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #ffffff59;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8%;gap:1.4vh}
-#q{font-size:clamp(18px,min(4.3vh,2.9vw),38px);font-weight:900;line-height:1.12;text-wrap:balance;max-width:100%;overflow-wrap:break-word}
+#disc{width:min(100%,60vh);aspect-ratio:1;flex:0 1 auto;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #ffffff59;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5%;gap:1.4vh}
+#q{font-size:clamp(18px,min(4.3vh,2.9vw),38px);font-weight:900;line-height:1.12;text-wrap:balance;width:92%;overflow-wrap:break-word}
 #sub{font-size:clamp(14px,2.3vh,19px);max-width:88%;color:#3d4763;text-wrap:balance}
-#ans{font-size:clamp(20px,min(5.4vh,3.4vw),44px);font-weight:900;line-height:1.08;text-wrap:balance;max-width:100%}
+#ans{width:100%;font-size:clamp(26px,min(11vh,7.4vw),96px);font-weight:900;line-height:1.08;text-wrap:balance;max-width:100%}
 #act{display:flex;gap:12px;width:100%;justify-content:center;min-height:clamp(52px,10vh,84px)}
 #act button{flex:1;max-width:330px;font-size:clamp(18px,3.2vh,27px);font-weight:900;border-radius:22px}
 #act .ok{background:var(--ok);color:#fff;border:3px solid #fff}#act .no{background:var(--no);color:#fff;border:3px solid #fff}#act .main{background:var(--ink);color:#fff}
@@ -93,7 +92,7 @@ body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
  <div id="top"><button class="ic" id="b-home">☰</button><div id="teams"></div><button class="ic" id="b-lang"></button></div>
  <div id="board"><div class="col" id="L"></div>
   <div id="mid"><div id="disc"><div id="q"></div><div id="ans"></div><div id="sub"></div></div><div id="act"></div>
-   <div id="foot"><button id="undo" data-i="geri"></button><button id="skip" data-i="degis"></button></div></div>
+   <div id="foot"><button id="undo" data-i="geri"></button><button id="skip" data-i="degis"></button><button id="stop" data-i="bitir"></button></div></div>
   <div class="col" id="R"></div></div>
 </section>
 
@@ -114,7 +113,7 @@ body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
 </style>
 <button id="flash" hidden></button>
 <div class="dlg" id="help" hidden><div class="box"><h2 data-i="nasil"></h2><ol id="rl"></ol><button class="go" id="help-x" data-i="tamam"></button></div></div>
-<div class="dlg" id="win" hidden><div class="box"><h2 id="wt"></h2><div id="wr" style="display:grid;gap:8px"></div><button class="go" id="again" data-i="yeni"></button></div></div>
+<div class="dlg" id="win" hidden><div class="box"><h2 id="wt"></h2><div id="wr" style="display:grid;gap:8px"></div><button class="go" id="again" data-i="yeni"></button><button id="cont" data-i="oyna" style="background:#e9edf6"></button></div></div>
 <div id="turn"><i></i><span data-i="cevir"></span></div>
 
 <!-- SORULAR. "?" soru, "+" doğru, "-" yanlış, "madde | cevap". Türkçe / Almanca. -->
@@ -1033,15 +1032,15 @@ Baget ekmeği / Baguette | Fransa / Frankreich
 </script>
 <script>
 {
-const VER='1.1', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='1.2', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',grup:'Kaç grup?',ad:'Grup adları',hedef:'Kaç puanda biter?',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
-  t:['Mavi','Pembe','Sarı'],sira:n=>`Sıra: ${n}. Bir kutu seçin.`,siraTf:n=>`Sıra: ${n}. Doğru olan bir kutuyu seçin.`,pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',soyle:'Cevabı yüksek sesle söyleyin',emin:'Bu doğru, emin misiniz?',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',sonuc:'Sonucu gör',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
-  r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir. 15 (veya 30) puana ulaşan kazanır.']},
- de:{dil:'Sprache',grup:'Wie viele Teams?',ad:'Teamnamen',hedef:'Punkte bis zum Sieg',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
-  t:['Blau','Pink','Gelb'],sira:n=>`${n} ist dran. Wählt ein Feld.`,siraTf:n=>`${n} ist dran. Wählt ein Feld, das stimmt.`,pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',soyle:'Sagt eure Antwort laut',emin:'Stimmt das? Seid ihr sicher?',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',sonuc:'Zum Ergebnis',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
-  r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt. Wer 15 (oder 30) erreicht, gewinnt.']}};
+ tr:{dil:'Dil',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
+  t:['Mavi','Pembe','Sarı'],sira:n=>`Sıra: ${n}. Bir kutu seçin.`,siraTf:n=>`Sıra: ${n}. Doğru olan bir kutuyu seçin.`,pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',soyle:'Cevabı yüksek sesle söyleyin',emin:'Bu doğru, emin misiniz?',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
+  r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
+ de:{dil:'Sprache',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',oyna:'Weiterspielen',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
+  t:['Blau','Pink','Gelb'],sira:n=>`${n} ist dran. Wählt ein Feld.`,siraTf:n=>`${n} ist dran. Wählt ein Feld, das stimmt.`,pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',soyle:'Sagt eure Antwort laut',emin:'Stimmt das? Seid ihr sicher?',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
+  r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
 const Q=$('kartlar').textContent.trim().split(/\n\s*\n/).map(b=>{
  const [h,...l]=b.trim().split('\n');
@@ -1051,7 +1050,7 @@ const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const COL=['var(--t0)','var(--t1)','var(--t2)'];
 
-let set={lang:'tr',n:2,goal:15,names:['','',''],used:[]}, g=null, hist=[], timer=0;
+let set={lang:'tr',n:2,names:['','',''],used:[]}, g=null, hist=[], timer=0;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.set)set={...set,...s.set};if(s.g&&byId[s.g.card])g=s.g}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({set,g}))}catch(e){}};
 const t=()=>T[set.lang], name=i=>set.names[i]||t().t[i];
@@ -1086,7 +1085,7 @@ const unflash=()=>{clearTimeout(timer);timer=0;$('flash').hidden=true;delete doc
 const home=()=>{$('home').hidden=false;$('game').hidden=true;document.body.dataset.team=0;
  const x=t();document.documentElement.lang=set.lang;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=x[e.dataset.i]);
- for(const k of['lang','n','goal'])$('s-'+k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(set[k])));
+ for(const k of['lang','n'])$('s-'+k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(set[k])));
  $('names').innerHTML=[...Array(set.n).keys()].map(i=>`<input id="nm${i}" maxlength="14" autocomplete="off" aria-label="${x.t[i]}" value="${esc(name(i))}" style="background:${COL[i]}">`).join('');
  $('resume').hidden=!g;$('ver').textContent=`${x.ver} ${VER} · ${Q.length} ${set.lang==='tr'?'soru':'Fragen'}`;
  $('rl').innerHTML=x.r.map(r=>`<li>${esc(r)}</li>`).join('')};
@@ -1104,7 +1103,7 @@ const render=()=>{
  const s=g.sel===null?null:q.it[g.sel];
  $('q').textContent=q.q[L]+(q.tf?'':'');$('ans').textContent='';
  let act;
- if(g.end){$('sub').textContent=`${x.bitti}. ${x.puan}.`;act=`<button class="main" data-a="next">${over()?x.sonuc:x.sonraki}</button>`}
+ if(g.end){$('sub').textContent=`${x.bitti}. ${x.puan}.`;act=`<button class="main" data-a="next">${x.sonraki}</button>`}
  else if(s&&g.shown){$('q').textContent=s.l[L];$('ans').textContent=q.tf?(s.a?'✓ '+x.evet:'✗ '+x.hayir):s.a[L];$('ans').style.color=q.tf?(s.a?'var(--ok)':'var(--no)'):'var(--t0)';$('sub').textContent=q.q[L];
   act=`<button class="ok" data-a="ok">✓ ${x.bildi}</button><button class="no" data-a="no">✗ ${x.hata}</button>`}
  else if(s){$('ans').textContent=s.l[L];$('ans').style.color='var(--ink)';$('sub').textContent=q.tf?x.emin:x.soyle;
@@ -1114,17 +1113,18 @@ const render=()=>{
  $('undo').hidden=!hist.length;$('skip').hidden=!!(g.end||g.sel!==null||Object.keys(g.res).length||hist.length);
  fit()};
 const fit=()=>{for(const e of document.querySelectorAll('.tile')){e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>11&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1))e.style.fontSize=--f+'px'}
- for(const id of['q','ans'])$(id).style.fontSize='';let k=1;const d=$('disc'),inner=()=>[...d.children].reduce((h,c)=>h+c.offsetHeight,0);
- while(k>.55&&inner()>d.clientHeight*.74){k-=.05;for(const id of['q','ans']){$(id).style.fontSize='';$(id).style.fontSize=parseFloat(getComputedStyle($(id)).fontSize)*k+'px'}}};
-const over=()=>Math.max(...g.score)>=g.goal;
-const win=()=>{const m=Math.max(...g.score),w=g.score.map((s,i)=>s===m?i:-1).filter(i=>i>=0);
+ const d=$('disc'),A=$('ans'),Qe=$('q'),base=e=>{e.style.fontSize='';return parseFloat(getComputedStyle(e).fontSize)};
+ let a=base(A),f=base(Qe);const tall=()=>[...d.children].reduce((h,c)=>h+c.offsetHeight,0)>d.clientHeight*.76;
+ while(a>16&&A.textContent&&(tall()||A.scrollWidth>A.clientWidth+1))A.style.fontSize=(a-=2)+'px';
+ while(f>14&&tall())Qe.style.fontSize=--f+'px'};
+const win=()=>{const sc=g.score.map((s,i)=>g.end?s:s+g.got[i]),m=Math.max(...sc),w=sc.map((s,i)=>s===m?i:-1).filter(i=>i>=0);
  $('wt').textContent=w.length>1?t().bera(w.map(name).join(', ')):t().kazan(name(w[0]));
- $('wr').innerHTML=g.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).map(([s,i])=>`<div class="r" style="background:${COL[i]};${i===2?'color:var(--ink)':''}"><span>${esc(name(i))}</span><span>${s}</span></div>`).join('');
+ $('wr').innerHTML=sc.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).map(([s,i])=>`<div class="r" style="background:${COL[i]};${i===2?'color:var(--ink)':''}"><span>${esc(name(i))}</span><span>${s}</span></div>`).join('');
  document.body.dataset.team=w[0];$('win').hidden=false};
 
 $('home').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.id.slice(2);set[k]=k==='lang'?b.dataset.v:+b.dataset.v;save();home()});
 $('names').addEventListener('input',e=>{const i=+e.target.id.slice(2),v=e.target.value.trim();set.names[i]=v===T.tr.t[i]||v===T.de.t[i]?'':v;save()});
-const start=()=>{g={n:set.n,goal:set.goal,score:Array(set.n).fill(0),first:0};round();save();$('win').hidden=true;render()};
+const start=()=>{g={n:set.n,score:Array(set.n).fill(0),first:0};round();save();$('win').hidden=true;render()};
 $('start').onclick=start;$('again').onclick=()=>{g=null;$('win').hidden=true;save();home()};
 $('resume').onclick=()=>render();
 $('rules').onclick=()=>$('help').hidden=false;$('help-x').onclick=()=>$('help').hidden=true;
@@ -1136,9 +1136,10 @@ $('act').addEventListener('click',e=>{const a=e.target.closest('button')?.datase
  if(a==='show')g.shown=true;
  if(a==='cancel')g.sel=null;
  if(a==='pass'){snap();g.pass[g.turn]=true;next()}
- if(a==='next'){if(over())return win();g.first=(g.first+1)%g.n;round()}
+ if(a==='next'){g.first=(g.first+1)%g.n;round()}
  save();render()});
 $('flash').onclick=unflash;
+$('stop').onclick=win;$('cont').onclick=()=>{$('win').hidden=true;render()};
 $('undo').onclick=()=>{if(hist.length){g=JSON.parse(hist.pop());save();render()}};
 $('skip').onclick=()=>{draw10();save();render()};
 addEventListener('resize',()=>{if(!$('game').hidden)fit()});
