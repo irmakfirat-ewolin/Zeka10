@@ -1969,7 +1969,7 @@ Sakınan göze … / Sakınan göze … (Ins geschützte Auge …) | çöp batar
 </script>
 <script>
 {
-const VER='1.6', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='1.7', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
  tr:{dil:'Dil',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
@@ -2064,6 +2064,7 @@ const fit=()=>{for(const e of document.querySelectorAll('.tile')){e.style.fontSi
  const d=$('disc'),A=$('ans'),Qe=$('q'),base=e=>{e.style.fontSize='';return parseFloat(getComputedStyle(e).fontSize)};
  let a=base(A),f=base(Qe);const tall=()=>[...d.children].reduce((h,c)=>h+c.offsetHeight,0)>d.clientHeight*.76;
  while(a>16&&A.textContent&&(tall()||A.scrollWidth>A.clientWidth+1))A.style.fontSize=(a-=2)+'px';
+ if(A.classList.contains('rev'))A.style.fontSize=(a*=.86)+'px';
  while(f>14&&tall())Qe.style.fontSize=--f+'px'};
 const win=()=>{const sc=g.score.map((s,i)=>g.end?s:s+g.got[i]),m=Math.max(...sc),w=sc.map((s,i)=>s===m?i:-1).filter(i=>i>=0);
  $('wt').textContent=w.length>1?t().bera(w.map(name).join(', ')):t().kazan(name(w[0]));
