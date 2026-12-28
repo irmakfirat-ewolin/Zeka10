@@ -91,6 +91,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #ans .fl{height:26vh;margin:auto;border-radius:12px}#ans .fl.s{height:12vh;margin-top:1vh}#q .fl{height:13vh;margin:auto;border-radius:8px}
 .sw{display:inline-block;width:1em;height:1em;border-radius:50%;border:.07em solid #17203a66;box-shadow:0 0 0 .05em #fff;vertical-align:-.13em;margin-right:.32em}
 #ans .sw{display:block;width:2.1em;height:2.1em;max-height:20vh;aspect-ratio:1;margin:0 auto .18em}
+#q small{display:block;font-size:.62em;color:var(--t0);margin-bottom:.35em}
 #cat{font-size:clamp(13px,2.1vh,17px);font-weight:800;color:#5a6482}
 #mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center}
 #disc{width:min(100%,60vh);aspect-ratio:1;flex:0 1 auto;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #ffffff59;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5%;gap:1.4vh}
@@ -1264,13 +1265,13 @@ Bihter Ziyagil | Aşk-ı Memnu
 - Agatha Christie
 #film
 
-? Dizi, film veya romanda suç çözer / Löst in Serie, Film oder Roman Kriminalfälle
+? Dedektif veya polis karakteridir / Ist eine Detektiv- oder Polizeifigur
 + Sherlock Holmes
 + Hercule Poirot
 + Komiser Kolombo / Columbo
 + Miss Marple
 + Behzat Ç.
-+ Komiser Rex / Kommissar Rex
++ Rıza Baba (Arka Sokaklar)
 - Harry Potter
 - Rocky Balboa
 - Tarzan
@@ -1968,14 +1969,14 @@ Sakınan göze … / Sakınan göze … (Ins geschützte Auge …) | çöp batar
 </script>
 <script>
 {
-const VER='1.4', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='1.5', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
-  t:['Mavi','Pembe','Sarı'],sira:n=>`Sıra: ${n}. Bir kutu seçin.`,siraTf:n=>`Sıra: ${n}. Doğru olan bir kutuyu seçin.`,pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',soyle:'Cevabı yüksek sesle söyleyin',emin:'Bu doğru, emin misiniz?',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
+ tr:{dil:'Dil',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',hangi:'Hangisi için doğru?',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
+  t:['Mavi','Pembe','Sarı'],sira:n=>`Sıra: ${n}. Bir kutu seçin.`,siraTf:n=>`Sıra: ${n}. Doğru olan bir kutuyu seçin.`,pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',soyle:'Cevabı yüksek sesle söyleyin',emin:'Sizce bu doğru mu? Emin misiniz?',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
   r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
- de:{dil:'Sprache',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
-  t:['Blau','Pink','Gelb'],sira:n=>`${n} ist dran. Wählt ein Feld.`,siraTf:n=>`${n} ist dran. Wählt ein Feld, das stimmt.`,pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',soyle:'Sagt eure Antwort laut',emin:'Stimmt das? Seid ihr sicher?',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
+ de:{dil:'Sprache',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',hangi:'Worauf trifft das zu?',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
+  t:['Blau','Pink','Gelb'],sira:n=>`${n} ist dran. Wählt ein Feld.`,siraTf:n=>`${n} ist dran. Wählt ein Feld, das stimmt.`,pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',soyle:'Sagt eure Antwort laut',emin:'Trifft das zu? Seid ihr sicher?',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
   r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
 const CAT={cografya:'Coğrafya ve ülkeler / Länder und Geografie',film:'Film ve dizi / Film und Serien',muzik:'Müzik / Musik',spor:'Spor / Sport',tarih:'Tarih / Geschichte',bilim:'Bilim ve teknik / Wissenschaft',hayvan:'Hayvanlar ve doğa / Tiere und Natur',yemek:'Yemek / Essen',sanat:'Kitap ve sanat / Bücher und Kunst',din:'Din ve gelenek / Religion und Bräuche',marka:'Markalar / Marken',genel:'Genel kültür / Allgemeinwissen'};
@@ -2048,7 +2049,7 @@ const render=()=>{
   return `<button class="tile ${mine?'done w'+r.k:r?'done bad':g.end?'left':''} ${g.sel===i?'sel':''}" data-i10="${i}" ${show||g.shown?'disabled':''} style="${mine?`background:${COL[r.k]};box-shadow:inset 0 0 0 4px #fff`:''}"><span>${rich(it.l[L])}</span>${show?`<span class="a">${a}</span>`:''}</button>`};
  $('L').innerHTML=g.order.slice(0,5).map(tile).join('');$('R').innerHTML=g.order.slice(5).map(tile).join('');
  const s=g.sel===null?null:q.it[g.sel];
- $('q').textContent=q.q[L];$('cat').textContent=two(CAT[q.cat])[L];$('cat').hidden=!!s;$('ans').textContent='';
+ $('q').innerHTML=(q.tf?`<small>${x.hangi}</small>`:'')+esc(q.q[L]);$('cat').textContent=two(CAT[q.cat])[L];$('cat').hidden=!!s;$('ans').textContent='';
  let act;
  if(g.end){$('sub').textContent=`${x.bitti}. ${x.puan}.`;act=`<button class="main" data-a="next">${x.sonraki}</button>`}
  else if(s&&g.shown){$('q').innerHTML=rich(s.l[L]);$('ans').innerHTML=ansHtml(q,s,x,L,1);$('ans').style.color=q.tf?(s.a?'var(--ok)':'var(--no)'):REN[s.a.tr]?'var(--ink)':'var(--t0)';$('sub').textContent=q.q[L];
