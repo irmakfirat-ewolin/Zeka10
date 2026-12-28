@@ -112,6 +112,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #act{display:flex;gap:12px;width:100%;justify-content:center;min-height:clamp(52px,10vh,84px)}
 #act button{flex:1;max-width:330px;font-size:clamp(18px,3.2vh,27px);font-weight:900;border-radius:22px}
 #act .ok{background:var(--ok);color:#fff;border:3px solid #fff}#act .no{background:var(--no);color:#fff;border:3px solid #fff}#act .main{background:var(--ink);color:#fff}
+#act [data-a=show]{max-width:none}
 #foot{display:flex;gap:10px;justify-content:center}#foot button{background:#ffffff38;color:#fff;font-size:16px;min-height:44px}
 body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
 </style>
@@ -167,6 +168,15 @@ body{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(sa
 <div class="dlg" id="help" hidden><div class="box"><h2 data-i="nasil"></h2><ol id="rl"></ol><button class="go" id="help-x" data-i="tamam"></button></div></div>
 <div class="dlg" id="sure" hidden><div class="box" style="text-align:center"><h2 data-i="emin"></h2><div data-i="eminalt"></div><button class="go" id="sure-y" data-i="evetac"></button><button id="sure-n" data-i="vaz" style="background:#e9edf6;min-height:60px"></button></div></div>
 <div class="dlg" id="win" hidden><div class="box"><h2 id="wt"></h2><div id="wr" style="display:grid;gap:8px"></div><button class="go" id="again" data-i="yeni"></button><button id="cont" data-i="oyna" style="background:#e9edf6"></button></div></div>
+<style>
+#lock{position:fixed;inset:0;z-index:15;background:var(--t0);color:#fff;display:grid;grid-template-columns:1fr auto;gap:5vw;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));text-align:center}
+#lock h1{margin:0;font-weight:900;font-size:min(9vw,18vh);line-height:.95}#lock p{margin:2vh 0 0;font-size:clamp(18px,3.6vh,28px)}
+#dots{display:flex;gap:16px;justify-content:center;margin-top:3.5vh}#dots i{width:22px;height:22px;border-radius:50%;border:3px solid #fff}#dots i.f{background:#fff}
+#lock.bad #dots i{background:var(--no)}#lock.bad #dots{animation:shake .4s}@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+#msg{min-height:1.4em}
+#pad{display:grid;grid-template-columns:repeat(3,min(24vh,110px));gap:min(2vh,14px)}#pad button{height:min(19vh,96px);min-height:0;padding:0;font-size:min(8vh,38px);font-weight:900;color:var(--ink);border-radius:20px}#pad button:last-child{font-size:min(6vh,30px)}#pad button:nth-child(10){grid-column:2}
+</style>
+<div id="lock" hidden><div><h1>Zeka 10</h1><p data-i="sifre"></p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="msg" role="status"></p></div><div id="pad"></div></div>
 <div id="turn"><i></i><span data-i="cevir"></span><small data-i="kilit"></small></div>
 
 <!-- SORULAR. "?" soru, "+" doğru, "-" yanlış, "madde | cevap". Türkçe / Almanca. -->
@@ -7778,13 +7788,13 @@ Arjantin / Argentinien | Yüzü olan güneş / Sonne mit Gesicht | [f:ar]
 </script>
 <script>
 {
-const VER='3.6', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='3.7', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen cihazı yan çevirin',kilit:'Ekran dönmüyorsa telefonun veya tabletin ekran yönü kilidini kapatın.',
+ tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',sifre:'Şifreyi girin',yanlis:'Şifre yanlış, tekrar deneyin',sil:'Sil',cevir:'Lütfen cihazı yan çevirin',kilit:'Ekran dönmüyorsa telefonun veya tabletin ekran yönü kilidini kapatın.',
   t:['Mavi','Pembe','Sarı'],pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
   r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
- de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,cevap:n=>`10 Antworten pro Frage: ${n} Antwortmöglichkeiten`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das Gerät quer halten',kilit:'Dreht sich nichts? Dann die Ausrichtungssperre am Gerät ausschalten.',
+ de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,cevap:n=>`10 Antworten pro Frage: ${n} Antwortmöglichkeiten`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',sifre:'Bitte Code eingeben',yanlis:'Falscher Code, bitte nochmal',sil:'Löschen',cevir:'Bitte das Gerät quer halten',kilit:'Dreht sich nichts? Dann die Ausrichtungssperre am Gerät ausschalten.',
   t:['Blau','Pink','Gelb'],pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
   r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
@@ -7870,7 +7880,7 @@ const render=()=>{
  else if(s&&g.shown){$('ans').innerHTML=ansHtml(q,s,x,L,1);$('ans').className=q.tf?'tf':'';$('ans').style.background=q.tf?(s.a?'var(--ok)':'var(--no)'):'var(--t0)';
   act=`<button class="ok" data-a="ok">✓ ${x.bildi}</button><button class="no" data-a="no">✗ ${x.hata}</button>`}
  else if(s){
-  act=`<button class="main" data-a="show">${x.goster}</button><button data-a="cancel">${x.vaz}</button>`}
+  act=`<button class="main" data-a="show">${x.goster}</button>`}
  else{act=`<button data-a="pass">${x.pas}</button>`}
  $('act').innerHTML=act;
  $('undo').hidden=!hist.length;$('skip').hidden=!!(g.end||g.sel!==null||Object.keys(g.res).length||hist.length);$('b-all').hidden=g.end&&!g.ask;$('back').hidden=$('skip').hidden||!prev.length;
@@ -7903,7 +7913,6 @@ $('act').addEventListener('click',e=>{const a=e.target.closest('button')?.datase
  if(a==='ok'||a==='no')return judge(a==='ok');
  if(a==='show')g.shown=true;
  if(a==='reveal'){g.ask=false;hist=[]}
- if(a==='cancel')g.sel=null;
  if(a==='pass'){if(Date.now()-lastPas<700)return;lastPas=Date.now();snap();g.pass[g.turn]=true;next()}
  if(a==='next'){g.first=(g.first+1)%g.n;round()}
  save();render()});
@@ -7916,6 +7925,17 @@ $('skip').onclick=()=>{prev.push(JSON.stringify(g));fresh();save();render()};
 $('back').onclick=()=>{if(!prev.length)return;set.used=set.used.filter(i=>i!==g.card);g=JSON.parse(prev.pop());hist=[];save();render()};
 addEventListener('resize',()=>{if(!$('game').hidden)fit()});
 home();
+// Şifre: bir cihazda doğru girilince o cihaz bir daha sormaz.
+const KOD='1999',KK='zeka10kod';let gir='',acik=false;try{acik=localStorage.getItem(KK)===KOD}catch(e){}
+if(!acik){const L=$('lock');L.hidden=false;
+ $('pad').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-k="${n}">${n}</button>`).join('')+`<button data-k="x" aria-label="${t().sil}">⌫</button>`;
+ const ciz=()=>$('dots').querySelectorAll('i').forEach((e,i)=>e.className=i<gir.length?'f':'');
+ const bas=k=>{if(L.hidden||L.classList.contains('bad'))return;if(k==='x')gir=gir.slice(0,-1);else if(/^\d$/.test(k)&&gir.length<4)gir+=k;else return;$('msg').textContent='';ciz();
+  if(gir.length<4)return;
+  if(gir===KOD){try{localStorage.setItem(KK,KOD)}catch(e){}L.hidden=true;return}
+  L.classList.add('bad');$('msg').textContent=t().yanlis;setTimeout(()=>{gir='';L.classList.remove('bad');ciz()},700)};
+ $('pad').onclick=e=>{const b=e.target.closest('button');if(b)bas(b.dataset.k)};
+ addEventListener('keydown',e=>bas(e.key==='Backspace'?'x':e.key))}
 }
 </script>
 </body>
