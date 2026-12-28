@@ -51,17 +51,22 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #names input:nth-child(3){color:var(--ink)}
 .go{background:var(--ok);color:#fff;font-size:26px;font-weight:900;min-height:64px}
 .half{display:flex;gap:8px}.half button{flex:1;background:#e9edf6}
+#now{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#17203a;color:#fff;border-radius:18px;padding:9px 12px 9px 16px}
+#now b{display:block;font-size:20px;font-weight:900}#now span{font-size:15px;line-height:1.2;display:block}
+#nowp{display:flex;gap:7px;flex:none}#nowp i{font-style:normal;font-weight:900;font-size:17px;text-align:center;border-radius:13px;padding:4px 12px;color:#fff;line-height:1.1;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nowp i b{font-size:26px}#nowp i:nth-child(3){color:var(--ink)}
+#newg{line-height:1.1}#newg small{display:block;font-size:13px;color:var(--no);font-weight:800}
 #ver{position:absolute;left:0;bottom:0;color:#fff;font-size:14px}
 </style>
 <section class="scr" id="home">
  <div><h1>Zeka<b>10</b></h1><div id="total"></div></div>
  <div class="box">
+  <div id="now" hidden><div><b data-i="suruyor"></b><span data-i="sakli"></span></div><div id="nowp"></div></div>
   <div class="row"><span data-i="dil"></span><div class="seg" id="s-lang"><button data-v="tr">Türkçe</button><button data-v="de">Deutsch</button></div></div>
-  <div class="row"><span data-i="grup"></span><div class="seg" id="s-n"><button data-v="2">2</button><button data-v="3">3</button></div></div>
+  <div class="row" id="r-n"><span data-i="grup"></span><div class="seg" id="s-n"><button data-v="2">2</button><button data-v="3">3</button></div></div>
   <div class="row"><span data-i="ad"></span><div id="names"></div></div>
   <div class="ch"><span data-i="kat"></span><button id="allcat"></button></div><div class="cats" id="cats"></div>
-  <button class="go" id="start" data-i="basla"></button>
-  <div class="half"><button id="resume" data-i="devam"></button><button id="rules" data-i="nasil"></button></div>
+  <button class="go" id="start" data-i="basla"></button><button class="go" id="resume" data-i="oyna"></button>
+  <div class="half"><button id="newg"><span data-i="yeni"></span><small data-i="sifir"></small></button><button id="rules" data-i="nasil"></button></div>
  </div>
  <div id="ver"></div>
 </section>
@@ -79,7 +84,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .ic{padding:0;width:56px;flex:none;font-size:16px;font-weight:800}
 /* Tek işaretli kutular (burçlar) */
 .sy{font-size:2em;line-height:1;font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols","DejaVu Sans",sans-serif}#sub .sy{font-size:1.4em}
-#b-all{width:auto;padding:0 16px;white-space:nowrap}
+#b-all,#b-home{width:auto;padding:0 16px;white-space:nowrap}
 #board{min-height:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:1fr minmax(0,1.22fr) 1fr;gap:clamp(10px,1.8vw,24px)}
 .col{min-height:0;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(5px,1.3vh,12px)}
 .tile{width:100%;min-height:0;border-radius:20px;padding:4px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(14px,min(3.7vh,2.35vw),32px);font-weight:800;line-height:1.12;overflow:hidden;overflow-wrap:break-word}
@@ -110,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
 </style>
 <section class="scr" id="game" hidden>
- <div id="top"><button class="ic" id="b-home">☰</button><div id="teams"></div><button class="ic" id="b-all" data-i="hepac"></button><button class="ic" id="b-lang"></button></div>
+ <div id="top"><button class="ic" id="b-home" data-i="menu"></button><div id="teams"></div><button class="ic" id="b-all" data-i="hepac"></button><button class="ic" id="b-lang"></button></div>
  <div id="board"><div class="col" id="L"></div>
   <div id="mid"><div id="cat"></div><div id="disc"><div id="q"></div><div id="sub"></div><div id="ans"></div></div><div id="act"></div>
    <div id="foot"><button id="undo" data-i="geri"></button><button id="back" data-i="onceki"></button><button id="skip" data-i="degis"></button><button id="stop" data-i="bitir"></button></div></div>
@@ -132,6 +137,7 @@ body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
 @media (orientation:portrait) and (pointer:coarse){#turn{display:grid}}
 @media (max-height:480px){#foot button{min-height:34px;padding:2px 12px;font-size:14px}.box{gap:5px;padding:8px 12px}.cats{grid-template-columns:repeat(4,1fr);gap:4px}.cats button{min-height:30px;font-size:12px}.ch button{min-height:28px}.seg button,#rules,#resume{min-height:34px!important;height:34px!important}.go{min-height:48px;font-size:20px}#names input,.box button:not(.go){height:42px;min-height:42px}.team{padding:2px 12px}}
 </style>
+<div class="dlg" id="ny" hidden><div class="box"><h2 data-i="yenimi"></h2><p id="ny-t" style="margin:0;font-size:20px"></p><button class="go" id="ny-n" data-i="oyna"></button><div class="half"><button id="ny-y" data-i="yenievet"></button></div></div></div>
 <button id="flash" hidden></button>
 <div class="dlg" id="help" hidden><div class="box"><h2 data-i="nasil"></h2><ol id="rl"></ol><button class="go" id="help-x" data-i="tamam"></button></div></div>
 <div class="dlg" id="sure" hidden><div class="box" style="text-align:center"><h2 data-i="emin"></h2><div data-i="eminalt"></div><button class="go" id="sure-y" data-i="evetac"></button><button id="sure-n" data-i="vaz" style="background:#e9edf6;min-height:60px"></button></div></div>
@@ -4832,16 +4838,341 @@ XOXO | Öpücük ve sarılma / Küsse und Umarmungen
 - Dövüş Kulübü / Fight Club
 - Matrix
 #film
+
+? Bu ipucu hangi filmi anlatıyor? / Welcher Film ist gemeint?
+Buz dağına çarpan gemi / Schiff rammt Eisberg | Titanik / Titanic
+Kırmızı hap mı, mavi hap mı? / Rote oder blaue Pille? | Matrix
+Zaman makinesi olan araba / Auto als Zeitmaschine | Geleceğe Dönüş / Zurück in die Zukunft
+Issız adada Wilson adlı top / Ball namens Wilson auf einsamer Insel | Yeni Hayat (Cast Away) / Cast Away
+Yatakta kesik at başı / Pferdekopf im Bett | Baba / Der Pate
+Merdivenleri koşarak çıkan boksör / Boxer läuft Treppen hinauf | Rocky
+Plajda dev köpek balığı / Riesenhai am Strand | Jaws / Der weiße Hai
+Kopyalanan dinozorların adası / Insel mit geklonten Dinosauriern | Jurassic Park
+Ay'ın önünden uçan bisiklet / Fahrrad fliegt vor dem Mond | E.T.
+Noel'de evde unutulan çocuk / Zu Weihnachten vergessenes Kind | Evde Tek Başına / Kevin – Allein zu Haus
+#film
+
+? Bu ipucu hangi Türk filmini anlatıyor? / Welcher türkische Film ist gemeint?
+Uzaylıların kaçırdığı halıcı Arif / Teppichhändler Arif wird von Aliens entführt | G.O.R.A.
+Köye gelen ilk televizyon / Der erste Fernseher im Dorf | Vizontele
+35 yıl sonra hapisten çıkan Baran / Baran kommt nach 35 Jahren frei | Eşkıya
+Kore'de asker ve küçük kız / Soldat und kleines Mädchen in Korea | Ayla
+Suçsuz yere hapse giren baba ve kızı Ova / Unschuldig inhaftierter Vater und Tochter Ova | 7. Koğuştaki Mucize
+Turşu sirkeyle mi, limonla mı? / Eingelegtes mit Essig oder Zitrone? | Neşeli Günler
+Köyünü bırakıp İstanbul'a göçen ağa / Verarmter Gutsherr zieht nach Istanbul | Züğürt Ağa
+Haşarı lise öğrencileri ve Mahmut Hoca / Freche Schüler und Lehrer Mahmut | Hababam Sınıfı
+Asya ile kamyoncu İlyas'ın aşkı / Liebe von Asya und Lkw-Fahrer İlyas | Selvi Boylum Al Yazmalım
+Sivas'ta oğluna düğün yapan İsmail / İsmail richtet in Sivas eine Hochzeit aus | Düğün Dernek
+#film
+
+? Bu dizi hangi Türk kanalında yayınlandı? / Auf welchem türkischen Sender lief diese Serie?
+Arka Sokaklar | Kanal D
+Uzak Şehir | Kanal D
+Aşk-ı Memnu | Kanal D
+Kızılcık Şerbeti | Show TV
+Çukur | Show TV
+Gönül Dağı | TRT 1
+Diriliş Ertuğrul | TRT 1
+Kuruluş Osman | atv
+Avrupa Yakası | atv
+Kiralık Aşk | Star TV
+#film
+
+? Bu bir Türk dizisi mi, yoksa filmi mi? / Türkische Serie oder türkischer Film?
+Ezel | Dizi / Serie
+Süper Baba | Dizi / Serie
+Yalı Çapkını | Dizi / Serie
+Bir Demet Tiyatro | Dizi / Serie
+Perihan Abla | Dizi / Serie
+Babam ve Oğlum | Film
+Issız Adam | Film
+Kış Uykusu | Film
+Beyaz Melek | Film
+Vizontele | Film
+#film
+
+? Bu dizide kadın başrol kimdi? / Wer spielte die weibliche Hauptrolle in dieser Serie?
+Muhteşem Yüzyıl (Hürrem, ilk sezonlar) / Muhteşem Yüzyıl (Hürrem, erste Staffeln) | Meryem Uzerli
+Fatmagül'ün Suçu Ne? | Beren Saat
+Binbir Gece (Şehrazat) | Bergüzar Korel
+Kara Sevda (Nihan) | Neslihan Atagül
+Kiralık Aşk (Defne) | Elçin Sangu
+Erkenci Kuş (Sanem) | Demet Özdemir
+Hayat Bilgisi (Afet Hoca) | Perran Kutman
+İstanbullu Gelin (Süreyya) | Aslı Enver
+Yalı Çapkını (Seyran) | Afra Saraçoğlu
+Gümüş | Songül Öden
+#film
+
+? Bu dizide erkek başrol kimdi? / Wer spielte die männliche Hauptrolle in dieser Serie?
+Yalı Çapkını (Ferit) | Mert Ramazan Demir
+Sen Çal Kapımı (Serkan) | Kerem Bürsin
+Erkenci Kuş | Can Yaman
+Kara Sevda (Kemal) | Burak Özçivit
+Binbir Gece (Onur) | Halit Ergenç
+Kara Para Aşk (Komiser Ömer) | Engin Akyürek
+Eşkıya Dünyaya Hükümdar Olmaz (Hızır) | Oktay Kaynarca
+İçerde (Sarp) | Çağatay Ulusoy
+Deli Yürek (Yusuf Miroğlu) | Kenan İmirzalıoğlu
+Süper Baba (Fiko) | Şevket Altuğ
+#film
+
+? Bu komik karakter hangi dizidendir? / Aus welcher Serie ist diese lustige Figur?
+Gaffur | Avrupa Yakası
+Mükremin Abi | Bir Demet Tiyatro
+Heredot Cevdet | Ekmek Teknesi
+Taksici Nuri Baba / Taxifahrer Nuri Baba | Akasya Durağı
+Cevahir | Geniş Aile
+Dadı Melek / Kindermädchen Melek | Dadı
+Mirasa konan İhsan Yıldırım / Neureicher İhsan Yıldırım | Tatlı Hayat
+Yunan damat Niko / Griechischer Schwiegersohn Niko | Yabancı Damat
+Dudu Peri / Fee Dudu | Sihirli Annem
+Şoför Şakir / Fahrer Şakir | Perihan Abla
+#film
+
+? Bu rolü kim oynadı? / Wer spielte diese Rolle?
+İnek Şaban | Kemal Sunal
+Güdük Necmi | Halit Akçatepe
+Damat Ferit | Tarık Akan
+Hafize Ana | Adile Naşit
+Mahmut Hoca | Münir Özkul
+Badi Ekrem | Şener Şen
+Turist Ömer | Sadri Alışık
+Cilalı İbo | Feridun Karakaya
+Kara Murat | Cüneyt Arkın
+Tatar Ramazan | Kadir İnanır
+#film
+
+? Hangi Türk filmini sinemada 5 milyondan fazla kişi izledi? / Welcher türkische Film hatte über 5 Millionen Kinobesucher?
++ Recep İvedik 5
++ Düğün Dernek
++ Fetih 1453
++ Müslüm
++ Ayla
++ Bergen
++ 7. Koğuştaki Mucize
+- G.O.R.A.
+- Babam ve Oğlum
+- Recep İvedik 1
+#film
+
+? Şener Şen hangi filmde oynadı? / In welchem Film spielte Şener Şen mit?
++ Züğürt Ağa
++ Eşkıya
++ Muhsin Bey
++ Kabadayı
++ Arabesk
++ Tosun Paşa
+- G.O.R.A.
+- Babam ve Oğlum
+- Vizontele
+- Ayla
+#film
+
+? Bu film hangi on yılda çıktı? / In welchem Jahrzehnt kam dieser Film heraus?
+Rüzgâr Gibi Geçti / Vom Winde verweht | 1930'lar / 1930er
+Hababam Sınıfı (ilk film) / Hababam Sınıfı (erster Film) | 1970'ler / 1970er
+Jaws / Der weiße Hai | 1970'ler / 1970er
+Grease | 1970'ler / 1970er
+E.T. | 1980'ler / 1980er
+Titanik (Leonardo DiCaprio) / Titanic (Leonardo DiCaprio) | 1990'lar / 1990er
+Eşkıya | 1990'lar / 1990er
+G.O.R.A. | 2000'ler / 2000er
+Avatar (ilk film) / Avatar (erster Film) | 2000'ler / 2000er
+Barbie (pembe film) / Barbie (Margot Robbie) | 2020'ler / 2020er
+#film
+
+? Bu film veya dizi hangi yazarın kitabından uyarlandı? / Nach einem Buch von wem entstand das?
+Aşk-ı Memnu | Halit Ziya Uşaklıgil
+Yaprak Dökümü | Reşat Nuri Güntekin
+Çalıkuşu | Reşat Nuri Güntekin
+Hababam Sınıfı | Rıfat Ilgaz
+Selvi Boylum Al Yazmalım | Cengiz Aytmatov
+Yüzüklerin Efendisi / Der Herr der Ringe | J. R. R. Tolkien
+Doğu Ekspresinde Cinayet / Mord im Orient-Express | Agatha Christie
+Da Vinci Şifresi / Sakrileg (Da Vinci Code) | Dan Brown
+Yeşil Yol / The Green Mile | Stephen King
+Baba / Der Pate | Mario Puzo
+#film
+
+? Bu filmi kim yönetti? / Wer führte bei diesem Film Regie?
+Titanik / Titanic | James Cameron
+E.T. | Steven Spielberg
+Kuşlar / Die Vögel | Alfred Hitchcock
+Yüzüklerin Efendisi / Der Herr der Ringe | Peter Jackson
+Baba / Der Pate | Francis Ford Coppola
+Kış Uykusu / Winterschlaf | Nuri Bilge Ceylan
+Babam ve Oğlum | Çağan Irmak
+Duvara Karşı / Gegen die Wand | Fatih Akın
+Eşkıya | Yavuz Turgul
+Hababam Sınıfı (Kemal Sunal'lı) / Hababam Sınıfı (mit Kemal Sunal) | Ertem Eğilmez
+#film
+
+? Hangi film Steven Spielberg'indir? / Welcher Film ist von Steven Spielberg?
++ E.T.
++ Jaws / Der weiße Hai
++ Jurassic Park (ilk film) / Jurassic Park (erster Film)
++ Schindler'in Listesi / Schindlers Liste
++ Er Ryan'ı Kurtarmak / Der Soldat James Ryan
++ Indiana Jones: Kutsal Hazine Avcıları / Jäger des verlorenen Schatzes
+- Titanik / Titanic
+- Yüzüklerin Efendisi / Der Herr der Ringe
+- Rocky
+- Matrix
+#film
+
+? Bu kişi hangi süper kahramandır? / Welcher Superheld ist diese Person?
+Bruce Wayne | Batman
+Clark Kent | Süpermen / Superman
+Peter Parker | Örümcek Adam / Spider-Man
+Tony Stark | Demir Adam / Iron Man
+Bruce Banner | Hulk
+Steve Rogers | Kaptan Amerika / Captain America
+Diana Prince | Wonder Woman
+Selina Kyle | Kedi Kadın / Catwoman
+Don Diego de la Vega | Zorro
+Prens Adam / Prinz Adam | He-Man
+#film
+
+? Bu karakterin mesleği nedir? / Welchen Beruf hat diese Figur?
+Al Bundy (Evli ve Çocuklu) / Al Bundy (Eine schrecklich nette Familie) | Ayakkabı satıcısı / Schuhverkäufer
+Walter White (Breaking Bad, başta) / Walter White (Breaking Bad, anfangs) | Kimya öğretmeni / Chemielehrer
+Indiana Jones | Arkeolog / Archäologe
+James Bond | Gizli ajan / Geheimagent
+Clark Kent (Süpermen) / Clark Kent (Superman) | Gazeteci / Reporter
+Homer Simpson | Nükleer santral çalışanı / Arbeiter im Atomkraftwerk
+Temel Reis / Popeye | Denizci / Seemann
+Sünger Bob / SpongeBob | Hamburger aşçısı / Burgerkoch
+Rıza Baba (Arka Sokaklar) | Polis / Polizist
+Red Kit / Lucky Luke | Kovboy / Cowboy
+#film
+
+? Bu kötü karakter hangi masal filmindedir? / Aus welchem Märchenfilm ist dieser Bösewicht?
+Cruella De Vil (kürk meraklısı) / Cruella De Vil (liebt Pelz) | 101 Dalmaçyalı / 101 Dalmatiner
+Vezir Cafer / Wesir Dschafar | Alaaddin / Aladdin
+Amca Scar / Onkel Scar | Aslan Kral / Der König der Löwen
+Boynuzlu peri Malefiz / Gehörnte Fee Malefiz | Uyuyan Güzel / Dornröschen
+Kaptan Kanca / Captain Hook | Peter Pan
+Kaplan Şir Han / Tiger Shir Khan | Orman Kitabı / Das Dschungelbuch
+Kendini beğenmiş avcı Gaston / Eitler Jäger Gaston | Güzel ve Çirkin / Die Schöne und das Biest
+Ahtapot kadın Ursula / Krakenfrau Ursula | Küçük Deniz Kızı / Arielle, die Meerjungfrau
+Sihirli aynalı kraliçe / Königin mit Zauberspiegel | Pamuk Prenses / Schneewittchen
+Üvey anne ve iki kızı / Stiefmutter mit zwei Töchtern | Külkedisi / Cinderella (Aschenputtel)
+#film
+
+? Bu iki ünlü evlendi mi, yoksa akraba mı? / Haben die beiden geheiratet oder sind sie verwandt?
+Halit Ergenç ve Bergüzar Korel / Halit Ergenç und Bergüzar Korel | Evlendiler / Geheiratet
+Burak Özçivit ve Fahriye Evcen / Burak Özçivit und Fahriye Evcen | Evlendiler / Geheiratet
+Beren Saat ve Kenan Doğulu / Beren Saat und Kenan Doğulu | Evlendiler / Geheiratet
+Brad Pitt ve Angelina Jolie / Brad Pitt und Angelina Jolie | Evlendiler / Geheiratet
+David ve Victoria Beckham / David und Victoria Beckham | Evlendiler / Geheiratet
+Kemal Sunal ve Ali Sunal / Kemal Sunal und Ali Sunal | Baba ve oğul / Vater und Sohn
+Tanju Korel ve Bergüzar Korel / Tanju Korel und Bergüzar Korel | Baba ve kız / Vater und Tochter
+Adile Naşit ve Selim Naşit / Adile Naşit und Selim Naşit | Kardeş / Geschwister
+Hülya ve Nilüfer Koçyiğit / Hülya und Nilüfer Koçyiğit | Kardeş / Geschwister
+Michael ve Janet Jackson / Michael und Janet Jackson | Kardeş / Geschwister
+#genel
+
+? Kim komedyen olarak ünlüdür? / Wer ist als Komiker bekannt?
++ Cem Yılmaz
++ Ata Demirer
++ Şahan Gökbakar
++ Hasan Can Kaya
++ Yılmaz Erdoğan
++ Rowan Atkinson
+- Fazıl Say
+- Orhan Pamuk
+- Fatih Terim
+- Andrea Bocelli
+#genel
+
+? Kim sihirbaz (illüzyonist) olarak ünlüdür? / Wer ist als Zauberkünstler bekannt?
++ David Copperfield
++ Harry Houdini
++ David Blaine
++ Siegfried ve Roy / Siegfried und Roy
++ Zati Sungur
++ Sermet Erkin
+- Charlie Chaplin
+- Luciano Pavarotti
+- Stephen Hawking
+- Elvis Presley
+#genel
+
+? Bu yarışmada ne yapılır? / Was macht man in dieser türkischen TV-Show?
+Survivor | Adada hayatta kalınır / Auf einer Insel überleben
+MasterChef Türkiye | Yemek pişirilir / Kochen
+O Ses Türkiye | Şarkı söylenir / Singen
+Kim Milyoner Olmak İster? / Kim Milyoner Olmak İster? (Millionenshow) | Bilgi sorusu cevaplanır / Quizfragen beantworten
+Var mısın Yok musun | Kutu açılır / Koffer öffnen
+Yetenek Sizsiniz Türkiye | Yetenek gösterilir / Talent zeigen
+Yemekteyiz | Evde misafir ağırlanır / Gäste zu Hause bewirten
+İşte Benim Stilim | Şık giyinilir / Sich modisch kleiden
+Kısmetse Olur | Eş aranır / Partner suchen
+Gelinim Mutfakta | Gelinler yemek yapar, kaynanalar puanlar / Schwiegertöchter kochen, Schwiegermütter bewerten
+#genel
+
+? Bu gülen yüz işareti ne anlatır? / Was bedeutet dieses Emoticon?
+:) | Gülümseme / Lächeln
+:( | Üzgün / Traurig
+;) | Göz kırpma / Zwinkern
+:D | Kahkaha / Lachen
+:P | Dil çıkarma / Zunge zeigen
+:* | Öpücük / Kuss
+<3 | Kalp, sevgi / Herz, Liebe
+:O | Şaşkın / Erstaunt
+B) | Gözlüklü, havalı / Sonnenbrille, cool
+:'( | Ağlama / Weinen
+#genel
+
+? Bu Türk şarkısını kim söyledi? / Wer sang dieses türkische Lied?
+Batsın Bu Dünya | Orhan Gencebay
+Acıların Kadını | Bergen
+Aldırma Gönül | Edip Akbayram
+Fesuphanallah | Erkin Koray
+Abone | Yonca Evcimik
+Araba | Mustafa Sandal
+Bambaşka Biri | Ajda Pekkan
+Kuzu Kuzu | Tarkan
+Hadi Bakalım | Sezen Aksu
+Sen Olsan Bari | Aleyna Tilki
+#muzik
+
+? Şarkı adındaki eksik kelime hangisidir? / Welches Wort fehlt im türkischen Liedtitel?
+Uzun İnce Bir … (Âşık Veysel) | Yoldayım
+Sarı Çizmeli … (Barış Manço) | Mehmet Ağa
+Arkadaşım … (Barış Manço) | Eşek
+Domates, Biber, … (Barış Manço) | Patlıcan
+Batsın Bu … (Orhan Gencebay) | Dünya
+Bir Teselli … (Orhan Gencebay) | Ver
+Acıların … (Bergen) | Kadını
+Resimdeki … (Cem Karaca) | Gözyaşları
+Ele Güne … (MFÖ) | Karşı
+Tamirci … (Cem Karaca) | Çırağı
+#muzik
+
+? Eurovision'da Türkiye için bu şarkıyı kim söyledi? / Wer sang dieses Lied beim Song Contest für die Türkei?
+Pet'r Oil (1980) | Ajda Pekkan
+Diday Diday Day (1985) | MFÖ
+Dinle (1997) | Şebnem Paker
+Everyway That I Can (2003) | Sertab Erener
+For Real (2004) | Athena
+Shake It Up Şekerim (2007) | Kenan Doğulu
+Deli (2008) | Mor ve Ötesi
+Düm Tek Tek (2009) | Hadise
+We Could Be the Same (2010) | maNga
+Love Me Back (2012) | Can Bonomo
+#muzik
 </script>
 <script>
 {
-const VER='2.8', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='2.9', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',devam:'Kaldığın yerden devam',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
+ tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',cevir:'Lütfen iPad\'i yan çevirin',
   t:['Mavi','Pembe','Sarı'],pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:'+1 puan',gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
   r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
- de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',devam:'Spiel fortsetzen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
+ de:{dil:'Sprache',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',cevir:'Bitte das iPad quer halten',
   t:['Blau','Pink','Gelb'],pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:'+1 Punkt',gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
   r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
@@ -4894,16 +5225,19 @@ const judge=ok=>{
 };
 const unflash=()=>{clearTimeout(timer);timer=0;$('flash').hidden=true;delete document.body.dataset.flash;render()};
 
+const nm=()=>g?g.n:set.n;
 const home=()=>{$('home').hidden=false;$('game').hidden=true;document.body.dataset.team=0;
  const x=t();document.documentElement.lang=set.lang;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=x[e.dataset.i]);
  for(const k of['lang','n'])$('s-'+k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(set[k])));
- $('names').innerHTML=[...Array(set.n).keys()].map(i=>`<input id="nm${i}" maxlength="14" autocomplete="off" aria-label="${x.t[i]}" value="${esc(name(i))}" style="background:${COL[i]}">`).join('');
+ $('names').innerHTML=[...Array(nm()).keys()].map(i=>`<input id="nm${i}" maxlength="14" autocomplete="off" aria-label="${x.t[i]}" value="${esc(name(i))}" style="background:${COL[i]}">`).join('');
  const c=chosen().length;
- $('total').textContent=c?x.toplam(c,Q.length):x.bos;$('start').disabled=!c;
+ $('total').textContent=c?x.toplam(c,Q.length):x.bos;$('start').disabled=$('resume').disabled=!c;
  $('allcat').textContent=set.off.length?x.hepsi:x.hic;
  $('cats').innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${!set.off.includes(k)}"><span>${esc(two(v)[set.lang])}</span><b>${Q.filter(q=>q.cat===k).length}</b></button>`).join('');
- $('resume').hidden=!g;$('ver').textContent=`${x.ver} ${VER}`;
+ $('start').hidden=$('r-n').hidden=!!g;$('resume').hidden=$('newg').hidden=$('now').hidden=!g;
+ if(g)$('nowp').innerHTML=g.score.map((s,i)=>`<i style="background:${COL[i]}"><b>${s}${!g.end&&g.got[i]?`<small style="font-size:.6em"> +${g.got[i]}</small>`:''}</b> ${esc(name(i))}</i>`).join('');
+ $('ver').textContent=`${x.ver} ${VER}`;
  $('rl').innerHTML=x.r.map(r=>`<li>${esc(r)}</li>`).join('')};
 
 const ansHtml=(q,it,x,L,big)=>{const c=!q.tf&&REN[it.a.tr];return(c?`<i class="sw" style="background:${c}"></i>`:'')+esc(q.tf?(it.a?'✓ '+x.evet:'✗ '+x.hayir):it.a[L])+(it.f?flag(it.f,big?'s':''):'')};
@@ -4946,6 +5280,9 @@ $('names').addEventListener('input',e=>{const i=+e.target.id.slice(2),v=e.target
 const start=()=>{g={n:set.n,score:Array(set.n).fill(0),first:0};round();save();$('win').hidden=true;render()};
 $('start').onclick=start;$('again').onclick=()=>{g=null;$('win').hidden=true;save();home()};
 $('resume').onclick=()=>render();
+$('newg').onclick=()=>{$('ny-t').textContent=t().yenialt(g.score.map((s,i)=>`${name(i)} ${g.end?s:s+g.got[i]}`).join(', '));$('ny').hidden=false};
+$('ny-n').onclick=()=>{$('ny').hidden=true;render()};
+$('ny-y').onclick=()=>{$('ny').hidden=true;g=null;hist=[];prev=[];save();home()};
 $('rules').onclick=()=>$('help').hidden=false;$('help-x').onclick=()=>$('help').hidden=true;
 $('b-home').onclick=()=>home();
 $('b-lang').onclick=()=>{set.lang=set.lang==='tr'?'de':'tr';save();render()};
@@ -4953,14 +5290,14 @@ $('board').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b|
 $('act').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a||timer)return;
  if(a==='ok'||a==='no')return judge(a==='ok');
  if(a==='show')g.shown=true;
- if(a==='reveal')g.ask=false;
+ if(a==='reveal'){g.ask=false;hist=[]}
  if(a==='cancel')g.sel=null;
  if(a==='pass'){if(Date.now()-lastPas<700)return;lastPas=Date.now();snap();g.pass[g.turn]=true;next()}
  if(a==='next'){g.first=(g.first+1)%g.n;round()}
  save();render()});
 $('flash').onclick=unflash;
 $('b-all').onclick=()=>{if(!timer)$('sure').hidden=false};$('sure-n').onclick=()=>$('sure').hidden=true;
-$('sure-y').onclick=()=>{$('sure').hidden=true;if(g.end&&!g.ask)return;if(!g.end){snap();finish()}g.ask=false;save();render()};
+$('sure-y').onclick=()=>{$('sure').hidden=true;if(g.end&&!g.ask)return;if(!g.end)finish();g.ask=false;hist=[];save();render()};
 $('stop').onclick=win;$('cont').onclick=()=>{$('win').hidden=true;render()};
 $('undo').onclick=()=>{if(hist.length){g=JSON.parse(hist.pop());save();render()}};
 $('skip').onclick=()=>{prev.push(JSON.stringify(g));fresh();save();render()};
