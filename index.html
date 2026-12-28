@@ -59,7 +59,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #ver{position:absolute;left:0;bottom:0;color:#fff;font-size:14px}
 </style>
 <section class="scr" id="home">
- <div><h1>Zeka<b>10</b></h1><div id="total"></div><div id="cevap"></div></div>
+ <div><h1><span class="ad">Zeka</span><b>10</b></h1><div id="total"></div><div id="cevap"></div></div>
  <div class="box">
   <div id="now" hidden><div><b data-i="suruyor"></b><span data-i="sakli"></span></div><div id="nowp"></div></div>
   <div class="row"><span data-i="dil"></span><div class="seg" id="s-lang"><button data-v="tr">Türkçe</button><button data-v="de">Deutsch</button></div></div>
@@ -176,7 +176,7 @@ body{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(sa
 #msg{min-height:1.4em}
 #pad{display:grid;grid-template-columns:repeat(3,min(24vh,110px));gap:min(2vh,14px)}#pad button{height:min(19vh,96px);min-height:0;padding:0;font-size:min(8vh,38px);font-weight:900;color:var(--ink);border-radius:20px}#pad button:last-child{font-size:min(6vh,30px)}#pad button:nth-child(10){grid-column:2}
 </style>
-<div id="lock" hidden><div><h1>Zeka 10</h1><p data-i="sifre"></p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="msg" role="status"></p></div><div id="pad"></div></div>
+<div id="lock" hidden><div><h1><span class="ad">Zeka</span> 10</h1><p data-i="sifre"></p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="msg" role="status"></p></div><div id="pad"></div></div>
 <div id="turn"><i></i><span data-i="cevir"></span><small data-i="kilit"></small></div>
 
 <!-- SORULAR. "?" soru, "+" doğru, "-" yanlış, "madde | cevap". Türkçe / Almanca. -->
@@ -9088,7 +9088,7 @@ Valentina Tereşkova / Walentina Tereschkowa | Uzaya giden ilk kadın / Erste Fr
 </script>
 <script>
 {
-const VER='4.0', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='4.1', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
  tr:{dil:'Dil',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',sifre:'Şifreyi girin',yanlis:'Şifre yanlış, tekrar deneyin',sil:'Sil',cevir:'Lütfen cihazı yan çevirin',kilit:'Ekran dönmüyorsa telefonun veya tabletin ekran yönü kilidini kapatın.',
@@ -9114,6 +9114,7 @@ const COL=['var(--t0)','var(--t1)','var(--t2)'];
 let set={lang:'tr',n:2,off:[],names:['','',''],used:[]}, g=null, hist=[], prev=[], lastPas=0, timer=0;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.set)set={...set,...s.set};if(s.g&&byId[s.g.card])g=s.g}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({set,g}))}catch(e){}};
+const ad=()=>{const a=set.lang==='de'?'Schlau':'Zeka';document.title=a+' 10';document.querySelectorAll('.ad').forEach(e=>e.textContent=a)};
 const t=()=>T[set.lang], name=i=>set.names[i]||t().t[i];
 
 const chosen=()=>Q.filter(q=>!set.off.includes(q.cat));
@@ -9149,7 +9150,7 @@ const unflash=()=>{clearTimeout(timer);timer=0;$('flash').hidden=true;delete doc
 
 const nm=()=>g?g.n:set.n;
 const home=()=>{$('home').hidden=false;$('game').hidden=true;document.body.dataset.team=0;
- const x=t();document.documentElement.lang=set.lang;
+ const x=t();ad();document.documentElement.lang=set.lang;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=x[e.dataset.i]);
  for(const k of['lang','n'])$('s-'+k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(set[k])));
  $('names').innerHTML=[...Array(nm()).keys()].map(i=>`<input id="nm${i}" maxlength="14" autocomplete="off" aria-label="${x.t[i]}" value="${esc(name(i))}" style="background:${COL[i]}">`).join('');
@@ -9165,7 +9166,7 @@ const home=()=>{$('home').hidden=false;$('game').hidden=true;document.body.datas
 const ansHtml=(q,it,x,L,big)=>{const c=!q.tf&&REN[it.a.tr];return(c?`<i class="sw" style="background:${c}"></i>`:'')+esc(q.tf?(it.a?'✓ '+x.evet:'✗ '+x.hayir):it.a[L])+(it.f?flag(it.f,big?'s':''):'')};
 const render=()=>{
  const x=t(),L=set.lang,q=byId[g.card];
- $('home').hidden=true;$('game').hidden=false;document.documentElement.lang=L;
+ $('home').hidden=true;$('game').hidden=false;document.documentElement.lang=L;ad();
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=x[e.dataset.i]);
  document.body.dataset.team=g.turn;$('b-lang').textContent=L==='tr'?'DE':'TR';
  $('teams').innerHTML=[...Array(g.n).keys()].map(i=>`<div class="team ${i===g.turn&&!g.end?'on':''} ${i===2?'y':''}" style="background:${COL[i]}"><strong>${g.score[i]}</strong><div><span>${esc(name(i))}</span><small>${g.out[i]?x.out:g.got[i]?'+'+g.got[i]+' '+'●'.repeat(g.got[i]):g.pass[i]&&!g.end?x.paslad:''}</small></div></div>`).join('');
