@@ -108,8 +108,9 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .tile{width:100%;min-height:0;border-radius:20px;padding:4px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(14px,min(3.7vh,2.35vw),32px);font-weight:800;line-height:1.12;overflow:hidden;overflow-wrap:break-word}
 .tile .a{font-size:1.12em;margin-top:.22em;padding:.12em .7em;border-radius:99px;background:#ffffff38}
 .tile.sel{box-shadow:0 0 0 6px var(--ink)}
-.tile.done{color:#fff;cursor:default}.tile.done.w2{color:var(--ink)}
-.tile.bad{background:#525a6e!important;color:#fff!important}
+/* Cevaplanan her kutu yeşil; köşedeki işaret: ✓ bildi, ✗ bilemedi (rengi: cevaplayan grup) */
+.tile.done{position:relative;background:var(--ok);color:#fff;cursor:default;box-shadow:inset 0 0 0 4px #fff;padding-left:34px;padding-right:34px}
+.tile .kim{position:absolute;top:9px;right:9px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font:900 14px/1 sans-serif;color:#fff}
 .tile.left{background:#ffffffc4;cursor:default}.tile.left .a{background:var(--ink);color:#fff}
 .tile:disabled{opacity:1}
 .fl{display:block;border-radius:6px;box-shadow:0 0 0 1px #0004;aspect-ratio:4/3;width:auto}
@@ -186,7 +187,7 @@ body{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(sa
 .team{padding:1px 10px;border-width:3px;border-radius:12px;gap:8px}.team strong{font-size:24px}.team div{line-height:1.05}.team span{font-size:14px}.team small{font-size:12px;min-height:0}
 #board{grid-template-columns:1fr minmax(0,1.1fr) 1fr;gap:8px}.col{gap:5px}
 .tile{border-radius:12px;padding:2px 8px;font-size:clamp(12px,min(4.3vh,1.95vw),18px);line-height:1.08}.tile .a{margin-top:.12em;padding:.04em .6em}.tile.sel{box-shadow:0 0 0 4px var(--ink)}
-.tile .fl{height:38px}.tile.done .fl,.tile.left .fl{height:22px}.tile .a .fl{height:.95em}
+.tile.done{padding-left:20px;padding-right:20px;box-shadow:inset 0 0 0 3px #fff}.tile .kim{top:5px;right:5px;width:17px;height:17px;border-width:1.5px;font-size:10px}.tile .fl{height:38px}.tile.done .fl,.tile.left .fl{height:22px}.tile .a .fl{height:.95em}
 #mid{gap:5px;justify-content:stretch}#cat{font-size:12px;margin:0;padding:.15em .9em}
 #disc{flex:1 1 0;width:100%;aspect-ratio:auto;border-radius:20px;box-shadow:0 0 0 3px #ffffff59;padding:6px 10px;gap:6px}
 #q{font-size:clamp(16px,min(8vh,3.4vw),30px);width:100%}#sub{width:100%}#disc #sub .fl{height:calc(var(--d)*.4)}#disc.rev #sub .fl{height:calc(var(--d)*.16)}
@@ -9422,7 +9423,7 @@ Valentina Tereşkova / Walentina Tereschkowa | Uzaya giden ilk kadın / Erste Fr
 </script>
 <script>
 {
-const VER='5.6', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='5.7', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
  tr:{dil:'Dil',ses:'Ses',cift:'Çift puan',acik:'Açık',kapali:'Kapalı',sure:'Süre',s0:'Kapalı',s1:'Açık',s2:'Açık + otomatik pas',sbit:'Süre bitti!',sari:'Sarı süre',don:'Ekranı çevir',sn:n=>`${n} saniye`,cpa:'Açıksa arada bir, yaklaşık altı soruda bir, sürpriz bir çift puan sorusu gelir. Başlamadan önce ekranda „Çift puan sorusu!“ yazar.\n\nO soruda her doğru cevap 1 yerine 2 puandır. Yanlış cevap verilirse o soruda toplanan puanlar yine gider.\n\nKapalıysa bütün sorularda her doğru cevap 1 puandır.',x2:'⭐ Çift puan',x2b:'Çift puan sorusu!',x2alt:'Bu soruda her doğru kutu 2 puan',cevrimdisi:'internetsiz oynanabilir',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',sifre:'Şifreyi girin',yanlis:'Şifre yanlış, tekrar deneyin',sil:'Sil',cevir:'Lütfen cihazı yan çevirin',kilit:'Ekran dönmüyorsa telefonun veya tabletin ekran yönü kilidini kapatın.',
@@ -9487,7 +9488,7 @@ const judge=ok=>{
  next();save();cal(ok?'ok':'no');
  document.body.dataset.flash=ok?'ok':'no';
  $('flash').innerHTML=`<svg viewBox="0 0 100 100"><path d="${ok?'M18 54 41 77 83 26':'M24 24 76 76M76 24 24 76'}"/></svg><span>${ok?t().ok:t().no}</span><small>${esc(name(k))}: ${ok?t().arti(kat()):t().gitti(lost*kat())}</small>`;
- $('flash').hidden=false;timer=setTimeout(unflash,2200);
+ $('flash').hidden=false;timer=setTimeout(unflash,ok?1900:2200);
 };
 const unflash=()=>{clearTimeout(timer);timer=0;$('flash').hidden=true;delete document.body.dataset.flash;render()};
 
@@ -9559,8 +9560,8 @@ const render=()=>{
  document.body.dataset.team=g.turn;$('b-lang').textContent=L==='tr'?'DE':'TR';
  $('teams').innerHTML=[...Array(g.n).keys()].map(i=>`<div class="team ${i===g.turn&&!g.end?'on':''} ${i===2?'y':''}" style="background:${COL[i]}"><strong>${g.score[i]}</strong><div><span>${esc(name(i))}</span><small>${g.out[i]?x.out:g.got[i]?'+'+g.got[i]*kat()+' '+'●'.repeat(g.got[i]):g.pass[i]&&!g.end?x.paslad:''}</small></div></div>`).join('');
  const tile=i=>{const it=q.it[i],r=g.res[i],a=ansHtml(q,it,x,L);
-  const show=r||g.end&&!g.ask,mine=r&&r.ok&&!r.lost;
-  return `<button class="tile ${mine?'done w'+r.k:r?'done bad':g.end&&!g.ask?'left':''} ${g.sel===i?'sel':''}" data-i10="${i}" ${show||g.shown||g.end?'disabled':''} style="${mine?`background:${COL[r.k]};box-shadow:inset 0 0 0 4px #fff`:''}"><span>${rich(it.l[L])}</span>${show?`<span class="a">${a}</span>`:''}</button>`};
+  const show=r||g.end&&!g.ask,kim=r?`<i class="kim" style="background:${COL[r.k]};${r.k===2?'color:var(--ink)':''}">${r.ok?'✓':'✗'}</i>`:'';
+  return `<button class="tile ${r?'done':g.end&&!g.ask?'left':''} ${g.sel===i?'sel':''}" data-i10="${i}" ${show||g.shown||g.end?'disabled':''}>${kim}<span>${rich(it.l[L])}</span>${show?`<span class="a">${a}</span>`:''}</button>`};
  $('L').innerHTML=g.order.slice(0,5).map(tile).join('');$('R').innerHTML=g.order.slice(5).map(tile).join('');
  const s=g.sel===null?null:q.it[g.sel];
  $('q').textContent=q.q[L];$('ans').className='';$('sub').innerHTML=s?rich(s.l[L]):'';$('disc').className=s?'pick'+(g.shown?' rev':''):'';$('cat').textContent=(g.x2&&!g.end?x.x2+' · ':'')+two(CAT[q.cat])[L];$('cat').className=g.x2&&!g.end?'x2':'';$('ans').textContent='';$('ans').style.background='';
