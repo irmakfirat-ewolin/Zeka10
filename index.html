@@ -56,8 +56,8 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #now b{display:block;font-size:20px;font-weight:900}#now span{font-size:15px;line-height:1.2;display:block}
 #nowp{display:flex;gap:7px;flex:none}#nowp i{font-style:normal;font-weight:900;font-size:17px;text-align:center;border-radius:13px;padding:4px 12px;color:#fff;line-height:1.1;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nowp i b{font-size:26px}#nowp i:nth-child(3){color:var(--ink)}
 #newg{line-height:1.1}#newg small{display:block;font-size:13px;color:var(--no);font-weight:800}
-#alt{position:absolute;left:0;bottom:0;color:#fff;font-size:14px;display:grid;justify-items:start;gap:4px;max-width:34%}#b-yon{min-height:36px;padding:2px 12px;font-size:13px;border-radius:11px;background:#ffffff30;color:#fff}
-@media (max-height:500px){#alt{font-size:11px;max-width:24%;line-height:1.15}#b-yon{min-height:30px;font-size:12px;padding:0 9px}}
+#alt{position:absolute;left:0;bottom:0;color:#fff;font-size:14px;display:grid;justify-items:start;gap:4px;max-width:34%}
+@media (max-height:500px){#alt{font-size:11px;max-width:24%;line-height:1.15}}
 </style>
 <section class="scr" id="home">
  <div><h1><span class="ad">Zeka</span><b>10</b></h1><div id="total"></div><div id="cevap"></div></div>
@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
   <button class="go" id="start" data-i="basla"></button><button class="go" id="resume" data-i="oyna"></button>
   <div class="half"><button id="newg"><span data-i="yeni"></span><small data-i="sifir"></small></button><button id="rules" data-i="nasil"></button></div>
  </div>
- <div id="alt"><span id="ver"></span><button id="b-yon" data-i="yon"></button></div>
+ <div id="alt"><span id="ver"></span></div>
 </section>
 
 <style>
@@ -126,7 +126,7 @@ body[data-team="2"] #foot button{color:var(--ink);background:#ffffff70}
  <div id="top"><button class="ic" id="b-home" data-i="menu"></button><div id="teams"></div><button class="ic" id="b-all" data-i="hepac"></button><button class="ic" id="b-lang"></button></div>
  <div id="board"><div class="col" id="L"></div>
   <div id="mid"><div id="cat"></div><div id="disc"><div id="q"></div><div id="sub"></div><div id="ans"></div></div><div id="act"></div>
-   <div id="foot"><button id="undo" data-i="geri"></button><button id="back" data-i="onceki"></button><button id="skip" data-i="degis"></button><button id="stop" data-i="bitir"></button><button id="hata" data-i="hatali"></button></div></div>
+   <div id="foot"><button id="undo" data-i="geri"></button><button id="back" data-i="onceki"></button><button id="skip" data-i="degis"></button><button id="stop" data-i="bitir"></button></div></div>
   <div class="col" id="R"></div></div>
 </section>
 
@@ -173,12 +173,6 @@ body{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(sa
 <button id="flash" hidden></button>
 <div class="dlg" id="help" hidden><div class="box"><h2 data-i="nasil"></h2><ol id="rl"></ol><small style="font-size:12px;color:#5a6482">Twemoji (CC BY 4.0) · Natural Earth · svg-maps/austria (CC BY 4.0) · turkey-map-react (MIT)</small><button class="go" id="help-x" data-i="tamam"></button></div></div>
 <div class="dlg" id="sure" hidden><div class="box" style="text-align:center"><h2 data-i="emin"></h2><div data-i="eminalt"></div><button class="go" id="sure-y" data-i="evetac"></button><button id="sure-n" data-i="vaz" style="background:#e9edf6;min-height:60px"></button></div></div>
-<div class="dlg" id="hs" hidden><div class="box" style="text-align:center"><h2 data-i="hsor"></h2><div data-i="halt"></div><button class="go" id="hs-y" data-i="hevet" style="background:var(--no)"></button><button id="hs-n" data-i="vaz" style="background:#e9edf6;min-height:60px"></button></div></div>
-<style>#yk input{height:58px;border:3px solid var(--ink);border-radius:16px;text-align:center;font-size:28px;width:100%;user-select:text;-webkit-user-select:text;-webkit-text-security:disc}#yk-m{color:var(--no);min-height:1.3em;text-align:center}
-#yl{z-index:9}#yl .box{max-width:1000px}#yl .hq{border:2px solid #d5dbe8;border-radius:16px;padding:10px 12px;display:grid;gap:8px}#yl .hq b{font-size:19px}#yl .hq ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;font-size:15px;font-weight:500;user-select:text;-webkit-user-select:text}#yl .hq li{display:flex;gap:6px;align-items:center}#yl .hq img{height:30px;max-width:90px}#yl .hq button{background:#e9edf6;min-height:44px;font-size:16px}#yl small{color:#5a6482}
-@media (max-height:500px){#yk input{height:46px;font-size:22px}#yl .hq b{font-size:15px}#yl .hq ul{font-size:12px}#yl .hq button{min-height:38px;font-size:13px}}</style>
-<div class="dlg" id="yk" hidden><form class="box" id="yk-f"><h2 data-i="yonkod"></h2><input id="yk-i" inputmode="numeric" autocomplete="off" maxlength="6"><div id="yk-m" role="status"></div><button class="go" data-i="gir"></button><button type="button" id="yk-x" data-i="vaz" style="background:#e9edf6"></button></form></div>
-<div class="dlg" id="yl" hidden><div class="box"><div class="ch"><h2 id="yl-t"></h2><button id="yl-x" data-i="kapat"></button></div><button id="yl-k" style="background:#e9edf6"></button><div id="yl-l" style="display:grid;gap:10px"></div></div></div>
 <div class="dlg" id="win" hidden><div class="box"><h2 id="wt"></h2><div id="wr" style="display:grid;gap:8px"></div><button class="go" id="again" data-i="yeni"></button><button id="cont" data-i="oyna" style="background:#e9edf6"></button></div></div>
 <style>
 #lock{position:fixed;inset:0;z-index:15;background:var(--t0);color:#fff;display:grid;grid-template-columns:1fr auto;gap:5vw;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));text-align:center}
@@ -9399,13 +9393,13 @@ Valentina Tereşkova / Walentina Tereschkowa | Uzaya giden ilk kadın / Erste Fr
 </script>
 <script>
 {
-const VER='5.0', $=i=>document.getElementById(i), KEY='zeka10';
+const VER='5.1', $=i=>document.getElementById(i), KEY='zeka10';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- tr:{dil:'Dil',ses:'Ses',acik:'Açık',kapali:'Kapalı',tik:'⏰ Tik tak, tik tak…',x2:'⭐ Çift puan',x2b:'Çift puan sorusu!',x2alt:'Bu soruda her doğru kutu 2 puan',hatali:'⚑ Hatalı soru',hsor:'Bu soruda hata mı var?',halt:'Soru hatalı listesine gider ve listeden çıkarılana kadar oyunda çıkmaz. Bu soruda toplanan puanlar sayılır.',hevet:'Evet, soruda hata var',yon:'Yönetim',yonkod:'Yönetim şifresi',gir:'Giriş',hliste:n=>`Hatalı sorular (${n})`,hbos:'Hatalı işaretlenmiş soru yok.',cikar:'Listeden çıkar, oyuna geri dönsün',kopya:'Listeyi kopyala',kopyaok:'Kopyalandı',kapat:'Kapat',cevrimdisi:'internetsiz oynanabilir',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',sifre:'Şifreyi girin',yanlis:'Şifre yanlış, tekrar deneyin',sil:'Sil',cevir:'Lütfen cihazı yan çevirin',kilit:'Ekran dönmüyorsa telefonun veya tabletin ekran yönü kilidini kapatın.',
+ tr:{dil:'Dil',ses:'Ses',acik:'Açık',kapali:'Kapalı',tik:'⏰ Tik tak, tik tak…',x2:'⭐ Çift puan',x2b:'Çift puan sorusu!',x2alt:'Bu soruda her doğru kutu 2 puan',cevrimdisi:'internetsiz oynanabilir',hepac:'Hepsini aç',emin:'Bütün cevaplar açılsın mı? Emin misiniz?',eminalt:'Bu soru biter. Şimdiye kadar toplanan puanlar sayılır.',evetac:'Evet, hepsini aç',onceki:'← Önceki soru',hepgos:'Cevapları göster',grup:'Kaç grup?',ad:'Grup adları',bitir:'Oyunu bitir',kat:'Kategoriler (istemediğinize dokunun)',hepsi:'Hepsini seç',hic:'Hepsini kaldır',toplam:(a,b)=>a===b?`Toplam ${b} soru`:`Seçilen ${a} / ${b} soru`,cevap:n=>`Her soruda 10 cevap: ${n} cevap imkânı`,bos:'En az bir kategori seçin',kalan:n=>`${n} soru`,oyna:'Oyuna devam et',basla:'Oyuna başla',menu:'☰ Menü',suruyor:'Oyununuz sürüyor',sakli:'Puanlar saklandı. Buradaki değişiklikler puanları silmez, yeni kategoriler sonraki soruda başlar.',sifir:'Puanlar sıfırlanır',yenimi:'Yeni oyun başlasın mı?',yenialt:p=>`${p} – bu puanlar silinir ve oyun 0'dan başlar.`,yenievet:'Evet, sıfırdan başla',nasil:'Nasıl oynanır?',tamam:'Tamam',yeni:'Yeni oyun',geri:'Geri al',degis:'Soruyu değiştir',sifre:'Şifreyi girin',yanlis:'Şifre yanlış, tekrar deneyin',sil:'Sil',cevir:'Lütfen cihazı yan çevirin',kilit:'Ekran dönmüyorsa telefonun veya tabletin ekran yönü kilidini kapatın.',
   t:['Mavi','Pembe','Sarı'],pas:'Pas',goster:'Cevabı göster',vaz:'Vazgeç',bildi:'Bildi',hata:'Hatalı',evet:'Doğru',hayir:'Yanlış',ok:'Doğru!',no:'Yanlış!',arti:n=>`+${n} puan`,gitti:n=>n?`Bu soruda toplanan ${n} puan gitti`:'Bu soruda artık oynayamaz',out:'Bu soruda bekliyor',paslad:'Pas geçti',bitti:'Soru bitti',puan:'Puanlar eklendi',sonraki:'Sonraki soru',kazan:n=>`${n} kazandı!`,bera:n=>`Berabere: ${n}`,ver:'Sürüm',
   r:['Sırası gelen grup ortadaki soruyu okur ve bir kutu seçer.','Cevabı yüksek sesle söyler, sonra „Cevabı göster“e basar.','Bildiyse „Bildi“ye basar: kutu grubun olur, 1 puan. Bilmediyse „Hatalı“ya basar: bu soruda topladığı puanlar gider ve soru bitene kadar bekler.','„Doğru / Yanlış“ sorularında yalnızca doğru kutular seçilmelidir.','Emin değilseniz „Pas“ deyin, topladığınız puanlar sizde kalır.','10 kutu açılınca veya herkes pas geçince puanlar eklenir.','„Çift puan“ sorusunda her doğru kutu 2 puandır.','Oyunun sonu yok. İstediğiniz zaman „Oyunu bitir“e basın, en çok puanı olan kazanır.']},
- de:{dil:'Sprache',ses:'Ton',acik:'An',kapali:'Aus',tik:'⏰ Tick tack, tick tack…',x2:'⭐ Doppelte Punkte',x2b:'Doppelte Punkte!',x2alt:'Jedes richtige Feld zählt hier 2 Punkte',hatali:'⚑ Fehler melden',hsor:'Stimmt etwas nicht mit dieser Frage?',halt:'Die Frage kommt auf die Fehlerliste und wird nicht mehr gestellt, bis sie dort entfernt wird. Bisher gesammelte Punkte zählen.',hevet:'Ja, die Frage hat einen Fehler',yon:'Verwaltung',yonkod:'Code für die Verwaltung',gir:'Öffnen',hliste:n=>`Gemeldete Fragen (${n})`,hbos:'Keine Frage gemeldet.',cikar:'Von der Liste nehmen, wieder im Spiel',kopya:'Liste kopieren',kopyaok:'Kopiert',kapat:'Schließen',cevrimdisi:'offline spielbar',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,cevap:n=>`10 Antworten pro Frage: ${n} Antwortmöglichkeiten`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',sifre:'Bitte Code eingeben',yanlis:'Falscher Code, bitte nochmal',sil:'Löschen',cevir:'Bitte das Gerät quer halten',kilit:'Dreht sich nichts? Dann die Ausrichtungssperre am Gerät ausschalten.',
+ de:{dil:'Sprache',ses:'Ton',acik:'An',kapali:'Aus',tik:'⏰ Tick tack, tick tack…',x2:'⭐ Doppelte Punkte',x2b:'Doppelte Punkte!',x2alt:'Jedes richtige Feld zählt hier 2 Punkte',cevrimdisi:'offline spielbar',hepac:'Alle zeigen',emin:'Alle Antworten zeigen? Seid ihr sicher?',eminalt:'Die Frage ist damit zu Ende. Bisher gesammelte Punkte zählen.',evetac:'Ja, alle zeigen',onceki:'← Vorige Frage',hepgos:'Antworten zeigen',grup:'Wie viele Teams?',ad:'Teamnamen',bitir:'Spiel beenden',kat:'Kategorien (zum Abwählen antippen)',hepsi:'Alle auswählen',hic:'Alle abwählen',toplam:(a,b)=>a===b?`Insgesamt ${b} Fragen`:`Ausgewählt: ${a} von ${b}`,cevap:n=>`10 Antworten pro Frage: ${n} Antwortmöglichkeiten`,bos:'Bitte eine Kategorie wählen',kalan:n=>`${n} Fragen`,oyna:'Weiterspielen',basla:'Spiel starten',menu:'☰ Menü',suruyor:'Euer Spiel läuft',sakli:'Die Punkte sind gespeichert. Änderungen hier löschen nichts, neue Kategorien gelten ab der nächsten Frage.',sifir:'Punkte werden gelöscht',yenimi:'Neues Spiel starten?',yenialt:p=>`${p} – diese Punkte werden gelöscht, das Spiel beginnt bei 0.`,yenievet:'Ja, neu beginnen',nasil:'Spielanleitung',tamam:'Alles klar',yeni:'Neues Spiel',geri:'Zurück',degis:'Andere Frage',sifre:'Bitte Code eingeben',yanlis:'Falscher Code, bitte nochmal',sil:'Löschen',cevir:'Bitte das Gerät quer halten',kilit:'Dreht sich nichts? Dann die Ausrichtungssperre am Gerät ausschalten.',
   t:['Blau','Pink','Gelb'],pas:'Passen',goster:'Antwort zeigen',vaz:'Abbrechen',bildi:'Gewusst',hata:'Falsch',evet:'Stimmt',hayir:'Stimmt nicht',ok:'Richtig!',no:'Falsch!',arti:n=>`+${n} Punkt${n>1?'e':''}`,gitti:n=>n?`${n} Punkt${n>1?'e':''} aus dieser Frage verloren`:'Setzt bei dieser Frage aus',out:'Setzt aus',paslad:'Hat gepasst',bitti:'Frage beendet',puan:'Punkte wurden gutgeschrieben',sonraki:'Nächste Frage',kazan:n=>`${n} gewinnt!`,bera:n=>`Unentschieden: ${n}`,ver:'Version',
   r:['Das Team am Zug liest die Frage in der Mitte vor und wählt ein Feld.','Es sagt die Antwort laut und tippt auf „Antwort zeigen“.','Richtig: „Gewusst“ tippen, das Feld gehört dem Team, 1 Punkt. Falsch: „Falsch“ tippen, die Punkte aus dieser Frage sind weg und das Team setzt bis zur nächsten Frage aus.','Bei „Stimmt / Stimmt nicht“ dürfen nur richtige Felder gewählt werden.','Unsicher? Mit „Passen“ behaltet ihr eure gesammelten Punkte.','Sind alle 10 Felder offen oder passen alle, werden die Punkte gezählt.','Bei „Doppelte Punkte“ zählt jedes richtige Feld 2 Punkte.','Es gibt kein festes Ende. Tippt auf „Spiel beenden“, wann ihr wollt: Das Team mit den meisten Punkten gewinnt.']}};
 const two=s=>{const p=s.split(' / ').map(x=>x.trim());return{tr:p[0],de:p[1]||p[0]}};
@@ -9430,15 +9424,15 @@ const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const COL=['var(--t0)','var(--t1)','var(--t2)'];
 
-let set={lang:'tr',n:2,off:[],names:['','',''],used:[],bad:[],ses:1}, g=null, hist=[], prev=[], lastPas=0, timer=0, ilk=false, cevrimdisi=false;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.set)set={...set,...s.set};if(s.g&&byId[s.g.card])g=s.g}catch(e){}
+let set={lang:'tr',n:2,off:[],names:['','',''],used:[],ses:1}, g=null, hist=[], prev=[], lastPas=0, timer=0, ilk=false, cevrimdisi=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.set)set={...set,...s.set};delete set.bad;if(s.g&&byId[s.g.card])g=s.g}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({set,g}))}catch(e){}};
 const ad=()=>{const a=set.lang==='de'?'Schlau':'Zeka';document.title=a+' 10';document.querySelectorAll('.ad').forEach(e=>e.textContent=a)};
 const t=()=>T[set.lang], name=i=>set.names[i]||t().t[i];
 
-const live=()=>Q.filter(q=>!set.bad.some(b=>b.id===q.id)), chosen=()=>live().filter(q=>!set.off.includes(q.cat)), kat=()=>g.x2?2:1;
+const chosen=()=>Q.filter(q=>!set.off.includes(q.cat)), kat=()=>g.x2?2:1;
 const draw10=()=>{
- const all=chosen().length?chosen():live().length?live():Q;let pool=all.filter(q=>!set.used.includes(q.id));
+ const all=chosen().length?chosen():Q;let pool=all.filter(q=>!set.used.includes(q.id));
  if(!pool.length){const ids=all.map(q=>q.id);set.used=set.used.filter(i=>!ids.includes(i));pool=all.filter(q=>q.id!==g.card);if(!pool.length)pool=all}
  const q=pool[Math.random()*pool.length|0];set.used.push(q.id);
  g.card=q.id;g.order=shuffle([...Array(10).keys()]);
@@ -9484,7 +9478,7 @@ addEventListener('pointerdown',()=>ses());
 
 // Grup 30 saniyeden uzun düşünürse saat tıklamaya başlar; ses en çok 30 saniye sürer.
 const TIK=30;let tk='',sn=0,tt=false;
-const dusun=()=>g&&!$('game').hidden&&!g.end&&!g.shown&&!timer&&!document.hidden&&['sure','hs','win','ny','help','yk','yl'].every(i=>$(i).hidden)&&$('lock').hidden&&getComputedStyle($('turn')).display==='none';
+const dusun=()=>g&&!$('game').hidden&&!g.end&&!g.shown&&!timer&&!document.hidden&&['sure','win','ny','help'].every(i=>$(i).hidden)&&$('lock').hidden&&getComputedStyle($('turn')).display==='none';
 const tikYaz=()=>{const k=g?g.card+'|'+g.turn+'|'+Object.keys(g.res).length+'|'+g.pass:'';if(k!==tk){tk=k;sn=0}const on=sn>=TIK&&g&&!g.end&&!g.shown,c=$('cat');c.classList.toggle('tik',!!on);if(on)c.textContent=t().tik};
 setInterval(()=>{if(!dusun())return;sn+=.5;if(sn===TIK)tikYaz();if(sn>=TIK&&sn<TIK+30)cal((tt=!tt)?'tik':'tak')},500);
 
@@ -9501,9 +9495,9 @@ const home=()=>{$('home').hidden=false;$('game').hidden=true;uyanik();document.b
  $('names').innerHTML=[...Array(nm()).keys()].map(i=>`<input id="nm${i}" maxlength="14" autocomplete="off" aria-label="${x.t[i]}" value="${esc(name(i))}" style="background:${COL[i]}">`).join('');
  $('s-ses').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===+!!set.ses));
  const c=chosen().length;
- $('total').textContent=c?x.toplam(c,live().length):x.bos;$('cevap').textContent=c?x.cevap((c*10).toLocaleString('de-DE')):'';$('start').disabled=$('resume').disabled=!c;
+ $('total').textContent=c?x.toplam(c,Q.length):x.bos;$('cevap').textContent=c?x.cevap((c*10).toLocaleString('de-DE')):'';$('start').disabled=$('resume').disabled=!c;
  $('allcat').textContent=set.off.length?x.hepsi:x.hic;
- $('cats').innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${!set.off.includes(k)}"><span>${esc(two(v)[set.lang])}</span><b>${live().filter(q=>q.cat===k).length}</b></button>`).join('');
+ $('cats').innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${!set.off.includes(k)}"><span>${esc(two(v)[set.lang])}</span><b>${Q.filter(q=>q.cat===k).length}</b></button>`).join('');
  $('start').hidden=$('r-n').hidden=!!g;$('resume').hidden=$('newg').hidden=$('now').hidden=!g;
  if(g)$('nowp').innerHTML=g.score.map((s,i)=>`<i style="background:${COL[i]}"><b>${s}${!g.end&&g.got[i]?`<small style="font-size:.6em"> +${g.got[i]*kat()}</small>`:''}</b> ${esc(name(i))}</i>`).join('');
  $('ver').textContent=`${x.ver} ${VER}`+(cevrimdisi?` · ${x.cevrimdisi}`:'');
@@ -9571,21 +9565,6 @@ $('undo').onclick=()=>{if(hist.length){g=JSON.parse(hist.pop());save();render()}
 $('skip').onclick=()=>{prev.push(JSON.stringify(g));fresh();save();render()};
 $('back').onclick=()=>{if(!prev.length)return;set.used=set.used.filter(i=>i!==g.card);g=JSON.parse(prev.pop());hist=[];save();render()};
 addEventListener('resize',()=>{if(!$('game').hidden)fit()});
-// Hatalı soru bildirme ve yönetim
-$('hata').onclick=()=>{if(!timer)$('hs').hidden=false};$('hs-n').onclick=()=>$('hs').hidden=true;
-$('hs-y').onclick=()=>{$('hs').hidden=true;const bos=!g.end&&!Object.keys(g.res).length;
- if(!set.bad.some(b=>b.id===g.card))set.bad.push({id:g.card,z:Date.now()});
- if(!g.end)finish();if(!bos)g.first=(g.first+1)%g.n;round();save();render();duyur()};
-const YON='112233';
-const satir=(it,q,L)=>{const a=q.tf?(it.a?'✓ ':'✗ '):'';return[it.l[L],a,q.tf?'':it.a[L]]};
-const liste=()=>{const x=t(),L=set.lang,l=set.bad.filter(b=>byId[b.id]);$('yl-t').textContent=x.hliste(l.length);$('yl-k').hidden=!l.length;$('yl-k').textContent=x.kopya;
- $('yl-l').innerHTML=l.length?l.map((b,i)=>{const q=byId[b.id];return`<div class="hq"><b>${i+1}. ${esc(q.q[L])}</b><small>${esc(two(CAT[q.cat])[L])} · ${new Date(b.z).toLocaleString(L==='de'?'de-AT':'tr-TR',{dateStyle:'short',timeStyle:'short'})}</small><ul>${q.it.map(it=>{const[m,p,c]=satir(it,q,L);return`<li>${p}${rich(m)}${c?` <span>= ${esc(c)}</span>`:''}</li>`}).join('')}</ul><button data-h="${i}">${x.cikar}</button></div>`}).join(''):`<div>${x.hbos}</div>`};
-$('b-yon').onclick=()=>{$('yk-i').value='';$('yk-m').textContent='';$('yk').hidden=false;$('yk-i').focus()};$('yk-x').onclick=()=>$('yk').hidden=true;
-$('yk-f').onsubmit=e=>{e.preventDefault();if($('yk-i').value.trim()!==YON){$('yk-m').textContent=t().yanlis;$('yk-i').value='';return}$('yk-i').blur();$('yk').hidden=true;liste();$('yl').hidden=false};
-$('yl-x').onclick=()=>{$('yl').hidden=true;home()};
-$('yl-l').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const l=set.bad.filter(b=>byId[b.id]);set.bad=set.bad.filter(o=>o.id!==l[+b.dataset.h].id);save();liste()};
-$('yl-k').onclick=async()=>{const s='Zeka 10 '+VER+'\n\n'+set.bad.filter(b=>byId[b.id]).map((b,i)=>{const q=byId[b.id];return`${i+1}. ${q.q.tr}\n`+q.it.map(it=>{const[m,p,c]=satir(it,q,'tr');return' - '+p+m+(c?' = '+c:'')}).join('\n')}).join('\n\n');
- try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('yl-k').textContent=t().kopyaok};
 home();
 // İnternetsiz oynama: sayfanın kopyası telefonda saklanır (sw.js).
 if('serviceWorker'in navigator&&(location.hostname.endsWith('github.io')||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{cevrimdisi=true;if(!$('home').hidden)$('ver').textContent=`${t().ver} ${VER} · ${t().cevrimdisi}`}).catch(()=>{});
